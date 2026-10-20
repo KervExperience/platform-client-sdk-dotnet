@@ -216,8 +216,6 @@ void (empty response body)
 
 Delete/cancel an async request for agent copilot aggregates
 
-DeleteAnalyticsAgentcopilotsAggregatesJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * analytics:agentCopilotAggregate:view
@@ -586,8 +584,6 @@ void (empty response body)
 
 
 Delete/cancel an async request for copilot aggregates
-
-DeleteAnalyticsCopilotsAggregatesJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ANY permissions: 
 
@@ -1572,8 +1568,6 @@ namespace Example
 
 Get status for async query for agent copilot aggregates
 
-GetAnalyticsAgentcopilotsAggregatesJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * analytics:agentCopilotAggregate:view
@@ -1635,8 +1629,6 @@ namespace Example
 
 
 Fetch a page of results for an async aggregates query
-
-GetAnalyticsAgentcopilotsAggregatesJobResults is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ANY permissions: 
 
@@ -2756,8 +2748,6 @@ This endpoint does require any parameters.
 
 Get status for async query for copilot aggregates
 
-GetAnalyticsCopilotsAggregatesJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * analytics:copilotsAggregate:view
@@ -2819,8 +2809,6 @@ namespace Example
 
 
 Fetch a page of results for an async aggregates query
-
-GetAnalyticsCopilotsAggregatesJobResults is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ANY permissions: 
 
@@ -2886,8 +2874,6 @@ namespace Example
 
 Get analytics data warehouse file download
 
-GetAnalyticsDataextractionDownload is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * analytics:datawarehouse:view
@@ -2948,8 +2934,6 @@ void (empty response body)
 
 
 Get metadata on files available for extraction
-
-GetAnalyticsDataextractionDownloadsMetadata is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ANY permissions: 
 
@@ -5300,8 +5284,6 @@ namespace Example
 
 Query for agent copilot aggregates asynchronously
 
-PostAnalyticsAgentcopilotsAggregatesJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * analytics:agentCopilotAggregate:view
@@ -5476,7 +5458,7 @@ namespace Example
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **body** | [**AgentStateCountsRequest**](AgentStateCountsRequest)| query |  |
-| **groupBy** | [**List<string>**](string)| Include to choose which groupings to count by and return. If not included it will return only counts grouped by segmentType | [optional] <br />**Values**: segmentType, presence, routingStatus, isOutOfOffice |
+| **groupBy** | [**List<string>**](string)| Include to choose which groupings to count by and return. If not included it will return only counts grouped by segmentType | [optional] <br />**Values**: segmentType, presence, routingStatus, isOutOfOffice, adherenceState, scheduledActivityCategory, actualActivityCategory |
 
 ### Return type
 
@@ -6308,8 +6290,6 @@ namespace Example
 
 Query for copilot aggregates asynchronously
 
-PostAnalyticsCopilotsAggregatesJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * analytics:copilotsAggregate:view
@@ -6372,8 +6352,6 @@ namespace Example
 
 Query for copilot aggregates
 
-PostAnalyticsCopilotsAggregatesQuery is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * analytics:copilotsAggregate:view
@@ -6435,8 +6413,6 @@ namespace Example
 
 
 Get download URLs for analytics data warehouse files
-
-PostAnalyticsDataextractionDownloadsBulk is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ANY permissions: 
 
@@ -8872,4 +8848,4 @@ namespace Example
 [**AnalyticsDataRetentionResponse**](AnalyticsDataRetentionResponse)
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 275.0.0_

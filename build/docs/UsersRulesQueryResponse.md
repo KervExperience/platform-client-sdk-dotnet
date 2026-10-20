@@ -10,9 +10,9 @@
 | **PageSize** | **int?** |  | [optional] |
 | **PageNumber** | **int?** |  | [optional] |
 | **NextUri** | **string** |  | [optional] |
-| **PreviousUri** | **string** |  | [optional] |
 | **SelfUri** | **string** |  | [optional] |
+| **PreviousUri** | **string** |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 275.0.0_

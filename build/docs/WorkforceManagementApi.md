@@ -6,8 +6,11 @@ All URIs are relative to *https://api.mypurecloud.com*
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**DeleteWorkforcemanagementAdherenceAdjustment**](#DeleteWorkforcemanagementAdherenceAdjustment) | **Delete** /api/v2/workforcemanagement/adherence/adjustments/{adjustmentId} | Delete an adherence adjustment for the current user |
 | [**DeleteWorkforcemanagementBusinessunit**](#DeleteWorkforcemanagementBusinessunit) | **Delete** /api/v2/workforcemanagement/businessunits/{businessUnitId} | Delete business unit |
 | [**DeleteWorkforcemanagementBusinessunitActivitycode**](#DeleteWorkforcemanagementBusinessunitActivitycode) | **Delete** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes/{activityCodeId} | Deletes an activity code |
+| [**DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode**](#DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode) | **Delete** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/{reasonCodeId} | Delete an adherence adjustment reason code for a business unit |
+| [**DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk**](#DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk) | **Delete** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/bulk | Delete adherence adjustment reason codes in bulk for a business unit |
 | [**DeleteWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistory**](#DeleteWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistory) | **Delete** /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/staffinggroupallocationshistory | Delete staffing group allocations history created for a capacity plan before the given date |
 | [**DeleteWorkforcemanagementBusinessunitPlanninggroup**](#DeleteWorkforcemanagementBusinessunitPlanninggroup) | **Delete** /api/v2/workforcemanagement/businessunits/{businessUnitId}/planninggroups/{planningGroupId} | Deletes the planning group |
 | [**DeleteWorkforcemanagementBusinessunitSchedulebid**](#DeleteWorkforcemanagementBusinessunitSchedulebid) | **Delete** /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId} | Delete a schedule bid |
@@ -23,15 +26,17 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**DeleteWorkforcemanagementBusinessunitWorkplanbidGroup**](#DeleteWorkforcemanagementBusinessunitWorkplanbidGroup) | **Delete** /api/v2/workforcemanagement/businessunits/{businessUnitId}/workplanbids/{bidId}/groups/{bidGroupId} | Delete a bid group by bid group Id |
 | [**DeleteWorkforcemanagementCalendarUrlIcs**](#DeleteWorkforcemanagementCalendarUrlIcs) | **Delete** /api/v2/workforcemanagement/calendar/url/ics | Disable generated calendar link for the current user |
 | [**DeleteWorkforcemanagementManagementunit**](#DeleteWorkforcemanagementManagementunit) | **Delete** /api/v2/workforcemanagement/managementunits/{managementUnitId} | Delete management unit |
-| [**DeleteWorkforcemanagementManagementunitTimeofflimit**](#DeleteWorkforcemanagementManagementunitTimeofflimit) | **Delete** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId} | Deletes a time off limit object |
-| [**DeleteWorkforcemanagementManagementunitTimeoffplan**](#DeleteWorkforcemanagementManagementunitTimeoffplan) | **Delete** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans/{timeOffPlanId} | Deletes a time off plan |
+| [**DeleteWorkforcemanagementManagementunitTimeofflimit**](#DeleteWorkforcemanagementManagementunitTimeofflimit) | **Delete** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId} | Deletes a time off limit object. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId} instead |
+| [**DeleteWorkforcemanagementManagementunitTimeoffplan**](#DeleteWorkforcemanagementManagementunitTimeoffplan) | **Delete** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans/{timeOffPlanId} | Deletes a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead |
 | [**DeleteWorkforcemanagementManagementunitWorkplan**](#DeleteWorkforcemanagementManagementunitWorkplan) | **Delete** /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplans/{workPlanId} | Delete a work plan |
 | [**DeleteWorkforcemanagementManagementunitWorkplanrotation**](#DeleteWorkforcemanagementManagementunitWorkplanrotation) | **Delete** /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplanrotations/{workPlanRotationId} | Delete a work plan rotation |
 | [**GetWorkforcemanagementAdherence**](#GetWorkforcemanagementAdherence) | **Get** /api/v2/workforcemanagement/adherence | Get a list of UserScheduleAdherence records for the requested users |
+| [**GetWorkforcemanagementAdherenceAdjustment**](#GetWorkforcemanagementAdherenceAdjustment) | **Get** /api/v2/workforcemanagement/adherence/adjustments/{adjustmentId} | Get an adherence adjustment for the current user |
 | [**GetWorkforcemanagementAdherenceExplanation**](#GetWorkforcemanagementAdherenceExplanation) | **Get** /api/v2/workforcemanagement/adherence/explanations/{explanationId} | Get an adherence explanation for the current user |
 | [**GetWorkforcemanagementAdherenceExplanationsJob**](#GetWorkforcemanagementAdherenceExplanationsJob) | **Get** /api/v2/workforcemanagement/adherence/explanations/jobs/{jobId} | Query the status of an adherence explanation operation. Only the user who started the operation can query the status |
 | [**GetWorkforcemanagementAdherenceHistoricalBulkJob**](#GetWorkforcemanagementAdherenceHistoricalBulkJob) | **Get** /api/v2/workforcemanagement/adherence/historical/bulk/jobs/{jobId} | Request to fetch the status of the historical adherence bulk job. Only the user who started the operation can query the status |
 | [**GetWorkforcemanagementAdherenceHistoricalJob**](#GetWorkforcemanagementAdherenceHistoricalJob) | **Get** /api/v2/workforcemanagement/adherence/historical/jobs/{jobId} | Query the status of a historical adherence request operation. Only the user who started the operation can query the status |
+| [**GetWorkforcemanagementAgentAdherenceAdjustment**](#GetWorkforcemanagementAgentAdherenceAdjustment) | **Get** /api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/{adjustmentId} | Get an adherence adjustment for the requested agent |
 | [**GetWorkforcemanagementAgentAdherenceExplanation**](#GetWorkforcemanagementAgentAdherenceExplanation) | **Get** /api/v2/workforcemanagement/agents/{agentId}/adherence/explanations/{explanationId} | Get an adherence explanation |
 | [**GetWorkforcemanagementAgentManagementunit**](#GetWorkforcemanagementAgentManagementunit) | **Get** /api/v2/workforcemanagement/agents/{agentId}/managementunit | Get the management unit to which the agent belongs |
 | [**GetWorkforcemanagementAgentsMeAdherenceHistoricalJob**](#GetWorkforcemanagementAgentsMeAdherenceHistoricalJob) | **Get** /api/v2/workforcemanagement/agents/me/adherence/historical/jobs/{jobId} | Request to fetch the status of the agent adherence job. Only the user who started the operation can query the status |
@@ -47,9 +52,21 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetWorkforcemanagementBusinessunitActivitycode**](#GetWorkforcemanagementBusinessunitActivitycode) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes/{activityCodeId} | Get an activity code |
 | [**GetWorkforcemanagementBusinessunitActivitycodes**](#GetWorkforcemanagementBusinessunitActivitycodes) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes | Get activity codes |
 | [**GetWorkforcemanagementBusinessunitActivityplan**](#GetWorkforcemanagementBusinessunitActivityplan) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId} | Get an activity plan |
+| [**GetWorkforcemanagementBusinessunitActivityplanDeletionsJob**](#GetWorkforcemanagementBusinessunitActivityplanDeletionsJob) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/deletions/jobs/{jobId} | Gets an activity plan deletion job |
+| [**GetWorkforcemanagementBusinessunitActivityplanJobs**](#GetWorkforcemanagementBusinessunitActivityplanJobs) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/jobs | Gets the latest job for an activity plan in the business unit |
+| [**GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJob**](#GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJob) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/{sessionId}/users/deletions/jobs/{jobId} | Gets a session users deletion job |
+| [**GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJob**](#GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJob) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/deletions/jobs/{jobId} | Gets an activity plan sessions deletion job |
+| [**GetWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJob**](#GetWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJob) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/deletions/jobs/{jobId} | Gets an occurrences deletion job |
 | [**GetWorkforcemanagementBusinessunitActivityplanRunsJob**](#GetWorkforcemanagementBusinessunitActivityplanRunsJob) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/runs/jobs/{jobId} | Gets an activity plan run job |
 | [**GetWorkforcemanagementBusinessunitActivityplans**](#GetWorkforcemanagementBusinessunitActivityplans) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans | Get activity plans |
 | [**GetWorkforcemanagementBusinessunitActivityplansJobs**](#GetWorkforcemanagementBusinessunitActivityplansJobs) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/jobs | Gets the latest job for all activity plans in the business unit |
+| [**GetWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk**](#GetWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/bulk | Get adherence adjustments in bulk by ID for a business unit |
+| [**GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJob**](#GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJob) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/query/jobs/{jobId} | Query the status of an async adherence adjustments query job. Only the user who started the operation can query the status |
+| [**GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs**](#GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/query/jobs | Get query job history for the logged in user. |
+| [**GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode**](#GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/{reasonCodeId} | Get an adherence adjustment reason code for a business unit |
+| [**GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes**](#GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes | Get adherence adjustment reason codes for a business unit |
+| [**GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk**](#GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/bulk | Get adherence adjustment reason codes in bulk by ID for a business unit. This API can return deleted reason codes. |
+| [**GetWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings**](#GetWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/settings | Get adherence adjustments settings for a business unit |
 | [**GetWorkforcemanagementBusinessunitAlternativeshiftsSettings**](#GetWorkforcemanagementBusinessunitAlternativeshiftsSettings) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/settings | Get alternative shifts settings for a business unit |
 | [**GetWorkforcemanagementBusinessunitAlternativeshiftsTrade**](#GetWorkforcemanagementBusinessunitAlternativeshiftsTrade) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/{tradeId} | Get an alternative shifts trade in a business unit for a given trade ID |
 | [**GetWorkforcemanagementBusinessunitAlternativeshiftsTradesSearchJob**](#GetWorkforcemanagementBusinessunitAlternativeshiftsTradesSearchJob) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/search/jobs/{jobId} | Query the status of an alternative shift search trade operation. Only the user who started the operation can query the status |
@@ -59,8 +76,12 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetWorkforcemanagementBusinessunitCapacityplanStaffingrequirements**](#GetWorkforcemanagementBusinessunitCapacityplanStaffingrequirements) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId}/staffingrequirements | Get a capacity plan&#39;s staffing requirements |
 | [**GetWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutomaticbestmethodWeekForecast**](#GetWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutomaticbestmethodWeekForecast) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplanning/longtermrequirements/automaticbestmethod/weeks/{weekDateId}/forecasts/{forecastId} | Get the latest long term staffing requirements for a business unit |
 | [**GetWorkforcemanagementBusinessunitCapacityplans**](#GetWorkforcemanagementBusinessunitCapacityplans) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans | Get list of capacity plans for a business unit |
+| [**GetWorkforcemanagementBusinessunitDecisionmetricsJob**](#GetWorkforcemanagementBusinessunitDecisionmetricsJob) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/decisionmetrics/jobs/{jobId} | Gets the status of the given job |
 | [**GetWorkforcemanagementBusinessunitIntradayPlanninggroups**](#GetWorkforcemanagementBusinessunitIntradayPlanninggroups) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/intraday/planninggroups | Get intraday planning groups for the given date |
 | [**GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSession**](#GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSession) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session | Get the latest session for the business unit ID |
+| [**GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJob**](#GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJob) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/forecast/jobs/{jobId} | Get status of the session export job |
+| [**GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJob**](#GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJob) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/historical/jobs/{jobId} | Get status of the historical export job |
+| [**GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJob**](#GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJob) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/snapshot/jobs/{jobId} | Get status of the snapshot export job |
 | [**GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionSessionId**](#GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionSessionId) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/{sessionId} | Get the session details for the session ID |
 | [**GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionSessionIdSnapshotSnapshotId**](#GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionSessionIdSnapshotSnapshotId) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/{sessionId}/snapshot/{snapshotId} | Get the snapshot details for the snapshot ID |
 | [**GetWorkforcemanagementBusinessunitManagementunits**](#GetWorkforcemanagementBusinessunitManagementunits) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/managementunits | Get all authorized management units in the business unit |
@@ -77,6 +98,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetWorkforcemanagementBusinessunitSchedulingRun**](#GetWorkforcemanagementBusinessunitSchedulingRun) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduling/runs/{runId} | Get a scheduling run |
 | [**GetWorkforcemanagementBusinessunitSchedulingRunResult**](#GetWorkforcemanagementBusinessunitSchedulingRunResult) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduling/runs/{runId}/result | Get the result of a rescheduling operation |
 | [**GetWorkforcemanagementBusinessunitSchedulingRuns**](#GetWorkforcemanagementBusinessunitSchedulingRuns) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduling/runs | Get the list of scheduling runs |
+| [**GetWorkforcemanagementBusinessunitSchedulingpreferencesSettings**](#GetWorkforcemanagementBusinessunitSchedulingpreferencesSettings) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulingpreferences/settings | Get business unit scheduling preferences settings |
 | [**GetWorkforcemanagementBusinessunitServicegoaltemplate**](#GetWorkforcemanagementBusinessunitServicegoaltemplate) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/servicegoaltemplates/{serviceGoalTemplateId} | Get a service goal template |
 | [**GetWorkforcemanagementBusinessunitServicegoaltemplates**](#GetWorkforcemanagementBusinessunitServicegoaltemplates) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/servicegoaltemplates | Gets list of service goal templates |
 | [**GetWorkforcemanagementBusinessunitShifttradingTradesEvaluateJob**](#GetWorkforcemanagementBusinessunitShifttradingTradesEvaluateJob) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/shifttrading/trades/evaluate/jobs/{jobId} | View results of the evaluate shift trades in a management unit per week operation. Only the user who started the operation can query the status |
@@ -87,6 +109,8 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetWorkforcemanagementBusinessunitStaffinggroup**](#GetWorkforcemanagementBusinessunitStaffinggroup) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/{staffingGroupId} | Gets a staffing group |
 | [**GetWorkforcemanagementBusinessunitStaffinggroups**](#GetWorkforcemanagementBusinessunitStaffinggroups) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups | Gets a list of staffing groups |
 | [**GetWorkforcemanagementBusinessunitTimeofflimit**](#GetWorkforcemanagementBusinessunitTimeofflimit) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId} | Gets a time-off limit object |
+| [**GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJob**](#GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJob) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/granularityconversion/jobs/{jobId} | Query the convert time-off limit granularity job operation. Only the user who started the operation can query the status. |
+| [**GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJobs**](#GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJobs) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/granularityconversion/jobs | Query the list of convert time-off limit granularity job operation. |
 | [**GetWorkforcemanagementBusinessunitTimeofflimits**](#GetWorkforcemanagementBusinessunitTimeofflimits) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits | Gets a list of time-off limit objects |
 | [**GetWorkforcemanagementBusinessunitTimeoffplan**](#GetWorkforcemanagementBusinessunitTimeoffplan) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} | Gets a time-off plan |
 | [**GetWorkforcemanagementBusinessunitTimeoffplans**](#GetWorkforcemanagementBusinessunitTimeoffplans) | **Get** /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans | Gets a list of time-off plans |
@@ -125,12 +149,13 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetWorkforcemanagementManagementunitAdherence**](#GetWorkforcemanagementManagementunitAdherence) | **Get** /api/v2/workforcemanagement/managementunits/{managementUnitId}/adherence | Get a list of user schedule adherence records for the requested management unit |
 | [**GetWorkforcemanagementManagementunitAgent**](#GetWorkforcemanagementManagementunitAgent) | **Get** /api/v2/workforcemanagement/managementunits/{managementUnitId}/agents/{agentId} | Get data for agent in the management unit |
 | [**GetWorkforcemanagementManagementunitAgentShifttrades**](#GetWorkforcemanagementManagementunitAgentShifttrades) | **Get** /api/v2/workforcemanagement/managementunits/{managementUnitId}/agents/{agentId}/shifttrades | Gets all the shift trades for a given agent |
+| [**GetWorkforcemanagementManagementunitDecisionmetrics**](#GetWorkforcemanagementManagementunitDecisionmetrics) | **Get** /api/v2/workforcemanagement/managementunits/{managementUnitId}/decisionmetrics | Gets the decision metrics of all user in given management unit |
 | [**GetWorkforcemanagementManagementunitShifttradesMatched**](#GetWorkforcemanagementManagementunitShifttradesMatched) | **Get** /api/v2/workforcemanagement/managementunits/{managementUnitId}/shifttrades/matched | Gets a summary of all shift trades in the matched state |
 | [**GetWorkforcemanagementManagementunitShifttradesUsers**](#GetWorkforcemanagementManagementunitShifttradesUsers) | **Get** /api/v2/workforcemanagement/managementunits/{managementUnitId}/shifttrades/users | Gets list of users available for whom you can send direct shift trade requests |
 | [**GetWorkforcemanagementManagementunitTimeofflimit**](#GetWorkforcemanagementManagementunitTimeofflimit) | **Get** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId} | Gets a time off limit object |
 | [**GetWorkforcemanagementManagementunitTimeofflimits**](#GetWorkforcemanagementManagementunitTimeofflimits) | **Get** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits | Gets a list of time off limit objects under management unit. |
-| [**GetWorkforcemanagementManagementunitTimeoffplan**](#GetWorkforcemanagementManagementunitTimeoffplan) | **Get** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans/{timeOffPlanId} | Gets a time off plan |
-| [**GetWorkforcemanagementManagementunitTimeoffplans**](#GetWorkforcemanagementManagementunitTimeoffplans) | **Get** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans | Gets a list of time off plans |
+| [**GetWorkforcemanagementManagementunitTimeoffplan**](#GetWorkforcemanagementManagementunitTimeoffplan) | **Get** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans/{timeOffPlanId} | Gets a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead |
+| [**GetWorkforcemanagementManagementunitTimeoffplans**](#GetWorkforcemanagementManagementunitTimeoffplans) | **Get** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans | Gets a list of time off plans. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead |
 | [**GetWorkforcemanagementManagementunitUserTimeoffrequest**](#GetWorkforcemanagementManagementunitUserTimeoffrequest) | **Get** /api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId} | Get a time off request |
 | [**GetWorkforcemanagementManagementunitUserTimeoffrequestTimeofflimits**](#GetWorkforcemanagementManagementunitUserTimeoffrequestTimeofflimits) | **Get** /api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId}/timeofflimits | Retrieves time off limit, allocated and waitlisted values according to specific time off request |
 | [**GetWorkforcemanagementManagementunitUserTimeoffrequests**](#GetWorkforcemanagementManagementunitUserTimeoffrequests) | **Get** /api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests | Get a list of time off requests for a given user |
@@ -149,6 +174,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetWorkforcemanagementSchedulebidSchedulesets**](#GetWorkforcemanagementSchedulebidSchedulesets) | **Get** /api/v2/workforcemanagement/schedulebids/{bidId}/schedulesets | Gets an agent&#39;s schedule sets for a bid |
 | [**GetWorkforcemanagementSchedulebids**](#GetWorkforcemanagementSchedulebids) | **Get** /api/v2/workforcemanagement/schedulebids | Gets the list of schedule bids that belong to an agent. It will fetch an open bid or upcoming bid or a bid that is closed recently |
 | [**GetWorkforcemanagementSchedulingjob**](#GetWorkforcemanagementSchedulingjob) | **Get** /api/v2/workforcemanagement/schedulingjobs/{jobId} | Get status of the scheduling job |
+| [**GetWorkforcemanagementSchedulingpreferencesSettings**](#GetWorkforcemanagementSchedulingpreferencesSettings) | **Get** /api/v2/workforcemanagement/schedulingpreferences/settings | Get scheduling preferences settings for the agent&#39;s business unit |
 | [**GetWorkforcemanagementShifttrades**](#GetWorkforcemanagementShifttrades) | **Get** /api/v2/workforcemanagement/shifttrades | Gets all of my shift trades |
 | [**GetWorkforcemanagementShifttradingTradeJob**](#GetWorkforcemanagementShifttradingTradeJob) | **Get** /api/v2/workforcemanagement/shifttrading/trades/{tradeId}/jobs/{jobId} | View result of update trade operation. Only the user who started the operation can query the status |
 | [**GetWorkforcemanagementShifttradingTradeMatchJob**](#GetWorkforcemanagementShifttradingTradeMatchJob) | **Get** /api/v2/workforcemanagement/shifttrading/trades/{tradeId}/match/jobs/{jobId} | View result of match shift trade operation. Only the receiving user who started the operation can query the status. |
@@ -167,12 +193,20 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetWorkforcemanagementWorkplanbidPreferences**](#GetWorkforcemanagementWorkplanbidPreferences) | **Get** /api/v2/workforcemanagement/workplanbids/{bidId}/preferences | Gets an agent&#39;s work plan bidding preference |
 | [**GetWorkforcemanagementWorkplanbidWorkplans**](#GetWorkforcemanagementWorkplanbidWorkplans) | **Get** /api/v2/workforcemanagement/workplanbids/{bidId}/workplans | Gets an agent&#39;s work plans for a bid |
 | [**GetWorkforcemanagementWorkplanbids**](#GetWorkforcemanagementWorkplanbids) | **Get** /api/v2/workforcemanagement/workplanbids | Gets the list of work plan bids that belong to an agent |
+| [**PatchWorkforcemanagementAdherenceAdjustment**](#PatchWorkforcemanagementAdherenceAdjustment) | **Patch** /api/v2/workforcemanagement/adherence/adjustments/{adjustmentId} | Update an adherence adjustment for the current user |
+| [**PatchWorkforcemanagementAgentAdherenceAdjustment**](#PatchWorkforcemanagementAgentAdherenceAdjustment) | **Patch** /api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/{adjustmentId} | Update an adherence adjustment for the requested agent |
 | [**PatchWorkforcemanagementAgentAdherenceExplanation**](#PatchWorkforcemanagementAgentAdherenceExplanation) | **Patch** /api/v2/workforcemanagement/agents/{agentId}/adherence/explanations/{explanationId} | Update an adherence explanation |
+| [**PatchWorkforcemanagementAgentUnavailabletimes**](#PatchWorkforcemanagementAgentUnavailabletimes) | **Patch** /api/v2/workforcemanagement/agents/{agentId}/unavailabletimes | Update unavailable times for the requested agent |
 | [**PatchWorkforcemanagementAlternativeshiftsTrade**](#PatchWorkforcemanagementAlternativeshiftsTrade) | **Patch** /api/v2/workforcemanagement/alternativeshifts/trades/{tradeId} | Update my alternative shifts trade by trade ID |
 | [**PatchWorkforcemanagementAlternativeshiftsTradesStateJobs**](#PatchWorkforcemanagementAlternativeshiftsTradesStateJobs) | **Patch** /api/v2/workforcemanagement/alternativeshifts/trades/state/jobs | Bulk update alternative shift trade states |
 | [**PatchWorkforcemanagementBusinessunit**](#PatchWorkforcemanagementBusinessunit) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId} | Update business unit |
 | [**PatchWorkforcemanagementBusinessunitActivitycode**](#PatchWorkforcemanagementBusinessunitActivitycode) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes/{activityCodeId} | Update an activity code |
+| [**PatchWorkforcemanagementBusinessunitActivitycodesBulk**](#PatchWorkforcemanagementBusinessunitActivitycodesBulk) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes/bulk | Update multiple activity codes |
 | [**PatchWorkforcemanagementBusinessunitActivityplan**](#PatchWorkforcemanagementBusinessunitActivityplan) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId} | Update an activity plan |
+| [**PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk**](#PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/bulk | Update adherence adjustments in bulk for a business unit |
+| [**PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode**](#PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/{reasonCodeId} | Update an adherence adjustment reason code for a business unit |
+| [**PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk**](#PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/bulk | Update adherence adjustment reason codes in bulk for a business unit |
+| [**PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings**](#PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/settings | Update adherence adjustments settings for a business unit |
 | [**PatchWorkforcemanagementBusinessunitAlternativeshiftsSettings**](#PatchWorkforcemanagementBusinessunitAlternativeshiftsSettings) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/settings | Update alternative shifts settings for a business unit |
 | [**PatchWorkforcemanagementBusinessunitCapacityplan**](#PatchWorkforcemanagementBusinessunitCapacityplan) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/{capacityPlanId} | Update a capacity plan configuration |
 | [**PatchWorkforcemanagementBusinessunitMinimumstaffingSettings**](#PatchWorkforcemanagementBusinessunitMinimumstaffingSettings) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/minimumstaffing/settings | Update minimum staffing settings for a business unit |
@@ -183,6 +217,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PatchWorkforcemanagementBusinessunitSchedulebidGroupPreferences**](#PatchWorkforcemanagementBusinessunitSchedulebidGroupPreferences) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulebids/{bidId}/groups/{bidGroupId}/preferences | Overrides the assigned schedule bid for the specified agents |
 | [**PatchWorkforcemanagementBusinessunitSchedulerSettings**](#PatchWorkforcemanagementBusinessunitSchedulerSettings) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduler/settings | Update scheduler settings for a business unit |
 | [**PatchWorkforcemanagementBusinessunitSchedulingRun**](#PatchWorkforcemanagementBusinessunitSchedulingRun) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/scheduling/runs/{runId} | Mark a schedule run as applied |
+| [**PatchWorkforcemanagementBusinessunitSchedulingpreferencesSettings**](#PatchWorkforcemanagementBusinessunitSchedulingpreferencesSettings) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/schedulingpreferences/settings | Update business unit scheduling preferences settings |
 | [**PatchWorkforcemanagementBusinessunitServicegoaltemplate**](#PatchWorkforcemanagementBusinessunitServicegoaltemplate) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/servicegoaltemplates/{serviceGoalTemplateId} | Updates a service goal template |
 | [**PatchWorkforcemanagementBusinessunitStaffinggroup**](#PatchWorkforcemanagementBusinessunitStaffinggroup) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/{staffingGroupId} | Updates a staffing group |
 | [**PatchWorkforcemanagementBusinessunitTimeoffplan**](#PatchWorkforcemanagementBusinessunitTimeoffplan) | **Patch** /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} | Updates a time-off plan |
@@ -193,23 +228,28 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PatchWorkforcemanagementManagementunitAgents**](#PatchWorkforcemanagementManagementunitAgents) | **Patch** /api/v2/workforcemanagement/managementunits/{managementUnitId}/agents | Update agent configurations |
 | [**PatchWorkforcemanagementManagementunitAgentsWorkplansBulk**](#PatchWorkforcemanagementManagementunitAgentsWorkplansBulk) | **Patch** /api/v2/workforcemanagement/managementunits/{managementUnitId}/agents/workplans/bulk | Updates agent work plan configuration |
 | [**PatchWorkforcemanagementManagementunitTimeofflimit**](#PatchWorkforcemanagementManagementunitTimeofflimit) | **Patch** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId} | Updates a time off limit object. |
-| [**PatchWorkforcemanagementManagementunitTimeoffplan**](#PatchWorkforcemanagementManagementunitTimeoffplan) | **Patch** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans/{timeOffPlanId} | Updates a time off plan |
+| [**PatchWorkforcemanagementManagementunitTimeoffplan**](#PatchWorkforcemanagementManagementunitTimeoffplan) | **Patch** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans/{timeOffPlanId} | Updates a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead |
 | [**PatchWorkforcemanagementManagementunitTimeoffrequestUserIntegrationstatus**](#PatchWorkforcemanagementManagementunitTimeoffrequestUserIntegrationstatus) | **Patch** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/{timeOffRequestId}/users/{userId}/integrationstatus | Set integration status for a time off request. |
 | [**PatchWorkforcemanagementManagementunitUnavailabletimesSettings**](#PatchWorkforcemanagementManagementunitUnavailabletimesSettings) | **Patch** /api/v2/workforcemanagement/managementunits/{managementUnitId}/unavailabletimes/settings | Update management unit availability settings |
 | [**PatchWorkforcemanagementManagementunitUserTimeoffrequest**](#PatchWorkforcemanagementManagementunitUserTimeoffrequest) | **Patch** /api/v2/workforcemanagement/managementunits/{managementUnitId}/users/{userId}/timeoffrequests/{timeOffRequestId} | Update a time off request |
 | [**PatchWorkforcemanagementManagementunitWeekShifttrade**](#PatchWorkforcemanagementManagementunitWeekShifttrade) | **Patch** /api/v2/workforcemanagement/managementunits/{managementUnitId}/weeks/{weekDateId}/shifttrades/{tradeId} | Updates a shift trade. This route can only be called by the initiating agent |
 | [**PatchWorkforcemanagementManagementunitWorkplan**](#PatchWorkforcemanagementManagementunitWorkplan) | **Patch** /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplans/{workPlanId} | Update a work plan |
 | [**PatchWorkforcemanagementManagementunitWorkplanrotation**](#PatchWorkforcemanagementManagementunitWorkplanrotation) | **Patch** /api/v2/workforcemanagement/managementunits/{managementUnitId}/workplanrotations/{workPlanRotationId} | Update a work plan rotation |
+| [**PatchWorkforcemanagementSchedulingpreferences**](#PatchWorkforcemanagementSchedulingpreferences) | **Patch** /api/v2/workforcemanagement/schedulingpreferences | Update agent scheduling preferences |
 | [**PatchWorkforcemanagementTimeoffrequest**](#PatchWorkforcemanagementTimeoffrequest) | **Patch** /api/v2/workforcemanagement/timeoffrequests/{timeOffRequestId} | Update a time off request for the current user |
 | [**PatchWorkforcemanagementUnavailabletimes**](#PatchWorkforcemanagementUnavailabletimes) | **Patch** /api/v2/workforcemanagement/unavailabletimes | Update agent unavailable times |
 | [**PatchWorkforcemanagementUserWorkplanbidranks**](#PatchWorkforcemanagementUserWorkplanbidranks) | **Patch** /api/v2/workforcemanagement/users/{userId}/workplanbidranks | Update work plan bid ranks for a user |
 | [**PatchWorkforcemanagementUsersWorkplanbidranksBulk**](#PatchWorkforcemanagementUsersWorkplanbidranksBulk) | **Patch** /api/v2/workforcemanagement/users/workplanbidranks/bulk | Update bulk work plan bid ranks on users. Max 50 users can be updated at a time. |
 | [**PatchWorkforcemanagementWorkplanbidPreferences**](#PatchWorkforcemanagementWorkplanbidPreferences) | **Patch** /api/v2/workforcemanagement/workplanbids/{bidId}/preferences | Update an agent&#39;s work plan bidding preference |
+| [**PostWorkforcemanagementAdherenceAdjustments**](#PostWorkforcemanagementAdherenceAdjustments) | **Post** /api/v2/workforcemanagement/adherence/adjustments | Submit an adherence adjustment for the current user |
+| [**PostWorkforcemanagementAdherenceAdjustmentsQuery**](#PostWorkforcemanagementAdherenceAdjustmentsQuery) | **Post** /api/v2/workforcemanagement/adherence/adjustments/query | Query adherence adjustments for the current user |
 | [**PostWorkforcemanagementAdherenceExplanations**](#PostWorkforcemanagementAdherenceExplanations) | **Post** /api/v2/workforcemanagement/adherence/explanations | Submit an adherence explanation for the current user |
 | [**PostWorkforcemanagementAdherenceExplanationsQuery**](#PostWorkforcemanagementAdherenceExplanationsQuery) | **Post** /api/v2/workforcemanagement/adherence/explanations/query | Query adherence explanations for the current user |
 | [**PostWorkforcemanagementAdherenceHistoricalBulk**](#PostWorkforcemanagementAdherenceHistoricalBulk) | **Post** /api/v2/workforcemanagement/adherence/historical/bulk | Request a historical adherence report in bulk |
+| [**PostWorkforcemanagementAgentAdherenceAdjustmentsQuery**](#PostWorkforcemanagementAgentAdherenceAdjustmentsQuery) | **Post** /api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/query | Query adherence adjustments for the requested agent |
 | [**PostWorkforcemanagementAgentAdherenceExplanations**](#PostWorkforcemanagementAgentAdherenceExplanations) | **Post** /api/v2/workforcemanagement/agents/{agentId}/adherence/explanations | Add an adherence explanation for the requested user |
 | [**PostWorkforcemanagementAgentAdherenceExplanationsQuery**](#PostWorkforcemanagementAgentAdherenceExplanationsQuery) | **Post** /api/v2/workforcemanagement/agents/{agentId}/adherence/explanations/query | Query adherence explanations for the given agent across a specified range |
+| [**PostWorkforcemanagementAgentSchedulingpreferencesQuery**](#PostWorkforcemanagementAgentSchedulingpreferencesQuery) | **Post** /api/v2/workforcemanagement/agents/{agentId}/schedulingpreferences/query | Get agent scheduling preferences |
 | [**PostWorkforcemanagementAgentUnavailabletimesQuery**](#PostWorkforcemanagementAgentUnavailabletimesQuery) | **Post** /api/v2/workforcemanagement/agents/{agentId}/unavailabletimes/query | Get agent unavailable times |
 | [**PostWorkforcemanagementAgents**](#PostWorkforcemanagementAgents) | **Post** /api/v2/workforcemanagement/agents | Move agents in and out of management unit |
 | [**PostWorkforcemanagementAgentsIntegrationsHrisQuery**](#PostWorkforcemanagementAgentsIntegrationsHrisQuery) | **Post** /api/v2/workforcemanagement/agents/integrations/hris/query | Query integrations for agents |
@@ -224,8 +264,16 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostWorkforcemanagementAlternativeshiftsOffersSearchJobs**](#PostWorkforcemanagementAlternativeshiftsOffersSearchJobs) | **Post** /api/v2/workforcemanagement/alternativeshifts/offers/search/jobs | Request a search of alternative shift offers for a given shift |
 | [**PostWorkforcemanagementAlternativeshiftsTrades**](#PostWorkforcemanagementAlternativeshiftsTrades) | **Post** /api/v2/workforcemanagement/alternativeshifts/trades | Create my alternative shift trade using an existing offer&#39;s jobId |
 | [**PostWorkforcemanagementBusinessunitActivitycodes**](#PostWorkforcemanagementBusinessunitActivitycodes) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activitycodes | Create a new activity code |
+| [**PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs**](#PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/deletions/jobs | Delete an activity plan |
+| [**PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJobs**](#PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJobs) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/{sessionId}/users/deletions/jobs | Triggers a job to delete users from a session in the activity plan occurrence |
+| [**PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJobs**](#PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJobs) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/sessions/deletions/jobs | Triggers a job to delete sessions for the activity plan occurrence |
+| [**PostWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobs**](#PostWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobs) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/deletions/jobs | Delete occurrences for the activity plan |
 | [**PostWorkforcemanagementBusinessunitActivityplanRunsJobs**](#PostWorkforcemanagementBusinessunitActivityplanRunsJobs) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/runs/jobs | Run an activity plan manually |
 | [**PostWorkforcemanagementBusinessunitActivityplans**](#PostWorkforcemanagementBusinessunitActivityplans) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans | Create an activity plan |
+| [**PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQuery**](#PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQuery) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/query | Query adherence adjustments for a business unit. Results will be returned using cursor pagination |
+| [**PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs**](#PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/query/jobs | Creates an async query job for adherence adjustments in a business unit. |
+| [**PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes**](#PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes | Create an adherence adjustment reason code for a business unit |
+| [**PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk**](#PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/reasoncodes/bulk | Create adherence adjustment reason codes in bulk for a business unit |
 | [**PostWorkforcemanagementBusinessunitAdherenceExplanationsQuery**](#PostWorkforcemanagementBusinessunitAdherenceExplanationsQuery) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/explanations/query | Query adherence explanations across an entire business unit for the requested period |
 | [**PostWorkforcemanagementBusinessunitAgentschedulesSearch**](#PostWorkforcemanagementBusinessunitAgentschedulesSearch) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/agentschedules/search | Search published schedules |
 | [**PostWorkforcemanagementBusinessunitAlternativeshiftsTradesSearch**](#PostWorkforcemanagementBusinessunitAlternativeshiftsTradesSearch) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/alternativeshifts/trades/search | List alternative shifts trades for a given management unit or agent |
@@ -236,7 +284,12 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutomaticbestmethodWeekForecastForceregenerate**](#PostWorkforcemanagementBusinessunitCapacityplanningLongtermrequirementsAutomaticbestmethodWeekForecastForceregenerate) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplanning/longtermrequirements/automaticbestmethod/weeks/{weekDateId}/forecasts/{forecastId}/forceregenerate | Force regenerate the latest long term staffing requirements for a business unit |
 | [**PostWorkforcemanagementBusinessunitCapacityplans**](#PostWorkforcemanagementBusinessunitCapacityplans) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans | Create a new capacity plan |
 | [**PostWorkforcemanagementBusinessunitCapacityplansBulkRemove**](#PostWorkforcemanagementBusinessunitCapacityplansBulkRemove) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/bulk/remove | Delete capacity plans in a business unit |
+| [**PostWorkforcemanagementBusinessunitDecisionmetricsUpdate**](#PostWorkforcemanagementBusinessunitDecisionmetricsUpdate) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/decisionmetrics/update | Initiates the decision metrics update process |
+| [**PostWorkforcemanagementBusinessunitDecisionmetricsUpdateUploadurl**](#PostWorkforcemanagementBusinessunitDecisionmetricsUpdateUploadurl) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/decisionmetrics/update/uploadurl | Creates a signed upload URL for updating decision metrics |
 | [**PostWorkforcemanagementBusinessunitIntraday**](#PostWorkforcemanagementBusinessunitIntraday) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/intraday | Get intraday data for the given date for the requested planningGroupIds |
+| [**PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJobs**](#PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJobs) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/forecast/jobs | Create a session export job |
+| [**PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJobs**](#PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJobs) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/historical/jobs | Create a historical export job |
+| [**PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJobs**](#PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJobs) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/mainforecast/continuousforecast/session/export/snapshot/jobs | Create a snapshot export job |
 | [**PostWorkforcemanagementBusinessunitOpportunitiesBulkAdd**](#PostWorkforcemanagementBusinessunitOpportunitiesBulkAdd) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/bulk/add | Bulk add opportunities |
 | [**PostWorkforcemanagementBusinessunitOpportunitiesBulkPublish**](#PostWorkforcemanagementBusinessunitOpportunitiesBulkPublish) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/bulk/publish | Bulk publish opportunities |
 | [**PostWorkforcemanagementBusinessunitOpportunitiesBulkRemove**](#PostWorkforcemanagementBusinessunitOpportunitiesBulkRemove) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/opportunities/bulk/remove | Bulk remove opportunities |
@@ -259,8 +312,12 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostWorkforcemanagementBusinessunitStaffinggroups**](#PostWorkforcemanagementBusinessunitStaffinggroups) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups | Creates a new staffing group |
 | [**PostWorkforcemanagementBusinessunitStaffinggroupsPlanninggroupsQuery**](#PostWorkforcemanagementBusinessunitStaffinggroupsPlanninggroupsQuery) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/planninggroups/query | Gets a list of planning group to staffing groups list association |
 | [**PostWorkforcemanagementBusinessunitStaffinggroupsQuery**](#PostWorkforcemanagementBusinessunitStaffinggroupsQuery) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/staffinggroups/query | Gets staffing group associations for a list of user IDs |
+| [**PostWorkforcemanagementBusinessunitTimeofflimitGranularityconversion**](#PostWorkforcemanagementBusinessunitTimeofflimitGranularityconversion) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/granularityconversion | Converts existing time-off limit to another granularity. |
+| [**PostWorkforcemanagementBusinessunitTimeofflimitValuesImport**](#PostWorkforcemanagementBusinessunitTimeofflimitValuesImport) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/import | Starts importing the uploaded time-off limit values |
+| [**PostWorkforcemanagementBusinessunitTimeofflimitValuesImportUploadurl**](#PostWorkforcemanagementBusinessunitTimeofflimitValuesImportUploadurl) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/import/uploadurl | Creates a signed upload URL for importing values into time-off limit |
+| [**PostWorkforcemanagementBusinessunitTimeofflimitValuesQuery**](#PostWorkforcemanagementBusinessunitTimeofflimitValuesQuery) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query | Retrieves time-off limit related values based on a given set of filters. |
 | [**PostWorkforcemanagementBusinessunitTimeofflimits**](#PostWorkforcemanagementBusinessunitTimeofflimits) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits | Creates a new time-off limit object |
-| [**PostWorkforcemanagementBusinessunitTimeofflimitsValuesQuery**](#PostWorkforcemanagementBusinessunitTimeofflimitsValuesQuery) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/values/query | Retrieves time-off limit related values based on a given set of filters. |
+| [**PostWorkforcemanagementBusinessunitTimeofflimitsValuesQuery**](#PostWorkforcemanagementBusinessunitTimeofflimitsValuesQuery) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/values/query | Retrieves time-off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead |
 | [**PostWorkforcemanagementBusinessunitTimeoffplans**](#PostWorkforcemanagementBusinessunitTimeoffplans) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans | Creates a new time-off plan |
 | [**PostWorkforcemanagementBusinessunitUnavailabletimesSchedulesQuery**](#PostWorkforcemanagementBusinessunitUnavailabletimesSchedulesQuery) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/unavailabletimes/schedules/query | Get agent schedule generation unavailable times |
 | [**PostWorkforcemanagementBusinessunitUnavailabletimesSettingsQuery**](#PostWorkforcemanagementBusinessunitUnavailabletimesSettingsQuery) | **Post** /api/v2/workforcemanagement/businessunits/{businessUnitId}/unavailabletimes/settings/query | Query availability management units settings |
@@ -294,8 +351,8 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostWorkforcemanagementManagementunitSchedulesSearch**](#PostWorkforcemanagementManagementunitSchedulesSearch) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/schedules/search | Query published schedules for given given time range for set of users |
 | [**PostWorkforcemanagementManagementunitShrinkageJobs**](#PostWorkforcemanagementManagementunitShrinkageJobs) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/shrinkage/jobs | Request a historical shrinkage report |
 | [**PostWorkforcemanagementManagementunitTimeofflimits**](#PostWorkforcemanagementManagementunitTimeofflimits) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits | Creates a new time off limit object under management unit. |
-| [**PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery**](#PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/values/query | Retrieves time off limit related values based on a given set of filters. |
-| [**PostWorkforcemanagementManagementunitTimeoffplans**](#PostWorkforcemanagementManagementunitTimeoffplans) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans | Creates a new time off plan |
+| [**PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery**](#PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/values/query | Retrieves time off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead |
+| [**PostWorkforcemanagementManagementunitTimeoffplans**](#PostWorkforcemanagementManagementunitTimeoffplans) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffplans | Creates a new time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead |
 | [**PostWorkforcemanagementManagementunitTimeoffrequests**](#PostWorkforcemanagementManagementunitTimeoffrequests) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests | Create a new time off request |
 | [**PostWorkforcemanagementManagementunitTimeoffrequestsIntegrationstatusQuery**](#PostWorkforcemanagementManagementunitTimeoffrequestsIntegrationstatusQuery) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/integrationstatus/query | Retrieves integration statuses for a list of time off requests |
 | [**PostWorkforcemanagementManagementunitTimeoffrequestsQuery**](#PostWorkforcemanagementManagementunitTimeoffrequestsQuery) | **Post** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/query | Fetches time off requests matching the conditions specified in the request body |
@@ -315,6 +372,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostWorkforcemanagementManagementunits**](#PostWorkforcemanagementManagementunits) | **Post** /api/v2/workforcemanagement/managementunits | Add a management unit |
 | [**PostWorkforcemanagementNotificationsUpdate**](#PostWorkforcemanagementNotificationsUpdate) | **Post** /api/v2/workforcemanagement/notifications/update | Mark a list of notifications as read or unread |
 | [**PostWorkforcemanagementSchedules**](#PostWorkforcemanagementSchedules) | **Post** /api/v2/workforcemanagement/schedules | Get published schedule for the current user |
+| [**PostWorkforcemanagementSchedulingpreferencesQuery**](#PostWorkforcemanagementSchedulingpreferencesQuery) | **Post** /api/v2/workforcemanagement/schedulingpreferences/query | Get agent scheduling preferences |
 | [**PostWorkforcemanagementShifttradingTradeJobs**](#PostWorkforcemanagementShifttradingTradeJobs) | **Post** /api/v2/workforcemanagement/shifttrading/trades/{tradeId}/jobs | Updates a shift trade. This route can only be called by the initiating user |
 | [**PostWorkforcemanagementShifttradingTradeMatchJobs**](#PostWorkforcemanagementShifttradingTradeMatchJobs) | **Post** /api/v2/workforcemanagement/shifttrading/trades/{tradeId}/match/jobs | Matches a shift trade. This route can only be called by the receiving user |
 | [**PostWorkforcemanagementShifttradingTradeStateJobs**](#PostWorkforcemanagementShifttradingTradeStateJobs) | **Post** /api/v2/workforcemanagement/shifttrading/trades/{tradeId}/state/jobs | Update trade state by a user |
@@ -329,11 +387,73 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostWorkforcemanagementTimeoffrequestsIntegrationstatusQuery**](#PostWorkforcemanagementTimeoffrequestsIntegrationstatusQuery) | **Post** /api/v2/workforcemanagement/timeoffrequests/integrationstatus/query | Retrieves integration statuses for a list of current user time off requests |
 | [**PostWorkforcemanagementUnavailabletimesQuery**](#PostWorkforcemanagementUnavailabletimesQuery) | **Post** /api/v2/workforcemanagement/unavailabletimes/query | Get agent unavailable times |
 | [**PostWorkforcemanagementUnavailabletimesValidationJobs**](#PostWorkforcemanagementUnavailabletimesValidationJobs) | **Post** /api/v2/workforcemanagement/unavailabletimes/validation/jobs | Validates proposed changes to an agent&#39;s unavailable time spans against scheduling rules and constraints for a specific week |
+| [**PostWorkforcemanagementUsersActivity**](#PostWorkforcemanagementUsersActivity) | **Post** /api/v2/workforcemanagement/users/activity | Get a list of UserScheduleAdherence records for the requested users |
 | [**PutWorkforcemanagementAgentIntegrationsHris**](#PutWorkforcemanagementAgentIntegrationsHris) | **Put** /api/v2/workforcemanagement/agents/{agentId}/integrations/hris | Update integrations for agent |
 | [**PutWorkforcemanagementBusinessunitTimeofflimitValues**](#PutWorkforcemanagementBusinessunitTimeofflimitValues) | **Put** /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values | Sets daily values for a date range of time-off limit object |
 | [**PutWorkforcemanagementManagementunitTimeofflimitValues**](#PutWorkforcemanagementManagementunitTimeofflimitValues) | **Put** /api/v2/workforcemanagement/managementunits/{managementUnitId}/timeofflimits/{timeOffLimitId}/values | Sets daily values for a date range of time off limit object |
 | [**PutWorkforcemanagementSchedulebidPreference**](#PutWorkforcemanagementSchedulebidPreference) | **Put** /api/v2/workforcemanagement/schedulebids/{bidId}/preference | Update an agent&#39;s schedule set preference |
 
+
+
+## DeleteWorkforcemanagementAdherenceAdjustment
+
+> void DeleteWorkforcemanagementAdherenceAdjustment (string adjustmentId)
+
+
+Delete an adherence adjustment for the current user
+
+Requires ANY permissions: 
+
+* wfm:agentAdherenceAdjustments:delete
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class DeleteWorkforcemanagementAdherenceAdjustmentExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var adjustmentId = adjustmentId_example;  // string | The ID of the adherence adjustment to delete
+
+            try
+            { 
+                // Delete an adherence adjustment for the current user
+                apiInstance.DeleteWorkforcemanagementAdherenceAdjustment(adjustmentId);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.DeleteWorkforcemanagementAdherenceAdjustment: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **adjustmentId** | **string**| The ID of the adherence adjustment to delete |  |
+
+### Return type
+
+void (empty response body)
 
 
 ## DeleteWorkforcemanagementBusinessunit
@@ -456,6 +576,132 @@ namespace Example
 |------------- | ------------- | ------------- | -------------|
 | **businessUnitId** | **string**| The ID of the business unit, or &#39;mine&#39; for the business unit of the logged-in user. |  |
 | **activityCodeId** | **string**| The ID of the activity code to delete |  |
+
+### Return type
+
+void (empty response body)
+
+
+## DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode
+
+> void DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode (string businessUnitId, string reasonCodeId)
+
+
+Delete an adherence adjustment reason code for a business unit
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustmentsReasonCodes:delete
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodeExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var reasonCodeId = reasonCodeId_example;  // string | The ID of the reason code to delete
+
+            try
+            { 
+                // Delete an adherence adjustment reason code for a business unit
+                apiInstance.DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode(businessUnitId, reasonCodeId);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **reasonCodeId** | **string**| The ID of the reason code to delete |  |
+
+### Return type
+
+void (empty response body)
+
+
+## DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk
+
+> void DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk (string businessUnitId, List<string> ids)
+
+
+Delete adherence adjustment reason codes in bulk for a business unit
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustmentsReasonCodes:delete
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulkExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var ids = new List<string>(); // List<string> | The IDs of the reason codes to delete
+
+            try
+            { 
+                // Delete adherence adjustment reason codes in bulk for a business unit
+                apiInstance.DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(businessUnitId, ids);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **ids** | [**List<string>**](string)| The IDs of the reason codes to delete |  |
 
 ### Return type
 
@@ -1415,8 +1661,11 @@ void (empty response body)
 
 > void DeleteWorkforcemanagementManagementunitTimeofflimit (string managementUnitId, string timeOffLimitId)
 
+:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
+This resource has been deprecated
+:::
 
-Deletes a time off limit object
+Deletes a time off limit object. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId} instead
 
 Requires ANY permissions: 
 
@@ -1449,7 +1698,7 @@ namespace Example
 
             try
             { 
-                // Deletes a time off limit object
+                // Deletes a time off limit object. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId} instead
                 apiInstance.DeleteWorkforcemanagementManagementunitTimeofflimit(managementUnitId, timeOffLimitId);
             }
             catch (Exception e)
@@ -1478,8 +1727,11 @@ void (empty response body)
 
 > void DeleteWorkforcemanagementManagementunitTimeoffplan (string managementUnitId, string timeOffPlanId)
 
+:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
+This resource has been deprecated
+:::
 
-Deletes a time off plan
+Deletes a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
 
 Requires ANY permissions: 
 
@@ -1512,7 +1764,7 @@ namespace Example
 
             try
             { 
-                // Deletes a time off plan
+                // Deletes a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
                 apiInstance.DeleteWorkforcemanagementManagementunitTimeoffplan(managementUnitId, timeOffPlanId);
             }
             catch (Exception e)
@@ -1723,6 +1975,68 @@ namespace Example
 ### Return type
 
 [**List<UserScheduleAdherence>**](UserScheduleAdherence)
+
+
+## GetWorkforcemanagementAdherenceAdjustment
+
+> [**CurrentAgentAdherenceAdjustment**](CurrentAgentAdherenceAdjustment) GetWorkforcemanagementAdherenceAdjustment (string adjustmentId)
+
+
+Get an adherence adjustment for the current user
+
+Requires ANY permissions: 
+
+* wfm:agentAdherenceAdjustments:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementAdherenceAdjustmentExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var adjustmentId = adjustmentId_example;  // string | The ID of the adherence adjustment
+
+            try
+            { 
+                // Get an adherence adjustment for the current user
+                CurrentAgentAdherenceAdjustment result = apiInstance.GetWorkforcemanagementAdherenceAdjustment(adjustmentId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementAdherenceAdjustment: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **adjustmentId** | **string**| The ID of the adherence adjustment |  |
+
+### Return type
+
+[**CurrentAgentAdherenceAdjustment**](CurrentAgentAdherenceAdjustment)
 
 
 ## GetWorkforcemanagementAdherenceExplanation
@@ -1975,6 +2289,70 @@ namespace Example
 ### Return type
 
 [**WfmHistoricalAdherenceResponse**](WfmHistoricalAdherenceResponse)
+
+
+## GetWorkforcemanagementAgentAdherenceAdjustment
+
+> [**AdherenceAdjustment**](AdherenceAdjustment) GetWorkforcemanagementAgentAdherenceAdjustment (string agentId, string adjustmentId)
+
+
+Get an adherence adjustment for the requested agent
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustments:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementAgentAdherenceAdjustmentExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var agentId = agentId_example;  // string | The ID of the agent
+            var adjustmentId = adjustmentId_example;  // string | The ID of the adherence adjustment
+
+            try
+            { 
+                // Get an adherence adjustment for the requested agent
+                AdherenceAdjustment result = apiInstance.GetWorkforcemanagementAgentAdherenceAdjustment(agentId, adjustmentId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementAgentAdherenceAdjustment: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **agentId** | **string**| The ID of the agent |  |
+| **adjustmentId** | **string**| The ID of the adherence adjustment |  |
+
+### Return type
+
+[**AdherenceAdjustment**](AdherenceAdjustment)
 
 
 ## GetWorkforcemanagementAgentAdherenceExplanation
@@ -3129,6 +3507,340 @@ namespace Example
 [**ActivityPlanResponse**](ActivityPlanResponse)
 
 
+## GetWorkforcemanagementBusinessunitActivityplanDeletionsJob
+
+> [**ActivityPlanJobResponse**](ActivityPlanJobResponse) GetWorkforcemanagementBusinessunitActivityplanDeletionsJob (string businessUnitId, string activityPlanId, string jobId)
+
+
+Gets an activity plan deletion job
+
+Requires ANY permissions: 
+
+* wfm:activityPlanDeletionJob:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitActivityplanDeletionsJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var activityPlanId = activityPlanId_example;  // string | The ID of the activity plan associated with the deletion job
+            var jobId = jobId_example;  // string | The ID of the activity plan deletion job
+
+            try
+            { 
+                // Gets an activity plan deletion job
+                ActivityPlanJobResponse result = apiInstance.GetWorkforcemanagementBusinessunitActivityplanDeletionsJob(businessUnitId, activityPlanId, jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitActivityplanDeletionsJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **activityPlanId** | **string**| The ID of the activity plan associated with the deletion job |  |
+| **jobId** | **string**| The ID of the activity plan deletion job |  |
+
+### Return type
+
+[**ActivityPlanJobResponse**](ActivityPlanJobResponse)
+
+
+## GetWorkforcemanagementBusinessunitActivityplanJobs
+
+> [**ActivityPlanJobResponse**](ActivityPlanJobResponse) GetWorkforcemanagementBusinessunitActivityplanJobs (string businessUnitId, string activityPlanId)
+
+
+Gets the latest job for an activity plan in the business unit
+
+Requires ANY permissions: 
+
+* wfm:activityPlan:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitActivityplanJobsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var activityPlanId = activityPlanId_example;  // string | The ID of the activity plan associated with the run job
+
+            try
+            { 
+                // Gets the latest job for an activity plan in the business unit
+                ActivityPlanJobResponse result = apiInstance.GetWorkforcemanagementBusinessunitActivityplanJobs(businessUnitId, activityPlanId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitActivityplanJobs: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **activityPlanId** | **string**| The ID of the activity plan associated with the run job |  |
+
+### Return type
+
+[**ActivityPlanJobResponse**](ActivityPlanJobResponse)
+
+
+## GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJob
+
+> [**ActivityPlanJobResponse**](ActivityPlanJobResponse) GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJob (string businessUnitId, string activityPlanId, string occurrenceId, string sessionId, string jobId)
+
+
+Gets a session users deletion job
+
+Requires ANY permissions: 
+
+* wfm:activityPlanOccurrenceSessionUserDeletionJob:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var activityPlanId = activityPlanId_example;  // string | The ID of the activity plan
+            var occurrenceId = occurrenceId_example;  // string | The ID of the activity plan occurrence
+            var sessionId = sessionId_example;  // string | The ID of the activity plan occurrence session
+            var jobId = jobId_example;  // string | The ID of the activity plan occurrence session users deletion job
+
+            try
+            { 
+                // Gets a session users deletion job
+                ActivityPlanJobResponse result = apiInstance.GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJob(businessUnitId, activityPlanId, occurrenceId, sessionId, jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **activityPlanId** | **string**| The ID of the activity plan |  |
+| **occurrenceId** | **string**| The ID of the activity plan occurrence |  |
+| **sessionId** | **string**| The ID of the activity plan occurrence session |  |
+| **jobId** | **string**| The ID of the activity plan occurrence session users deletion job |  |
+
+### Return type
+
+[**ActivityPlanJobResponse**](ActivityPlanJobResponse)
+
+
+## GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJob
+
+> [**ActivityPlanJobResponse**](ActivityPlanJobResponse) GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJob (string businessUnitId, string activityPlanId, string occurrenceId, string jobId)
+
+
+Gets an activity plan sessions deletion job
+
+Requires ANY permissions: 
+
+* wfm:activityPlanOccurrenceSessionDeletionJob:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var activityPlanId = activityPlanId_example;  // string | The ID of the activity plan
+            var occurrenceId = occurrenceId_example;  // string | The ID of the activity plan occurrence
+            var jobId = jobId_example;  // string | The ID of the activity plan sessions deletion job
+
+            try
+            { 
+                // Gets an activity plan sessions deletion job
+                ActivityPlanJobResponse result = apiInstance.GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJob(businessUnitId, activityPlanId, occurrenceId, jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **activityPlanId** | **string**| The ID of the activity plan |  |
+| **occurrenceId** | **string**| The ID of the activity plan occurrence |  |
+| **jobId** | **string**| The ID of the activity plan sessions deletion job |  |
+
+### Return type
+
+[**ActivityPlanJobResponse**](ActivityPlanJobResponse)
+
+
+## GetWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJob
+
+> [**ActivityPlanJobResponse**](ActivityPlanJobResponse) GetWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJob (string businessUnitId, string activityPlanId, string jobId)
+
+
+Gets an occurrences deletion job
+
+Requires ANY permissions: 
+
+* wfm:activityPlanOccurrenceDeletionJob:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var activityPlanId = activityPlanId_example;  // string | The ID of the activity plan
+            var jobId = jobId_example;  // string | The ID of the activity plan occurrences deletion job
+
+            try
+            { 
+                // Gets an occurrences deletion job
+                ActivityPlanJobResponse result = apiInstance.GetWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJob(businessUnitId, activityPlanId, jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **activityPlanId** | **string**| The ID of the activity plan |  |
+| **jobId** | **string**| The ID of the activity plan occurrences deletion job |  |
+
+### Return type
+
+[**ActivityPlanJobResponse**](ActivityPlanJobResponse)
+
+
 ## GetWorkforcemanagementBusinessunitActivityplanRunsJob
 
 > [**ActivityPlanJobResponse**](ActivityPlanJobResponse) GetWorkforcemanagementBusinessunitActivityplanRunsJob (string businessUnitId, string activityPlanId, string jobId)
@@ -3319,6 +4031,450 @@ namespace Example
 ### Return type
 
 [**ActivityPlanJobListing**](ActivityPlanJobListing)
+
+
+## GetWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk
+
+> [**AdherenceAdjustmentsListing**](AdherenceAdjustmentsListing) GetWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk (string businessUnitId, List<string> adjustmentIds)
+
+
+Get adherence adjustments in bulk by ID for a business unit
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustments:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitAdherenceAdjustmentsBulkExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var adjustmentIds = new List<string>(); // List<string> | The IDs of the adherence adjustments to fetch
+
+            try
+            { 
+                // Get adherence adjustments in bulk by ID for a business unit
+                AdherenceAdjustmentsListing result = apiInstance.GetWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(businessUnitId, adjustmentIds);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **adjustmentIds** | [**List<string>**](string)| The IDs of the adherence adjustments to fetch |  |
+
+### Return type
+
+[**AdherenceAdjustmentsListing**](AdherenceAdjustmentsListing)
+
+
+## GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJob
+
+> [**BuAdherenceAdjustmentsQueryJob**](BuAdherenceAdjustmentsQueryJob) GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJob (string businessUnitId, string jobId)
+
+
+Query the status of an async adherence adjustments query job. Only the user who started the operation can query the status
+
+Job details are only retained if the initial request returned a 202 ACCEPTED response
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustments:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var jobId = jobId_example;  // string | The ID of the query job
+
+            try
+            { 
+                // Query the status of an async adherence adjustments query job. Only the user who started the operation can query the status
+                BuAdherenceAdjustmentsQueryJob result = apiInstance.GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJob(businessUnitId, jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **jobId** | **string**| The ID of the query job |  |
+
+### Return type
+
+[**BuAdherenceAdjustmentsQueryJob**](BuAdherenceAdjustmentsQueryJob)
+
+
+## GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs
+
+> [**BuAdherenceAdjustmentsQueryJobsReferenceListing**](BuAdherenceAdjustmentsQueryJobsReferenceListing) GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs (string businessUnitId)
+
+
+Get query job history for the logged in user.
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustments:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+
+            try
+            { 
+                // Get query job history for the logged in user.
+                BuAdherenceAdjustmentsQueryJobsReferenceListing result = apiInstance.GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs(businessUnitId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+
+### Return type
+
+[**BuAdherenceAdjustmentsQueryJobsReferenceListing**](BuAdherenceAdjustmentsQueryJobsReferenceListing)
+
+
+## GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode
+
+> [**AdherenceAdjustmentsReasonCode**](AdherenceAdjustmentsReasonCode) GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode (string businessUnitId, string reasonCodeId)
+
+
+Get an adherence adjustment reason code for a business unit
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustmentsReasonCodes:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodeExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var reasonCodeId = reasonCodeId_example;  // string | The ID of the reason code to fetch
+
+            try
+            { 
+                // Get an adherence adjustment reason code for a business unit
+                AdherenceAdjustmentsReasonCode result = apiInstance.GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode(businessUnitId, reasonCodeId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **reasonCodeId** | **string**| The ID of the reason code to fetch |  |
+
+### Return type
+
+[**AdherenceAdjustmentsReasonCode**](AdherenceAdjustmentsReasonCode)
+
+
+## GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes
+
+> [**AdherenceAdjustmentsReasonCodesListing**](AdherenceAdjustmentsReasonCodesListing) GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes (string businessUnitId)
+
+
+Get adherence adjustment reason codes for a business unit
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustmentsReasonCodes:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+
+            try
+            { 
+                // Get adherence adjustment reason codes for a business unit
+                AdherenceAdjustmentsReasonCodesListing result = apiInstance.GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes(businessUnitId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+
+### Return type
+
+[**AdherenceAdjustmentsReasonCodesListing**](AdherenceAdjustmentsReasonCodesListing)
+
+
+## GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk
+
+> [**AdherenceAdjustmentsReasonCodesListing**](AdherenceAdjustmentsReasonCodesListing) GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk (string businessUnitId, List<string> ids)
+
+
+Get adherence adjustment reason codes in bulk by ID for a business unit. This API can return deleted reason codes.
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustmentsReasonCodes:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulkExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var ids = new List<string>(); // List<string> | The IDs of the reason codes to fetch
+
+            try
+            { 
+                // Get adherence adjustment reason codes in bulk by ID for a business unit. This API can return deleted reason codes.
+                AdherenceAdjustmentsReasonCodesListing result = apiInstance.GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(businessUnitId, ids);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **ids** | [**List<string>**](string)| The IDs of the reason codes to fetch |  |
+
+### Return type
+
+[**AdherenceAdjustmentsReasonCodesListing**](AdherenceAdjustmentsReasonCodesListing)
+
+
+## GetWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings
+
+> [**BuAdherenceAdjustmentsSettings**](BuAdherenceAdjustmentsSettings) GetWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings (string businessUnitId)
+
+
+Get adherence adjustments settings for a business unit
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustmentsSettings:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitAdherenceAdjustmentsSettingsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+
+            try
+            { 
+                // Get adherence adjustments settings for a business unit
+                BuAdherenceAdjustmentsSettings result = apiInstance.GetWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings(businessUnitId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+
+### Return type
+
+[**BuAdherenceAdjustmentsSettings**](BuAdherenceAdjustmentsSettings)
 
 
 ## GetWorkforcemanagementBusinessunitAlternativeshiftsSettings
@@ -3903,6 +5059,70 @@ namespace Example
 [**CapacityPlansListResponse**](CapacityPlansListResponse)
 
 
+## GetWorkforcemanagementBusinessunitDecisionmetricsJob
+
+> [**DecisionMetricsUpdateJobResponse**](DecisionMetricsUpdateJobResponse) GetWorkforcemanagementBusinessunitDecisionmetricsJob (string businessUnitId, string jobId)
+
+
+Gets the status of the given job
+
+Requires ANY permissions: 
+
+* wfm:decisionMetrics:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitDecisionmetricsJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var jobId = jobId_example;  // string | The ID of the update job
+
+            try
+            { 
+                // Gets the status of the given job
+                DecisionMetricsUpdateJobResponse result = apiInstance.GetWorkforcemanagementBusinessunitDecisionmetricsJob(businessUnitId, jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitDecisionmetricsJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **jobId** | **string**| The ID of the update job |  |
+
+### Return type
+
+[**DecisionMetricsUpdateJobResponse**](DecisionMetricsUpdateJobResponse)
+
+
 ## GetWorkforcemanagementBusinessunitIntradayPlanninggroups
 
 > [**WfmIntradayPlanningGroupListing**](WfmIntradayPlanningGroupListing) GetWorkforcemanagementBusinessunitIntradayPlanninggroups (string businessUnitId, String date)
@@ -4029,6 +5249,198 @@ namespace Example
 ### Return type
 
 [**ContinuousForecastGetSessionResponse**](ContinuousForecastGetSessionResponse)
+
+
+## GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJob
+
+> [**AggregatedSessionExportJobStatus**](AggregatedSessionExportJobStatus) GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJob (string businessUnitId, string jobId)
+
+
+Get status of the session export job
+
+Requires ALL permissions: 
+
+* wfm:mainForecastExportForecast:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var jobId = jobId_example;  // string | The job ID
+
+            try
+            { 
+                // Get status of the session export job
+                AggregatedSessionExportJobStatus result = apiInstance.GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJob(businessUnitId, jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **jobId** | **string**| The job ID |  |
+
+### Return type
+
+[**AggregatedSessionExportJobStatus**](AggregatedSessionExportJobStatus)
+
+
+## GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJob
+
+> [**AggregatedHistoricalExportJobStatus**](AggregatedHistoricalExportJobStatus) GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJob (string businessUnitId, string jobId)
+
+
+Get status of the historical export job
+
+Requires ALL permissions: 
+
+* wfm:mainForecastExportHistorical:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var jobId = jobId_example;  // string | The job ID
+
+            try
+            { 
+                // Get status of the historical export job
+                AggregatedHistoricalExportJobStatus result = apiInstance.GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJob(businessUnitId, jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **jobId** | **string**| The job ID |  |
+
+### Return type
+
+[**AggregatedHistoricalExportJobStatus**](AggregatedHistoricalExportJobStatus)
+
+
+## GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJob
+
+> [**AggregatedSnapshotExportJobStatus**](AggregatedSnapshotExportJobStatus) GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJob (string businessUnitId, string jobId)
+
+
+Get status of the snapshot export job
+
+Requires ALL permissions: 
+
+* wfm:mainForecastExportSnapshot:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var jobId = jobId_example;  // string | The job ID
+
+            try
+            { 
+                // Get status of the snapshot export job
+                AggregatedSnapshotExportJobStatus result = apiInstance.GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJob(businessUnitId, jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **jobId** | **string**| The job ID |  |
+
+### Return type
+
+[**AggregatedSnapshotExportJobStatus**](AggregatedSnapshotExportJobStatus)
 
 
 ## GetWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionSessionId
@@ -4222,7 +5634,7 @@ namespace Example
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **businessUnitId** | **string**| The ID of the business unit, or &#39;mine&#39; for the business unit of the logged-in user. |  |
-| **feature** | **string**| If specified, the list of management units for which the user is authorized to use the requested feature will be returned | [optional] <br />**Values**: AgentHistoricalAdherence, AgentHistoricalAdherenceConformance, AgentSchedule, AgentAdherenceAdjustments, AgentTimeOffRequest, AgentWorkPlanBid, AgentScheduleBid, AgentShiftTrade, AlternativeShift, Coaching, Learning, AgentUnavailableTimes, AgentSelfScheduleJob, AgentSelfScheduleOffers, AgentSelfScheduleQuery, AgentSelfScheduleActivityMove, SelfScheduleSettings, AgentSelfScheduleSettings, AgentOpportunitiesQuery, AgentOpportunitiesEnrollments, AgentOpportunitiesEnrollmentsStatuses, AgentSchedulingPreferencesQuery, AgentSchedulingPreferences, AgentSchedulingPreferencesSettings, ActivityCodes, ActivityPlans, AdherenceAdjustmentsSettings, AdherenceAdjustmentsReasonCodes, AdherenceAdjustments, UnavailableTimes, Agents, BuActivityCodes, BusinessUnits, CapacityPlan, CapacityPlanForecastInputs, CapacityPlanPerformancePrediction, ContinuousForecast, HistoricalAdherence, HistoricalShrinkage, IntradayMonitoring, BuIntradayMonitoring, ManagementUnits, RealTimeAdherence, Schedules, BuSchedules, ServiceGoalTemplates, PlanningGroups, LongTermStaffing, ShiftTrading, ShortTermForecasts, BuShortTermForecasts, StaffingGroups, TimeOffPlans, TimeOffRequests, TimeOffLimits, WorkPlanBids, WorkPlanBidGroups, WorkPlanRotations, WorkPlans, ScheduleBid, ScheduleBidGroup, Opportunities, OpportunitiesQuery, OpportunitiesEnrollmentsQuery, OpportunitiesExternalActivitiesQuery, OpportunitiesStatuses, OpportunitiesEnrollmentsStatuses, SchedulingPreferencesQuery, SchedulingPreferencesSettings, DecisionMetrics |
+| **feature** | **string**| If specified, the list of management units for which the user is authorized to use the requested feature will be returned | [optional] <br />**Values**: AgentHistoricalAdherence, AgentHistoricalAdherenceConformance, AgentSchedule, AgentAdherenceAdjustments, AgentTimeOffRequest, AgentWorkPlanBid, AgentScheduleBid, AgentShiftTrade, AlternativeShift, Coaching, Learning, AgentUnavailableTimes, AgentSelfScheduleJob, AgentSelfScheduleOffers, AgentSelfScheduleQuery, AgentSelfScheduleActivityMove, SelfScheduleSettings, AgentSelfScheduleSettings, AgentOpportunitiesQuery, AgentOpportunitiesEnrollments, AgentOpportunitiesEnrollmentsStatuses, AgentSchedulingPreferencesQuery, AgentSchedulingPreferences, AgentSchedulingPreferencesSettings, ActivityCodes, ActivityPlans, AdherenceAdjustmentsSettings, AdherenceAdjustmentsReasonCodes, AdherenceAdjustments, UnavailableTimes, Agents, BuActivityCodes, BusinessUnits, CapacityPlan, CapacityPlanForecast, CapacityPlanForecastInputs, CapacityPlanPerformancePrediction, ContinuousForecast, MainForecastDiagnostics, PredictionsForecastingScenarioJobs, PredictionsForecastingScenarios, HistoricalAdherence, HistoricalShrinkage, IntradayMonitoring, BuIntradayMonitoring, ManagementUnits, RealTimeAdherence, Schedules, BuSchedules, ServiceGoalTemplates, PlanningGroups, LongTermStaffing, ShiftTrading, ShortTermForecasts, BuShortTermForecasts, StaffingGroups, TimeOffPlans, TimeOffRequests, TimeOffLimits, WorkPlanBids, WorkPlanBidGroups, WorkPlanRotations, WorkPlans, ScheduleBid, ScheduleBidGroup, Opportunities, OpportunitiesQuery, OpportunitiesEnrollmentsQuery, OpportunitiesExternalActivitiesQuery, OpportunitiesStatuses, OpportunitiesEnrollmentsStatuses, SchedulingPreferencesQuery, SchedulingPreferencesSettings, DecisionMetrics |
 | **divisionId** | **string**| If specified, the list of management units belonging to the specified division will be returned | [optional]  |
 
 ### Return type
@@ -5074,6 +6486,70 @@ namespace Example
 [**BuScheduleRunListing**](BuScheduleRunListing)
 
 
+## GetWorkforcemanagementBusinessunitSchedulingpreferencesSettings
+
+> [**BusinessUnitSchedulingPreferencesSettingsResponse**](BusinessUnitSchedulingPreferencesSettingsResponse) GetWorkforcemanagementBusinessunitSchedulingpreferencesSettings (string businessUnitId)
+
+
+Get business unit scheduling preferences settings
+
+GetWorkforcemanagementBusinessunitSchedulingpreferencesSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires ANY permissions: 
+
+* wfm:schedulingPreferencesSettings:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitSchedulingpreferencesSettingsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+
+            try
+            { 
+                // Get business unit scheduling preferences settings
+                BusinessUnitSchedulingPreferencesSettingsResponse result = apiInstance.GetWorkforcemanagementBusinessunitSchedulingpreferencesSettings(businessUnitId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitSchedulingpreferencesSettings: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+
+### Return type
+
+[**BusinessUnitSchedulingPreferencesSettingsResponse**](BusinessUnitSchedulingPreferencesSettingsResponse)
+
+
 ## GetWorkforcemanagementBusinessunitServicegoaltemplate
 
 > [**ServiceGoalTemplate**](ServiceGoalTemplate) GetWorkforcemanagementBusinessunitServicegoaltemplate (string businessUnitId, string serviceGoalTemplateId, List<string> expand = null)
@@ -5733,6 +7209,138 @@ namespace Example
 ### Return type
 
 [**BuTimeOffLimitResponse**](BuTimeOffLimitResponse)
+
+
+## GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJob
+
+> [**BuConvertTimeOffLimitGranularityJobResponse**](BuConvertTimeOffLimitGranularityJobResponse) GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJob (string businessUnitId, string timeOffLimitId, string jobId)
+
+
+Query the convert time-off limit granularity job operation. Only the user who started the operation can query the status.
+
+Requires ANY permissions: 
+
+* wfm:timeOffLimit:convertGranularity
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var timeOffLimitId = timeOffLimitId_example;  // string | The ID of the time-off limit
+            var jobId = jobId_example;  // string | The ID of the convert time off limit granularity job
+
+            try
+            { 
+                // Query the convert time-off limit granularity job operation. Only the user who started the operation can query the status.
+                BuConvertTimeOffLimitGranularityJobResponse result = apiInstance.GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJob(businessUnitId, timeOffLimitId, jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **timeOffLimitId** | **string**| The ID of the time-off limit |  |
+| **jobId** | **string**| The ID of the convert time off limit granularity job |  |
+
+### Return type
+
+[**BuConvertTimeOffLimitGranularityJobResponse**](BuConvertTimeOffLimitGranularityJobResponse)
+
+
+## GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJobs
+
+> [**BuConvertTimeOffGranularityLimitJobListing**](BuConvertTimeOffGranularityLimitJobListing) GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJobs (string businessUnitId, string timeOffLimitId, string statuses = null)
+
+
+Query the list of convert time-off limit granularity job operation.
+
+Requires ANY permissions: 
+
+* wfm:timeOffLimit:convertGranularity
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJobsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var timeOffLimitId = timeOffLimitId_example;  // string | The ID of the time-off limit
+            var statuses = statuses_example;  // string | Status to filter the list of jobs (optional) 
+
+            try
+            { 
+                // Query the list of convert time-off limit granularity job operation.
+                BuConvertTimeOffGranularityLimitJobListing result = apiInstance.GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJobs(businessUnitId, timeOffLimitId, statuses);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementBusinessunitTimeofflimitGranularityconversionJobs: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **timeOffLimitId** | **string**| The ID of the time-off limit |  |
+| **statuses** | **string**| Status to filter the list of jobs | [optional] <br />**Values**: Complete, Error, Processing |
+
+### Return type
+
+[**BuConvertTimeOffGranularityLimitJobListing**](BuConvertTimeOffGranularityLimitJobListing)
 
 
 ## GetWorkforcemanagementBusinessunitTimeofflimits
@@ -7339,7 +8947,7 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **feature** | **string**| If specified, the list of business units for which the user is authorized to use the requested feature will be returned | [optional] <br />**Values**: AgentHistoricalAdherence, AgentHistoricalAdherenceConformance, AgentSchedule, AgentAdherenceAdjustments, AgentTimeOffRequest, AgentWorkPlanBid, AgentScheduleBid, AgentShiftTrade, AlternativeShift, Coaching, Learning, AgentUnavailableTimes, AgentSelfScheduleJob, AgentSelfScheduleOffers, AgentSelfScheduleQuery, AgentSelfScheduleActivityMove, SelfScheduleSettings, AgentSelfScheduleSettings, AgentOpportunitiesQuery, AgentOpportunitiesEnrollments, AgentOpportunitiesEnrollmentsStatuses, AgentSchedulingPreferencesQuery, AgentSchedulingPreferences, AgentSchedulingPreferencesSettings, ActivityCodes, ActivityPlans, AdherenceAdjustmentsSettings, AdherenceAdjustmentsReasonCodes, AdherenceAdjustments, UnavailableTimes, Agents, BuActivityCodes, BusinessUnits, CapacityPlan, CapacityPlanForecastInputs, CapacityPlanPerformancePrediction, ContinuousForecast, HistoricalAdherence, HistoricalShrinkage, IntradayMonitoring, BuIntradayMonitoring, ManagementUnits, RealTimeAdherence, Schedules, BuSchedules, ServiceGoalTemplates, PlanningGroups, LongTermStaffing, ShiftTrading, ShortTermForecasts, BuShortTermForecasts, StaffingGroups, TimeOffPlans, TimeOffRequests, TimeOffLimits, WorkPlanBids, WorkPlanBidGroups, WorkPlanRotations, WorkPlans, ScheduleBid, ScheduleBidGroup, Opportunities, OpportunitiesQuery, OpportunitiesEnrollmentsQuery, OpportunitiesExternalActivitiesQuery, OpportunitiesStatuses, OpportunitiesEnrollmentsStatuses, SchedulingPreferencesQuery, SchedulingPreferencesSettings, DecisionMetrics |
+| **feature** | **string**| If specified, the list of business units for which the user is authorized to use the requested feature will be returned | [optional] <br />**Values**: AgentHistoricalAdherence, AgentHistoricalAdherenceConformance, AgentSchedule, AgentAdherenceAdjustments, AgentTimeOffRequest, AgentWorkPlanBid, AgentScheduleBid, AgentShiftTrade, AlternativeShift, Coaching, Learning, AgentUnavailableTimes, AgentSelfScheduleJob, AgentSelfScheduleOffers, AgentSelfScheduleQuery, AgentSelfScheduleActivityMove, SelfScheduleSettings, AgentSelfScheduleSettings, AgentOpportunitiesQuery, AgentOpportunitiesEnrollments, AgentOpportunitiesEnrollmentsStatuses, AgentSchedulingPreferencesQuery, AgentSchedulingPreferences, AgentSchedulingPreferencesSettings, ActivityCodes, ActivityPlans, AdherenceAdjustmentsSettings, AdherenceAdjustmentsReasonCodes, AdherenceAdjustments, UnavailableTimes, Agents, BuActivityCodes, BusinessUnits, CapacityPlan, CapacityPlanForecast, CapacityPlanForecastInputs, CapacityPlanPerformancePrediction, ContinuousForecast, MainForecastDiagnostics, PredictionsForecastingScenarioJobs, PredictionsForecastingScenarios, HistoricalAdherence, HistoricalShrinkage, IntradayMonitoring, BuIntradayMonitoring, ManagementUnits, RealTimeAdherence, Schedules, BuSchedules, ServiceGoalTemplates, PlanningGroups, LongTermStaffing, ShiftTrading, ShortTermForecasts, BuShortTermForecasts, StaffingGroups, TimeOffPlans, TimeOffRequests, TimeOffLimits, WorkPlanBids, WorkPlanBidGroups, WorkPlanRotations, WorkPlans, ScheduleBid, ScheduleBidGroup, Opportunities, OpportunitiesQuery, OpportunitiesEnrollmentsQuery, OpportunitiesExternalActivitiesQuery, OpportunitiesStatuses, OpportunitiesEnrollmentsStatuses, SchedulingPreferencesQuery, SchedulingPreferencesSettings, DecisionMetrics |
 | **divisionId** | **string**| If specified, the list of business units belonging to the specified division will be returned | [optional]  |
 
 ### Return type
@@ -8326,6 +9934,68 @@ namespace Example
 [**ShiftTradeListResponse**](ShiftTradeListResponse)
 
 
+## GetWorkforcemanagementManagementunitDecisionmetrics
+
+> [**DecisionMetricsResponse**](DecisionMetricsResponse) GetWorkforcemanagementManagementunitDecisionmetrics (string managementUnitId)
+
+
+Gets the decision metrics of all user in given management unit
+
+Requires ANY permissions: 
+
+* wfm:decisionMetrics:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementManagementunitDecisionmetricsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var managementUnitId = managementUnitId_example;  // string | The ID of the management unit
+
+            try
+            { 
+                // Gets the decision metrics of all user in given management unit
+                DecisionMetricsResponse result = apiInstance.GetWorkforcemanagementManagementunitDecisionmetrics(managementUnitId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementManagementunitDecisionmetrics: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **managementUnitId** | **string**| The ID of the management unit |  |
+
+### Return type
+
+[**DecisionMetricsResponse**](DecisionMetricsResponse)
+
+
 ## GetWorkforcemanagementManagementunitShifttradesMatched
 
 > [**ShiftTradeMatchesSummaryResponse**](ShiftTradeMatchesSummaryResponse) GetWorkforcemanagementManagementunitShifttradesMatched (string managementUnitId)
@@ -8460,10 +10130,13 @@ namespace Example
 
 > [**TimeOffLimit**](TimeOffLimit) GetWorkforcemanagementManagementunitTimeofflimit (string managementUnitId, string timeOffLimitId)
 
+:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
+This resource has been deprecated
+:::
 
 Gets a time off limit object
 
-Returns properties of time off limit object, but not daily values.
+Returns properties of time off limit object, but not daily values. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId} instead
 
 Requires ANY permissions: 
 
@@ -8526,10 +10199,13 @@ namespace Example
 
 > [**TimeOffLimitListing**](TimeOffLimitListing) GetWorkforcemanagementManagementunitTimeofflimits (string managementUnitId)
 
+:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
+This resource has been deprecated
+:::
 
 Gets a list of time off limit objects under management unit.
 
-Currently only one time off limit object is allowed under management unit, so the list contains either 0 or 1 element.
+Currently only one time off limit object is allowed under management unit, so the list contains either 0 or 1 element. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits instead
 
 Requires ANY permissions: 
 
@@ -8591,8 +10267,11 @@ namespace Example
 
 > [**TimeOffPlan**](TimeOffPlan) GetWorkforcemanagementManagementunitTimeoffplan (string managementUnitId, string timeOffPlanId)
 
+:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
+This resource has been deprecated
+:::
 
-Gets a time off plan
+Gets a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
 
 Requires ANY permissions: 
 
@@ -8625,7 +10304,7 @@ namespace Example
 
             try
             { 
-                // Gets a time off plan
+                // Gets a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
                 TimeOffPlan result = apiInstance.GetWorkforcemanagementManagementunitTimeoffplan(managementUnitId, timeOffPlanId);
                 Debug.WriteLine(result);
             }
@@ -8655,8 +10334,11 @@ namespace Example
 
 > [**TimeOffPlanListing**](TimeOffPlanListing) GetWorkforcemanagementManagementunitTimeoffplans (string managementUnitId)
 
+:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
+This resource has been deprecated
+:::
 
-Gets a list of time off plans
+Gets a list of time off plans. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead
 
 Requires ANY permissions: 
 
@@ -8688,7 +10370,7 @@ namespace Example
 
             try
             { 
-                // Gets a list of time off plans
+                // Gets a list of time off plans. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead
                 TimeOffPlanListing result = apiInstance.GetWorkforcemanagementManagementunitTimeoffplans(managementUnitId);
                 Debug.WriteLine(result);
             }
@@ -9534,7 +11216,7 @@ namespace Example
 | **pageSize** | **int?**| Deprecated, paging is not supported | [optional]  |
 | **pageNumber** | **int?**| Deprecated, paging is not supported | [optional]  |
 | **expand** | **string**| Deprecated, expand settings on the single MU route | [optional] <br />**Values**: details |
-| **feature** | **string**| If specified, the list of management units for which the user is authorized to use the requested feature will be returned | [optional] <br />**Values**: AgentHistoricalAdherence, AgentHistoricalAdherenceConformance, AgentSchedule, AgentAdherenceAdjustments, AgentTimeOffRequest, AgentWorkPlanBid, AgentScheduleBid, AgentShiftTrade, AlternativeShift, Coaching, Learning, AgentUnavailableTimes, AgentSelfScheduleJob, AgentSelfScheduleOffers, AgentSelfScheduleQuery, AgentSelfScheduleActivityMove, SelfScheduleSettings, AgentSelfScheduleSettings, AgentOpportunitiesQuery, AgentOpportunitiesEnrollments, AgentOpportunitiesEnrollmentsStatuses, AgentSchedulingPreferencesQuery, AgentSchedulingPreferences, AgentSchedulingPreferencesSettings, ActivityCodes, ActivityPlans, AdherenceAdjustmentsSettings, AdherenceAdjustmentsReasonCodes, AdherenceAdjustments, UnavailableTimes, Agents, BuActivityCodes, BusinessUnits, CapacityPlan, CapacityPlanForecastInputs, CapacityPlanPerformancePrediction, ContinuousForecast, HistoricalAdherence, HistoricalShrinkage, IntradayMonitoring, BuIntradayMonitoring, ManagementUnits, RealTimeAdherence, Schedules, BuSchedules, ServiceGoalTemplates, PlanningGroups, LongTermStaffing, ShiftTrading, ShortTermForecasts, BuShortTermForecasts, StaffingGroups, TimeOffPlans, TimeOffRequests, TimeOffLimits, WorkPlanBids, WorkPlanBidGroups, WorkPlanRotations, WorkPlans, ScheduleBid, ScheduleBidGroup, Opportunities, OpportunitiesQuery, OpportunitiesEnrollmentsQuery, OpportunitiesExternalActivitiesQuery, OpportunitiesStatuses, OpportunitiesEnrollmentsStatuses, SchedulingPreferencesQuery, SchedulingPreferencesSettings, DecisionMetrics |
+| **feature** | **string**| If specified, the list of management units for which the user is authorized to use the requested feature will be returned | [optional] <br />**Values**: AgentHistoricalAdherence, AgentHistoricalAdherenceConformance, AgentSchedule, AgentAdherenceAdjustments, AgentTimeOffRequest, AgentWorkPlanBid, AgentScheduleBid, AgentShiftTrade, AlternativeShift, Coaching, Learning, AgentUnavailableTimes, AgentSelfScheduleJob, AgentSelfScheduleOffers, AgentSelfScheduleQuery, AgentSelfScheduleActivityMove, SelfScheduleSettings, AgentSelfScheduleSettings, AgentOpportunitiesQuery, AgentOpportunitiesEnrollments, AgentOpportunitiesEnrollmentsStatuses, AgentSchedulingPreferencesQuery, AgentSchedulingPreferences, AgentSchedulingPreferencesSettings, ActivityCodes, ActivityPlans, AdherenceAdjustmentsSettings, AdherenceAdjustmentsReasonCodes, AdherenceAdjustments, UnavailableTimes, Agents, BuActivityCodes, BusinessUnits, CapacityPlan, CapacityPlanForecast, CapacityPlanForecastInputs, CapacityPlanPerformancePrediction, ContinuousForecast, MainForecastDiagnostics, PredictionsForecastingScenarioJobs, PredictionsForecastingScenarios, HistoricalAdherence, HistoricalShrinkage, IntradayMonitoring, BuIntradayMonitoring, ManagementUnits, RealTimeAdherence, Schedules, BuSchedules, ServiceGoalTemplates, PlanningGroups, LongTermStaffing, ShiftTrading, ShortTermForecasts, BuShortTermForecasts, StaffingGroups, TimeOffPlans, TimeOffRequests, TimeOffLimits, WorkPlanBids, WorkPlanBidGroups, WorkPlanRotations, WorkPlans, ScheduleBid, ScheduleBidGroup, Opportunities, OpportunitiesQuery, OpportunitiesEnrollmentsQuery, OpportunitiesExternalActivitiesQuery, OpportunitiesStatuses, OpportunitiesEnrollmentsStatuses, SchedulingPreferencesQuery, SchedulingPreferencesSettings, DecisionMetrics |
 | **divisionId** | **string**| If specified, the list of management units belonging to the specified division will be returned | [optional]  |
 
 ### Return type
@@ -9903,6 +11585,65 @@ namespace Example
 ### Return type
 
 [**SchedulingStatusResponse**](SchedulingStatusResponse)
+
+
+## GetWorkforcemanagementSchedulingpreferencesSettings
+
+> [**BusinessUnitSchedulingPreferencesSettingsResponse**](BusinessUnitSchedulingPreferencesSettingsResponse) GetWorkforcemanagementSchedulingpreferencesSettings ()
+
+
+Get scheduling preferences settings for the agent's business unit
+
+GetWorkforcemanagementSchedulingpreferencesSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires ANY permissions: 
+
+* wfm:agentSchedulingPreferencesSettings:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetWorkforcemanagementSchedulingpreferencesSettingsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+
+            try
+            { 
+                // Get scheduling preferences settings for the agent's business unit
+                BusinessUnitSchedulingPreferencesSettingsResponse result = apiInstance.GetWorkforcemanagementSchedulingpreferencesSettings();
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.GetWorkforcemanagementSchedulingpreferencesSettings: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does require any parameters.
+
+### Return type
+
+[**BusinessUnitSchedulingPreferencesSettingsResponse**](BusinessUnitSchedulingPreferencesSettingsResponse)
 
 
 ## GetWorkforcemanagementShifttrades
@@ -11024,6 +12765,136 @@ This endpoint does require any parameters.
 [**AgentWorkPlanBids**](AgentWorkPlanBids)
 
 
+## PatchWorkforcemanagementAdherenceAdjustment
+
+> [**CurrentAgentAdherenceAdjustment**](CurrentAgentAdherenceAdjustment) PatchWorkforcemanagementAdherenceAdjustment (string adjustmentId, UpdateAdherenceAdjustmentAgentRequest body)
+
+
+Update an adherence adjustment for the current user
+
+Requires ANY permissions: 
+
+* wfm:agentAdherenceAdjustments:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchWorkforcemanagementAdherenceAdjustmentExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var adjustmentId = adjustmentId_example;  // string | The ID of the adherence adjustment to update
+            var body = new UpdateAdherenceAdjustmentAgentRequest(); // UpdateAdherenceAdjustmentAgentRequest | body
+
+            try
+            { 
+                // Update an adherence adjustment for the current user
+                CurrentAgentAdherenceAdjustment result = apiInstance.PatchWorkforcemanagementAdherenceAdjustment(adjustmentId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PatchWorkforcemanagementAdherenceAdjustment: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **adjustmentId** | **string**| The ID of the adherence adjustment to update |  |
+| **body** | [**UpdateAdherenceAdjustmentAgentRequest**](UpdateAdherenceAdjustmentAgentRequest)| body |  |
+
+### Return type
+
+[**CurrentAgentAdherenceAdjustment**](CurrentAgentAdherenceAdjustment)
+
+
+## PatchWorkforcemanagementAgentAdherenceAdjustment
+
+> [**AdherenceAdjustment**](AdherenceAdjustment) PatchWorkforcemanagementAgentAdherenceAdjustment (string agentId, string adjustmentId, UpdateAdherenceAdjustmentAdminRequest body)
+
+
+Update an adherence adjustment for the requested agent
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustments:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchWorkforcemanagementAgentAdherenceAdjustmentExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var agentId = agentId_example;  // string | The ID of the agent
+            var adjustmentId = adjustmentId_example;  // string | The ID of the adherence adjustment
+            var body = new UpdateAdherenceAdjustmentAdminRequest(); // UpdateAdherenceAdjustmentAdminRequest | body
+
+            try
+            { 
+                // Update an adherence adjustment for the requested agent
+                AdherenceAdjustment result = apiInstance.PatchWorkforcemanagementAgentAdherenceAdjustment(agentId, adjustmentId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PatchWorkforcemanagementAgentAdherenceAdjustment: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **agentId** | **string**| The ID of the agent |  |
+| **adjustmentId** | **string**| The ID of the adherence adjustment |  |
+| **body** | [**UpdateAdherenceAdjustmentAdminRequest**](UpdateAdherenceAdjustmentAdminRequest)| body |  |
+
+### Return type
+
+[**AdherenceAdjustment**](AdherenceAdjustment)
+
+
 ## PatchWorkforcemanagementAgentAdherenceExplanation
 
 > [**AdherenceExplanationAsyncResponse**](AdherenceExplanationAsyncResponse) PatchWorkforcemanagementAgentAdherenceExplanation (string agentId, string explanationId, UpdateAdherenceExplanationStatusRequest body)
@@ -11088,6 +12959,72 @@ namespace Example
 ### Return type
 
 [**AdherenceExplanationAsyncResponse**](AdherenceExplanationAsyncResponse)
+
+
+## PatchWorkforcemanagementAgentUnavailabletimes
+
+> [**BulkUpdateAgentUnavailableTimesResponse**](BulkUpdateAgentUnavailableTimesResponse) PatchWorkforcemanagementAgentUnavailabletimes (string agentId, UpdateUnavailableTimesRequest body)
+
+
+Update unavailable times for the requested agent
+
+Large requests will be partitioned into multiple internal processing batches. Validation will occur against each internal batch independently rather than against the final combined state represented by the entire request
+
+Requires ANY permissions: 
+
+* wfm:unavailableTimes:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchWorkforcemanagementAgentUnavailabletimesExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var agentId = agentId_example;  // string | The ID of the agent
+            var body = new UpdateUnavailableTimesRequest(); // UpdateUnavailableTimesRequest | body
+
+            try
+            { 
+                // Update unavailable times for the requested agent
+                BulkUpdateAgentUnavailableTimesResponse result = apiInstance.PatchWorkforcemanagementAgentUnavailabletimes(agentId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PatchWorkforcemanagementAgentUnavailabletimes: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **agentId** | **string**| The ID of the agent |  |
+| **body** | [**UpdateUnavailableTimesRequest**](UpdateUnavailableTimesRequest)| body |  |
+
+### Return type
+
+[**BulkUpdateAgentUnavailableTimesResponse**](BulkUpdateAgentUnavailableTimesResponse)
 
 
 ## PatchWorkforcemanagementAlternativeshiftsTrade
@@ -11348,6 +13285,70 @@ namespace Example
 [**BusinessUnitActivityCode**](BusinessUnitActivityCode)
 
 
+## PatchWorkforcemanagementBusinessunitActivitycodesBulk
+
+> [**BulkUpdateActivityCodeResponse**](BulkUpdateActivityCodeResponse) PatchWorkforcemanagementBusinessunitActivitycodesBulk (string businessUnitId, BulkUpdateActivityCodeRequest body)
+
+
+Update multiple activity codes
+
+Requires ANY permissions: 
+
+* wfm:activityCodes:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchWorkforcemanagementBusinessunitActivitycodesBulkExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit, or 'mine' for the business unit of the logged-in user.
+            var body = new BulkUpdateActivityCodeRequest(); // BulkUpdateActivityCodeRequest | body
+
+            try
+            { 
+                // Update multiple activity codes
+                BulkUpdateActivityCodeResponse result = apiInstance.PatchWorkforcemanagementBusinessunitActivitycodesBulk(businessUnitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PatchWorkforcemanagementBusinessunitActivitycodesBulk: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit, or &#39;mine&#39; for the business unit of the logged-in user. |  |
+| **body** | [**BulkUpdateActivityCodeRequest**](BulkUpdateActivityCodeRequest)| body |  |
+
+### Return type
+
+[**BulkUpdateActivityCodeResponse**](BulkUpdateActivityCodeResponse)
+
+
 ## PatchWorkforcemanagementBusinessunitActivityplan
 
 > [**ActivityPlanResponse**](ActivityPlanResponse) PatchWorkforcemanagementBusinessunitActivityplan (string businessUnitId, string activityPlanId, UpdateActivityPlanRequest body)
@@ -11414,6 +13415,264 @@ namespace Example
 ### Return type
 
 [**ActivityPlanResponse**](ActivityPlanResponse)
+
+
+## PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk
+
+> [**AdherenceAdjustmentsListing**](AdherenceAdjustmentsListing) PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk (string businessUnitId, UpdateAdherenceAdjustmentsBulkRequest body)
+
+
+Update adherence adjustments in bulk for a business unit
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustments:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsBulkExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var body = new UpdateAdherenceAdjustmentsBulkRequest(); // UpdateAdherenceAdjustmentsBulkRequest | body
+
+            try
+            { 
+                // Update adherence adjustments in bulk for a business unit
+                AdherenceAdjustmentsListing result = apiInstance.PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(businessUnitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **body** | [**UpdateAdherenceAdjustmentsBulkRequest**](UpdateAdherenceAdjustmentsBulkRequest)| body |  |
+
+### Return type
+
+[**AdherenceAdjustmentsListing**](AdherenceAdjustmentsListing)
+
+
+## PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode
+
+> [**AdherenceAdjustmentsReasonCode**](AdherenceAdjustmentsReasonCode) PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode (string businessUnitId, string reasonCodeId, UpdateAdherenceAdjustmentsReasonCodeRequest body)
+
+
+Update an adherence adjustment reason code for a business unit
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustmentsReasonCodes:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodeExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var reasonCodeId = reasonCodeId_example;  // string | The ID of the reason code to update
+            var body = new UpdateAdherenceAdjustmentsReasonCodeRequest(); // UpdateAdherenceAdjustmentsReasonCodeRequest | body
+
+            try
+            { 
+                // Update an adherence adjustment reason code for a business unit
+                AdherenceAdjustmentsReasonCode result = apiInstance.PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode(businessUnitId, reasonCodeId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **reasonCodeId** | **string**| The ID of the reason code to update |  |
+| **body** | [**UpdateAdherenceAdjustmentsReasonCodeRequest**](UpdateAdherenceAdjustmentsReasonCodeRequest)| body |  |
+
+### Return type
+
+[**AdherenceAdjustmentsReasonCode**](AdherenceAdjustmentsReasonCode)
+
+
+## PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk
+
+> [**AdherenceAdjustmentsReasonCodesListing**](AdherenceAdjustmentsReasonCodesListing) PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk (string businessUnitId, UpdateAdherenceAdjustmentsReasonCodesBulkRequest body)
+
+
+Update adherence adjustment reason codes in bulk for a business unit
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustmentsReasonCodes:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulkExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var body = new UpdateAdherenceAdjustmentsReasonCodesBulkRequest(); // UpdateAdherenceAdjustmentsReasonCodesBulkRequest | body
+
+            try
+            { 
+                // Update adherence adjustment reason codes in bulk for a business unit
+                AdherenceAdjustmentsReasonCodesListing result = apiInstance.PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(businessUnitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **body** | [**UpdateAdherenceAdjustmentsReasonCodesBulkRequest**](UpdateAdherenceAdjustmentsReasonCodesBulkRequest)| body |  |
+
+### Return type
+
+[**AdherenceAdjustmentsReasonCodesListing**](AdherenceAdjustmentsReasonCodesListing)
+
+
+## PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings
+
+> [**BuAdherenceAdjustmentsSettings**](BuAdherenceAdjustmentsSettings) PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings (string businessUnitId, UpdateBuAdherenceAdjustmentsSettingsRequest body)
+
+
+Update adherence adjustments settings for a business unit
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustmentsSettings:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsSettingsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var body = new UpdateBuAdherenceAdjustmentsSettingsRequest(); // UpdateBuAdherenceAdjustmentsSettingsRequest | body
+
+            try
+            { 
+                // Update adherence adjustments settings for a business unit
+                BuAdherenceAdjustmentsSettings result = apiInstance.PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings(businessUnitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PatchWorkforcemanagementBusinessunitAdherenceAdjustmentsSettings: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **body** | [**UpdateBuAdherenceAdjustmentsSettingsRequest**](UpdateBuAdherenceAdjustmentsSettingsRequest)| body |  |
+
+### Return type
+
+[**BuAdherenceAdjustmentsSettings**](BuAdherenceAdjustmentsSettings)
 
 
 ## PatchWorkforcemanagementBusinessunitAlternativeshiftsSettings
@@ -12078,6 +14337,72 @@ namespace Example
 void (empty response body)
 
 
+## PatchWorkforcemanagementBusinessunitSchedulingpreferencesSettings
+
+> [**BusinessUnitSchedulingPreferencesSettingsResponse**](BusinessUnitSchedulingPreferencesSettingsResponse) PatchWorkforcemanagementBusinessunitSchedulingpreferencesSettings (string businessUnitId, UpdateBusinessUnitSchedulingPreferencesSettingsRequest body)
+
+
+Update business unit scheduling preferences settings
+
+PatchWorkforcemanagementBusinessunitSchedulingpreferencesSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires ANY permissions: 
+
+* wfm:schedulingPreferencesSettings:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchWorkforcemanagementBusinessunitSchedulingpreferencesSettingsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var body = new UpdateBusinessUnitSchedulingPreferencesSettingsRequest(); // UpdateBusinessUnitSchedulingPreferencesSettingsRequest | body
+
+            try
+            { 
+                // Update business unit scheduling preferences settings
+                BusinessUnitSchedulingPreferencesSettingsResponse result = apiInstance.PatchWorkforcemanagementBusinessunitSchedulingpreferencesSettings(businessUnitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PatchWorkforcemanagementBusinessunitSchedulingpreferencesSettings: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **body** | [**UpdateBusinessUnitSchedulingPreferencesSettingsRequest**](UpdateBusinessUnitSchedulingPreferencesSettingsRequest)| body |  |
+
+### Return type
+
+[**BusinessUnitSchedulingPreferencesSettingsResponse**](BusinessUnitSchedulingPreferencesSettingsResponse)
+
+
 ## PatchWorkforcemanagementBusinessunitServicegoaltemplate
 
 > [**ServiceGoalTemplate**](ServiceGoalTemplate) PatchWorkforcemanagementBusinessunitServicegoaltemplate (string businessUnitId, string serviceGoalTemplateId, UpdateServiceGoalTemplate body)
@@ -12673,10 +14998,13 @@ namespace Example
 
 > [**TimeOffLimit**](TimeOffLimit) PatchWorkforcemanagementManagementunitTimeofflimit (string managementUnitId, string timeOffLimitId, UpdateTimeOffLimitRequest body)
 
+:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
+This resource has been deprecated
+:::
 
 Updates a time off limit object.
 
-Updates time off limit object properties, but not daily values.
+Updates time off limit object properties, but not daily values. Deprecated: Updating defaultLimitMinutes is no longer supported
 
 Requires ANY permissions: 
 
@@ -12741,8 +15069,11 @@ namespace Example
 
 > [**TimeOffPlan**](TimeOffPlan) PatchWorkforcemanagementManagementunitTimeoffplan (string managementUnitId, string timeOffPlanId, UpdateTimeOffPlanRequest body)
 
+:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
+This resource has been deprecated
+:::
 
-Updates a time off plan
+Updates a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
 
 Requires ANY permissions: 
 
@@ -12776,7 +15107,7 @@ namespace Example
 
             try
             { 
-                // Updates a time off plan
+                // Updates a time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans/{timeOffPlanId} instead
                 TimeOffPlan result = apiInstance.PatchWorkforcemanagementManagementunitTimeoffplan(managementUnitId, timeOffPlanId, body);
                 Debug.WriteLine(result);
             }
@@ -13210,6 +15541,70 @@ namespace Example
 [**WorkPlanRotationResponse**](WorkPlanRotationResponse)
 
 
+## PatchWorkforcemanagementSchedulingpreferences
+
+> [**AgentSchedulingPreferenceListing**](AgentSchedulingPreferenceListing) PatchWorkforcemanagementSchedulingpreferences (UpdateAgentSchedulingPreferencesRequest body)
+
+
+Update agent scheduling preferences
+
+PatchWorkforcemanagementSchedulingpreferences is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires ANY permissions: 
+
+* wfm:agentSchedulingPreferences:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchWorkforcemanagementSchedulingpreferencesExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var body = new UpdateAgentSchedulingPreferencesRequest(); // UpdateAgentSchedulingPreferencesRequest | body
+
+            try
+            { 
+                // Update agent scheduling preferences
+                AgentSchedulingPreferenceListing result = apiInstance.PatchWorkforcemanagementSchedulingpreferences(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PatchWorkforcemanagementSchedulingpreferences: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**UpdateAgentSchedulingPreferencesRequest**](UpdateAgentSchedulingPreferencesRequest)| body |  |
+
+### Return type
+
+[**AgentSchedulingPreferenceListing**](AgentSchedulingPreferenceListing)
+
+
 ## PatchWorkforcemanagementTimeoffrequest
 
 > [**TimeOffRequestResponse**](TimeOffRequestResponse) PatchWorkforcemanagementTimeoffrequest (string timeOffRequestId, AgentTimeOffRequestPatch body)
@@ -13526,6 +15921,136 @@ namespace Example
 [**AgentWorkPlanBiddingPreferenceResponse**](AgentWorkPlanBiddingPreferenceResponse)
 
 
+## PostWorkforcemanagementAdherenceAdjustments
+
+> [**CurrentAgentAdherenceAdjustment**](CurrentAgentAdherenceAdjustment) PostWorkforcemanagementAdherenceAdjustments (AddAdherenceAdjustmentAgentRequest body)
+
+
+Submit an adherence adjustment for the current user
+
+Requires ANY permissions: 
+
+* wfm:agentAdherenceAdjustments:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementAdherenceAdjustmentsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var body = new AddAdherenceAdjustmentAgentRequest(); // AddAdherenceAdjustmentAgentRequest | body
+
+            try
+            { 
+                // Submit an adherence adjustment for the current user
+                CurrentAgentAdherenceAdjustment result = apiInstance.PostWorkforcemanagementAdherenceAdjustments(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementAdherenceAdjustments: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**AddAdherenceAdjustmentAgentRequest**](AddAdherenceAdjustmentAgentRequest)| body |  |
+
+### Return type
+
+[**CurrentAgentAdherenceAdjustment**](CurrentAgentAdherenceAdjustment)
+
+
+## PostWorkforcemanagementAdherenceAdjustmentsQuery
+
+> [**CurrentAgentCursorAdherenceAdjustmentsListing**](CurrentAgentCursorAdherenceAdjustmentsListing) PostWorkforcemanagementAdherenceAdjustmentsQuery (AgentQueryAdherenceAdjustmentsRequest body, string before = null, string after = null, string pageSize = null)
+
+
+Query adherence adjustments for the current user
+
+Requires ANY permissions: 
+
+* wfm:agentAdherenceAdjustments:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementAdherenceAdjustmentsQueryExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var body = new AgentQueryAdherenceAdjustmentsRequest(); // AgentQueryAdherenceAdjustmentsRequest | body
+            var before = before_example;  // string | The cursor that points to the start of the set of entities that has been returned. (optional) 
+            var after = after_example;  // string | The cursor that points to the end of the set of entities that has been returned. (optional) 
+            var pageSize = pageSize_example;  // string | The page size for the listing. The maximum page size is 500. (optional)  (default to "25")
+
+            try
+            { 
+                // Query adherence adjustments for the current user
+                CurrentAgentCursorAdherenceAdjustmentsListing result = apiInstance.PostWorkforcemanagementAdherenceAdjustmentsQuery(body, before, after, pageSize);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementAdherenceAdjustmentsQuery: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**AgentQueryAdherenceAdjustmentsRequest**](AgentQueryAdherenceAdjustmentsRequest)| body |  |
+| **before** | **string**| The cursor that points to the start of the set of entities that has been returned. | [optional]  |
+| **after** | **string**| The cursor that points to the end of the set of entities that has been returned. | [optional]  |
+| **pageSize** | **string**| The page size for the listing. The maximum page size is 500. | [optional] [default to "25"] |
+
+### Return type
+
+[**CurrentAgentCursorAdherenceAdjustmentsListing**](CurrentAgentCursorAdherenceAdjustmentsListing)
+
+
 ## PostWorkforcemanagementAdherenceExplanations
 
 > [**AdherenceExplanationAsyncResponse**](AdherenceExplanationAsyncResponse) PostWorkforcemanagementAdherenceExplanations (AddAdherenceExplanationAgentRequest body)
@@ -13716,6 +16241,76 @@ namespace Example
 [**WfmHistoricalAdherenceBulkResponse**](WfmHistoricalAdherenceBulkResponse)
 
 
+## PostWorkforcemanagementAgentAdherenceAdjustmentsQuery
+
+> [**CursorAdherenceAdjustmentsListing**](CursorAdherenceAdjustmentsListing) PostWorkforcemanagementAgentAdherenceAdjustmentsQuery (string agentId, AgentQueryAdherenceAdjustmentsRequest body, string before = null, string after = null, string pageSize = null)
+
+
+Query adherence adjustments for the requested agent
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustments:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementAgentAdherenceAdjustmentsQueryExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var agentId = agentId_example;  // string | The ID of the agent
+            var body = new AgentQueryAdherenceAdjustmentsRequest(); // AgentQueryAdherenceAdjustmentsRequest | body
+            var before = before_example;  // string | The cursor that points to the start of the set of entities that has been returned. (optional) 
+            var after = after_example;  // string | The cursor that points to the end of the set of entities that has been returned. (optional) 
+            var pageSize = pageSize_example;  // string | The page size for the listing. The maximum page size is 500. (optional)  (default to "25")
+
+            try
+            { 
+                // Query adherence adjustments for the requested agent
+                CursorAdherenceAdjustmentsListing result = apiInstance.PostWorkforcemanagementAgentAdherenceAdjustmentsQuery(agentId, body, before, after, pageSize);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementAgentAdherenceAdjustmentsQuery: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **agentId** | **string**| The ID of the agent |  |
+| **body** | [**AgentQueryAdherenceAdjustmentsRequest**](AgentQueryAdherenceAdjustmentsRequest)| body |  |
+| **before** | **string**| The cursor that points to the start of the set of entities that has been returned. | [optional]  |
+| **after** | **string**| The cursor that points to the end of the set of entities that has been returned. | [optional]  |
+| **pageSize** | **string**| The page size for the listing. The maximum page size is 500. | [optional] [default to "25"] |
+
+### Return type
+
+[**CursorAdherenceAdjustmentsListing**](CursorAdherenceAdjustmentsListing)
+
+
 ## PostWorkforcemanagementAgentAdherenceExplanations
 
 > [**AdherenceExplanationAsyncResponse**](AdherenceExplanationAsyncResponse) PostWorkforcemanagementAgentAdherenceExplanations (string agentId, AddAdherenceExplanationAdminRequest body)
@@ -13846,6 +16441,72 @@ namespace Example
 ### Return type
 
 [**AgentQueryAdherenceExplanationsResponse**](AgentQueryAdherenceExplanationsResponse)
+
+
+## PostWorkforcemanagementAgentSchedulingpreferencesQuery
+
+> [**AgentSchedulingPreferenceListing**](AgentSchedulingPreferenceListing) PostWorkforcemanagementAgentSchedulingpreferencesQuery (string agentId, QueryAgentSchedulingPreferencesRequest body)
+
+
+Get agent scheduling preferences
+
+PostWorkforcemanagementAgentSchedulingpreferencesQuery is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires ANY permissions: 
+
+* wfm:schedulingPreferencesQuery:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementAgentSchedulingpreferencesQueryExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var agentId = agentId_example;  // string | The ID of the agent
+            var body = new QueryAgentSchedulingPreferencesRequest(); // QueryAgentSchedulingPreferencesRequest | body
+
+            try
+            { 
+                // Get agent scheduling preferences
+                AgentSchedulingPreferenceListing result = apiInstance.PostWorkforcemanagementAgentSchedulingpreferencesQuery(agentId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementAgentSchedulingpreferencesQuery: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **agentId** | **string**| The ID of the agent |  |
+| **body** | [**QueryAgentSchedulingPreferencesRequest**](QueryAgentSchedulingPreferencesRequest)| body |  |
+
+### Return type
+
+[**AgentSchedulingPreferenceListing**](AgentSchedulingPreferenceListing)
 
 
 ## PostWorkforcemanagementAgentUnavailabletimesQuery
@@ -14739,6 +17400,278 @@ namespace Example
 [**BusinessUnitActivityCode**](BusinessUnitActivityCode)
 
 
+## PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs
+
+> [**ActivityPlanJobResponse**](ActivityPlanJobResponse) PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs (string businessUnitId, string activityPlanId)
+
+
+Delete an activity plan
+
+Triggers a job to delete the activity plan. No further changes to the activity plan can be made
+
+Requires ANY permissions: 
+
+* wfm:activityPlanDeletionJob:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitActivityplanDeletionsJobsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var activityPlanId = activityPlanId_example;  // string | The ID of the activity plan to delete
+
+            try
+            { 
+                // Delete an activity plan
+                ActivityPlanJobResponse result = apiInstance.PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs(businessUnitId, activityPlanId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **activityPlanId** | **string**| The ID of the activity plan to delete |  |
+
+### Return type
+
+[**ActivityPlanJobResponse**](ActivityPlanJobResponse)
+
+
+## PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJobs
+
+> [**ActivityPlanJobResponse**](ActivityPlanJobResponse) PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJobs (string businessUnitId, string activityPlanId, string occurrenceId, string sessionId, ActivityPlanDeletionSessionUserIds body)
+
+
+Triggers a job to delete users from a session in the activity plan occurrence
+
+Requires ANY permissions: 
+
+* wfm:activityPlanOccurrenceSessionUserDeletionJob:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJobsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var activityPlanId = activityPlanId_example;  // string | The ID of the activity plan
+            var occurrenceId = occurrenceId_example;  // string | The ID of the activity plan occurrence
+            var sessionId = sessionId_example;  // string | The ID of the activity plan occurrence session
+            var body = new ActivityPlanDeletionSessionUserIds(); // ActivityPlanDeletionSessionUserIds | body
+
+            try
+            { 
+                // Triggers a job to delete users from a session in the activity plan occurrence
+                ActivityPlanJobResponse result = apiInstance.PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJobs(businessUnitId, activityPlanId, occurrenceId, sessionId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionUsersDeletionsJobs: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **activityPlanId** | **string**| The ID of the activity plan |  |
+| **occurrenceId** | **string**| The ID of the activity plan occurrence |  |
+| **sessionId** | **string**| The ID of the activity plan occurrence session |  |
+| **body** | [**ActivityPlanDeletionSessionUserIds**](ActivityPlanDeletionSessionUserIds)| body |  |
+
+### Return type
+
+[**ActivityPlanJobResponse**](ActivityPlanJobResponse)
+
+
+## PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJobs
+
+> [**ActivityPlanJobResponse**](ActivityPlanJobResponse) PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJobs (string businessUnitId, string activityPlanId, string occurrenceId, ActivityPlanDeletionSessionIds body)
+
+
+Triggers a job to delete sessions for the activity plan occurrence
+
+Requires ANY permissions: 
+
+* wfm:activityPlanOccurrenceSessionDeletionJob:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJobsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var activityPlanId = activityPlanId_example;  // string | The ID of the activity plan
+            var occurrenceId = occurrenceId_example;  // string | The ID of the activity plan occurrence
+            var body = new ActivityPlanDeletionSessionIds(); // ActivityPlanDeletionSessionIds | body
+
+            try
+            { 
+                // Triggers a job to delete sessions for the activity plan occurrence
+                ActivityPlanJobResponse result = apiInstance.PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJobs(businessUnitId, activityPlanId, occurrenceId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJobs: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **activityPlanId** | **string**| The ID of the activity plan |  |
+| **occurrenceId** | **string**| The ID of the activity plan occurrence |  |
+| **body** | [**ActivityPlanDeletionSessionIds**](ActivityPlanDeletionSessionIds)| body |  |
+
+### Return type
+
+[**ActivityPlanJobResponse**](ActivityPlanJobResponse)
+
+
+## PostWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobs
+
+> [**ActivityPlanOccurrencesDeletionJobResponse**](ActivityPlanOccurrencesDeletionJobResponse) PostWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobs (string businessUnitId, string activityPlanId, ActivityPlanDeletionOccurrenceIds body)
+
+
+Delete occurrences for the activity plan
+
+Triggers a job to delete occurrences of the activity plan. The activity plan cannot be updated until the job completes
+
+Requires ANY permissions: 
+
+* wfm:activityPlanOccurrenceDeletionJob:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var activityPlanId = activityPlanId_example;  // string | The ID of the activity plan
+            var body = new ActivityPlanDeletionOccurrenceIds(); // ActivityPlanDeletionOccurrenceIds | body
+
+            try
+            { 
+                // Delete occurrences for the activity plan
+                ActivityPlanOccurrencesDeletionJobResponse result = apiInstance.PostWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobs(businessUnitId, activityPlanId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitActivityplanOccurrencesDeletionsJobs: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **activityPlanId** | **string**| The ID of the activity plan |  |
+| **body** | [**ActivityPlanDeletionOccurrenceIds**](ActivityPlanDeletionOccurrenceIds)| body |  |
+
+### Return type
+
+[**ActivityPlanOccurrencesDeletionJobResponse**](ActivityPlanOccurrencesDeletionJobResponse)
+
+
 ## PostWorkforcemanagementBusinessunitActivityplanRunsJobs
 
 > [**ActivityPlanRunJobResponse**](ActivityPlanRunJobResponse) PostWorkforcemanagementBusinessunitActivityplanRunsJobs (string businessUnitId, string activityPlanId)
@@ -14867,6 +17800,268 @@ namespace Example
 ### Return type
 
 [**ActivityPlanResponse**](ActivityPlanResponse)
+
+
+## PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQuery
+
+> [**CursorAdherenceAdjustmentsListing**](CursorAdherenceAdjustmentsListing) PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQuery (string businessUnitId, BuQueryAdherenceAdjustmentsRequest body, string before = null, string after = null, string pageSize = null)
+
+
+Query adherence adjustments for a business unit. Results will be returned using cursor pagination
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustments:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var body = new BuQueryAdherenceAdjustmentsRequest(); // BuQueryAdherenceAdjustmentsRequest | body
+            var before = before_example;  // string | The cursor that points to the start of the set of entities that has been returned. (optional) 
+            var after = after_example;  // string | The cursor that points to the end of the set of entities that has been returned. (optional) 
+            var pageSize = pageSize_example;  // string | The page size for the listing. The maximum page size is 500. (optional)  (default to "25")
+
+            try
+            { 
+                // Query adherence adjustments for a business unit. Results will be returned using cursor pagination
+                CursorAdherenceAdjustmentsListing result = apiInstance.PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQuery(businessUnitId, body, before, after, pageSize);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQuery: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **body** | [**BuQueryAdherenceAdjustmentsRequest**](BuQueryAdherenceAdjustmentsRequest)| body |  |
+| **before** | **string**| The cursor that points to the start of the set of entities that has been returned. | [optional]  |
+| **after** | **string**| The cursor that points to the end of the set of entities that has been returned. | [optional]  |
+| **pageSize** | **string**| The page size for the listing. The maximum page size is 500. | [optional] [default to "25"] |
+
+### Return type
+
+[**CursorAdherenceAdjustmentsListing**](CursorAdherenceAdjustmentsListing)
+
+
+## PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs
+
+> [**BuAdherenceAdjustmentsQueryJob**](BuAdherenceAdjustmentsQueryJob) PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs (string businessUnitId, BuQueryAdherenceAdjustmentsRequest body)
+
+
+Creates an async query job for adherence adjustments in a business unit.
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustments:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var body = new BuQueryAdherenceAdjustmentsRequest(); // BuQueryAdherenceAdjustmentsRequest | body
+
+            try
+            { 
+                // Creates an async query job for adherence adjustments in a business unit.
+                BuAdherenceAdjustmentsQueryJob result = apiInstance.PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs(businessUnitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitAdherenceAdjustmentsQueryJobs: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **body** | [**BuQueryAdherenceAdjustmentsRequest**](BuQueryAdherenceAdjustmentsRequest)| body |  |
+
+### Return type
+
+[**BuAdherenceAdjustmentsQueryJob**](BuAdherenceAdjustmentsQueryJob)
+
+
+## PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes
+
+> [**AdherenceAdjustmentsReasonCode**](AdherenceAdjustmentsReasonCode) PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes (string businessUnitId, CreateAdherenceAdjustmentsReasonCodeRequest body)
+
+
+Create an adherence adjustment reason code for a business unit
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustmentsReasonCodes:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var body = new CreateAdherenceAdjustmentsReasonCodeRequest(); // CreateAdherenceAdjustmentsReasonCodeRequest | body
+
+            try
+            { 
+                // Create an adherence adjustment reason code for a business unit
+                AdherenceAdjustmentsReasonCode result = apiInstance.PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes(businessUnitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodes: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **body** | [**CreateAdherenceAdjustmentsReasonCodeRequest**](CreateAdherenceAdjustmentsReasonCodeRequest)| body |  |
+
+### Return type
+
+[**AdherenceAdjustmentsReasonCode**](AdherenceAdjustmentsReasonCode)
+
+
+## PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk
+
+> [**AdherenceAdjustmentsReasonCodesListing**](AdherenceAdjustmentsReasonCodesListing) PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk (string businessUnitId, CreateAdherenceAdjustmentsReasonCodesBulkRequest body)
+
+
+Create adherence adjustment reason codes in bulk for a business unit
+
+Requires ANY permissions: 
+
+* wfm:adherenceAdjustmentsReasonCodes:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulkExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var body = new CreateAdherenceAdjustmentsReasonCodesBulkRequest(); // CreateAdherenceAdjustmentsReasonCodesBulkRequest | body
+
+            try
+            { 
+                // Create adherence adjustment reason codes in bulk for a business unit
+                AdherenceAdjustmentsReasonCodesListing result = apiInstance.PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(businessUnitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **body** | [**CreateAdherenceAdjustmentsReasonCodesBulkRequest**](CreateAdherenceAdjustmentsReasonCodesBulkRequest)| body |  |
+
+### Return type
+
+[**AdherenceAdjustmentsReasonCodesListing**](AdherenceAdjustmentsReasonCodesListing)
 
 
 ## PostWorkforcemanagementBusinessunitAdherenceExplanationsQuery
@@ -15527,6 +18722,134 @@ namespace Example
 void (empty response body)
 
 
+## PostWorkforcemanagementBusinessunitDecisionmetricsUpdate
+
+> [**DecisionMetricsUpdateJobResponse**](DecisionMetricsUpdateJobResponse) PostWorkforcemanagementBusinessunitDecisionmetricsUpdate (string businessUnitId, DecisionMetricsUpdateJobRequest body)
+
+
+Initiates the decision metrics update process
+
+Requires ANY permissions: 
+
+* wfm:decisionMetrics:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitDecisionmetricsUpdateExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var body = new DecisionMetricsUpdateJobRequest(); // DecisionMetricsUpdateJobRequest | body
+
+            try
+            { 
+                // Initiates the decision metrics update process
+                DecisionMetricsUpdateJobResponse result = apiInstance.PostWorkforcemanagementBusinessunitDecisionmetricsUpdate(businessUnitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitDecisionmetricsUpdate: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **body** | [**DecisionMetricsUpdateJobRequest**](DecisionMetricsUpdateJobRequest)| body |  |
+
+### Return type
+
+[**DecisionMetricsUpdateJobResponse**](DecisionMetricsUpdateJobResponse)
+
+
+## PostWorkforcemanagementBusinessunitDecisionmetricsUpdateUploadurl
+
+> [**DecisionMetricsUploadResponse**](DecisionMetricsUploadResponse) PostWorkforcemanagementBusinessunitDecisionmetricsUpdateUploadurl (string businessUnitId, UploadUrlRequestBody body)
+
+
+Creates a signed upload URL for updating decision metrics
+
+Requires ANY permissions: 
+
+* wfm:decisionMetrics:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitDecisionmetricsUpdateUploadurlExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var body = new UploadUrlRequestBody(); // UploadUrlRequestBody | body
+
+            try
+            { 
+                // Creates a signed upload URL for updating decision metrics
+                DecisionMetricsUploadResponse result = apiInstance.PostWorkforcemanagementBusinessunitDecisionmetricsUpdateUploadurl(businessUnitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitDecisionmetricsUpdateUploadurl: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **body** | [**UploadUrlRequestBody**](UploadUrlRequestBody)| body |  |
+
+### Return type
+
+[**DecisionMetricsUploadResponse**](DecisionMetricsUploadResponse)
+
+
 ## PostWorkforcemanagementBusinessunitIntraday
 
 > [**AsyncIntradayResponse**](AsyncIntradayResponse) PostWorkforcemanagementBusinessunitIntraday (string businessUnitId, IntradayPlanningGroupRequest body, bool? forceAsync = null)
@@ -15591,6 +18914,198 @@ namespace Example
 ### Return type
 
 [**AsyncIntradayResponse**](AsyncIntradayResponse)
+
+
+## PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJobs
+
+> [**AggregatedSessionExportJobResponse**](AggregatedSessionExportJobResponse) PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJobs (string businessUnitId, AggregatedExportJobRequest body)
+
+
+Create a session export job
+
+Requires ALL permissions: 
+
+* wfm:mainForecastExportForecast:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJobsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var body = new AggregatedExportJobRequest(); // AggregatedExportJobRequest | The request body
+
+            try
+            { 
+                // Create a session export job
+                AggregatedSessionExportJobResponse result = apiInstance.PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJobs(businessUnitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportForecastJobs: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **body** | [**AggregatedExportJobRequest**](AggregatedExportJobRequest)| The request body |  |
+
+### Return type
+
+[**AggregatedSessionExportJobResponse**](AggregatedSessionExportJobResponse)
+
+
+## PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJobs
+
+> [**AggregatedHistoricalExportJobResponse**](AggregatedHistoricalExportJobResponse) PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJobs (string businessUnitId, AggregatedExportJobRequest body)
+
+
+Create a historical export job
+
+Requires ALL permissions: 
+
+* wfm:mainForecastExportHistorical:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJobsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var body = new AggregatedExportJobRequest(); // AggregatedExportJobRequest | The request body
+
+            try
+            { 
+                // Create a historical export job
+                AggregatedHistoricalExportJobResponse result = apiInstance.PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJobs(businessUnitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportHistoricalJobs: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **body** | [**AggregatedExportJobRequest**](AggregatedExportJobRequest)| The request body |  |
+
+### Return type
+
+[**AggregatedHistoricalExportJobResponse**](AggregatedHistoricalExportJobResponse)
+
+
+## PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJobs
+
+> [**AggregatedSnapshotExportJobResponse**](AggregatedSnapshotExportJobResponse) PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJobs (string businessUnitId, AggregatedExportSnapshotJobRequest body)
+
+
+Create a snapshot export job
+
+Requires ALL permissions: 
+
+* wfm:mainForecastExportSnapshot:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJobsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var body = new AggregatedExportSnapshotJobRequest(); // AggregatedExportSnapshotJobRequest | The request body
+
+            try
+            { 
+                // Create a snapshot export job
+                AggregatedSnapshotExportJobResponse result = apiInstance.PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJobs(businessUnitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitMainforecastContinuousforecastSessionExportSnapshotJobs: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **body** | [**AggregatedExportSnapshotJobRequest**](AggregatedExportSnapshotJobRequest)| The request body |  |
+
+### Return type
+
+[**AggregatedSnapshotExportJobResponse**](AggregatedSnapshotExportJobResponse)
 
 
 ## PostWorkforcemanagementBusinessunitOpportunitiesBulkAdd
@@ -17047,6 +20562,274 @@ namespace Example
 [**UserStaffingGroupListing**](UserStaffingGroupListing)
 
 
+## PostWorkforcemanagementBusinessunitTimeofflimitGranularityconversion
+
+> [**BuConvertTimeOffLimitGranularityJobResponse**](BuConvertTimeOffLimitGranularityJobResponse) PostWorkforcemanagementBusinessunitTimeofflimitGranularityconversion (string businessUnitId, string timeOffLimitId, BuConvertTimeOffLimitGranularityJobRequest body)
+
+
+Converts existing time-off limit to another granularity.
+
+Requires ANY permissions: 
+
+* wfm:timeOffLimit:convertGranularity
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitTimeofflimitGranularityconversionExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var timeOffLimitId = timeOffLimitId_example;  // string | The ID of the time-off limit
+            var body = new BuConvertTimeOffLimitGranularityJobRequest(); // BuConvertTimeOffLimitGranularityJobRequest | body
+
+            try
+            { 
+                // Converts existing time-off limit to another granularity.
+                BuConvertTimeOffLimitGranularityJobResponse result = apiInstance.PostWorkforcemanagementBusinessunitTimeofflimitGranularityconversion(businessUnitId, timeOffLimitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitTimeofflimitGranularityconversion: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **timeOffLimitId** | **string**| The ID of the time-off limit |  |
+| **body** | [**BuConvertTimeOffLimitGranularityJobRequest**](BuConvertTimeOffLimitGranularityJobRequest)| body |  |
+
+### Return type
+
+[**BuConvertTimeOffLimitGranularityJobResponse**](BuConvertTimeOffLimitGranularityJobResponse)
+
+
+## PostWorkforcemanagementBusinessunitTimeofflimitValuesImport
+
+> [**BuTimeOffLimitResponse**](BuTimeOffLimitResponse) PostWorkforcemanagementBusinessunitTimeofflimitValuesImport (string businessUnitId, string timeOffLimitId, BuImportTimeOffLimitValuesRequest body)
+
+
+Starts importing the uploaded time-off limit values
+
+Call after uploading the time-off limit values data to the url supplied by the /import/uploadurl route
+
+Requires ANY permissions: 
+
+* wfm:timeOffLimit:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitTimeofflimitValuesImportExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var timeOffLimitId = timeOffLimitId_example;  // string | The ID of the time-off limit object to set limit values for
+            var body = new BuImportTimeOffLimitValuesRequest(); // BuImportTimeOffLimitValuesRequest | body
+
+            try
+            { 
+                // Starts importing the uploaded time-off limit values
+                BuTimeOffLimitResponse result = apiInstance.PostWorkforcemanagementBusinessunitTimeofflimitValuesImport(businessUnitId, timeOffLimitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitTimeofflimitValuesImport: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **timeOffLimitId** | **string**| The ID of the time-off limit object to set limit values for |  |
+| **body** | [**BuImportTimeOffLimitValuesRequest**](BuImportTimeOffLimitValuesRequest)| body |  |
+
+### Return type
+
+[**BuTimeOffLimitResponse**](BuTimeOffLimitResponse)
+
+
+## PostWorkforcemanagementBusinessunitTimeofflimitValuesImportUploadurl
+
+> [**BuImportTimeOffLimitValuesUploadResponse**](BuImportTimeOffLimitValuesUploadResponse) PostWorkforcemanagementBusinessunitTimeofflimitValuesImportUploadurl (string businessUnitId, string timeOffLimitId, BuTimeOffLimitValuesImportUploadUrlRequest body)
+
+
+Creates a signed upload URL for importing values into time-off limit
+
+Once the upload is complete, call the /import route to start the import process
+
+Requires ANY permissions: 
+
+* wfm:timeOffLimit:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitTimeofflimitValuesImportUploadurlExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var timeOffLimitId = timeOffLimitId_example;  // string | The ID of the time-off limit object to set values for
+            var body = new BuTimeOffLimitValuesImportUploadUrlRequest(); // BuTimeOffLimitValuesImportUploadUrlRequest | body
+
+            try
+            { 
+                // Creates a signed upload URL for importing values into time-off limit
+                BuImportTimeOffLimitValuesUploadResponse result = apiInstance.PostWorkforcemanagementBusinessunitTimeofflimitValuesImportUploadurl(businessUnitId, timeOffLimitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitTimeofflimitValuesImportUploadurl: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **timeOffLimitId** | **string**| The ID of the time-off limit object to set values for |  |
+| **body** | [**BuTimeOffLimitValuesImportUploadUrlRequest**](BuTimeOffLimitValuesImportUploadUrlRequest)| body |  |
+
+### Return type
+
+[**BuImportTimeOffLimitValuesUploadResponse**](BuImportTimeOffLimitValuesUploadResponse)
+
+
+## PostWorkforcemanagementBusinessunitTimeofflimitValuesQuery
+
+> [**BuTimeOffLimitValuesForGranularityResponse**](BuTimeOffLimitValuesForGranularityResponse) PostWorkforcemanagementBusinessunitTimeofflimitValuesQuery (string businessUnitId, string timeOffLimitId, QueryTimeOffLimitValuesForGranularityRequest body)
+
+
+Retrieves time-off limit related values based on a given set of filters.
+
+Requires ANY permissions: 
+
+* wfm:timeOffLimit:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementBusinessunitTimeofflimitValuesQueryExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var businessUnitId = businessUnitId_example;  // string | The ID of the business unit
+            var timeOffLimitId = timeOffLimitId_example;  // string | The ID of the time-off limit
+            var body = new QueryTimeOffLimitValuesForGranularityRequest(); // QueryTimeOffLimitValuesForGranularityRequest | body
+
+            try
+            { 
+                // Retrieves time-off limit related values based on a given set of filters.
+                BuTimeOffLimitValuesForGranularityResponse result = apiInstance.PostWorkforcemanagementBusinessunitTimeofflimitValuesQuery(businessUnitId, timeOffLimitId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementBusinessunitTimeofflimitValuesQuery: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **businessUnitId** | **string**| The ID of the business unit |  |
+| **timeOffLimitId** | **string**| The ID of the time-off limit |  |
+| **body** | [**QueryTimeOffLimitValuesForGranularityRequest**](QueryTimeOffLimitValuesForGranularityRequest)| body |  |
+
+### Return type
+
+[**BuTimeOffLimitValuesForGranularityResponse**](BuTimeOffLimitValuesForGranularityResponse)
+
+
 ## PostWorkforcemanagementBusinessunitTimeofflimits
 
 > [**BuTimeOffLimitResponse**](BuTimeOffLimitResponse) PostWorkforcemanagementBusinessunitTimeofflimits (string businessUnitId, BuCreateTimeOffLimitRequest body)
@@ -17115,8 +20898,11 @@ namespace Example
 
 > [**BuTimeOffLimitValuesResponse**](BuTimeOffLimitValuesResponse) PostWorkforcemanagementBusinessunitTimeofflimitsValuesQuery (string businessUnitId, QueryTimeOffLimitValuesRequest body)
 
+:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
+This resource has been deprecated
+:::
 
-Retrieves time-off limit related values based on a given set of filters.
+Retrieves time-off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead
 
 Requires ANY permissions: 
 
@@ -17149,7 +20935,7 @@ namespace Example
 
             try
             { 
-                // Retrieves time-off limit related values based on a given set of filters.
+                // Retrieves time-off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead
                 BuTimeOffLimitValuesResponse result = apiInstance.PostWorkforcemanagementBusinessunitTimeofflimitsValuesQuery(businessUnitId, body);
                 Debug.WriteLine(result);
             }
@@ -19310,10 +23096,13 @@ namespace Example
 
 > [**TimeOffLimit**](TimeOffLimit) PostWorkforcemanagementManagementunitTimeofflimits (string managementUnitId, CreateTimeOffLimitRequest body)
 
+:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
+This resource has been deprecated
+:::
 
 Creates a new time off limit object under management unit.
 
-Only one limit object is allowed under management unit, so an attempt to create second object will fail.
+Only one limit object is allowed under management unit, so an attempt to create second object will fail. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits instead
 
 Requires ANY permissions: 
 
@@ -19376,8 +23165,11 @@ namespace Example
 
 > [**QueryTimeOffLimitValuesResponse**](QueryTimeOffLimitValuesResponse) PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery (string managementUnitId, QueryTimeOffLimitValuesRequest body)
 
+:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
+This resource has been deprecated
+:::
 
-Retrieves time off limit related values based on a given set of filters.
+Retrieves time off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead
 
 Requires ANY permissions: 
 
@@ -19410,7 +23202,7 @@ namespace Example
 
             try
             { 
-                // Retrieves time off limit related values based on a given set of filters.
+                // Retrieves time off limit related values based on a given set of filters. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values/query instead
                 QueryTimeOffLimitValuesResponse result = apiInstance.PostWorkforcemanagementManagementunitTimeofflimitsValuesQuery(managementUnitId, body);
                 Debug.WriteLine(result);
             }
@@ -19440,8 +23232,11 @@ namespace Example
 
 > [**TimeOffPlan**](TimeOffPlan) PostWorkforcemanagementManagementunitTimeoffplans (string managementUnitId, CreateTimeOffPlanRequest body)
 
+:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
+This resource has been deprecated
+:::
 
-Creates a new time off plan
+Creates a new time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead
 
 Requires ANY permissions: 
 
@@ -19474,7 +23269,7 @@ namespace Example
 
             try
             { 
-                // Creates a new time off plan
+                // Creates a new time off plan. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeoffplans instead
                 TimeOffPlan result = apiInstance.PostWorkforcemanagementManagementunitTimeoffplans(managementUnitId, body);
                 Debug.WriteLine(result);
             }
@@ -20772,6 +24567,70 @@ namespace Example
 [**UserScheduleContainer**](UserScheduleContainer)
 
 
+## PostWorkforcemanagementSchedulingpreferencesQuery
+
+> [**AgentSchedulingPreferenceListing**](AgentSchedulingPreferenceListing) PostWorkforcemanagementSchedulingpreferencesQuery (QueryAgentSchedulingPreferencesRequest body)
+
+
+Get agent scheduling preferences
+
+PostWorkforcemanagementSchedulingpreferencesQuery is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires ANY permissions: 
+
+* wfm:agentSchedulingPreferencesQuery:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementSchedulingpreferencesQueryExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var body = new QueryAgentSchedulingPreferencesRequest(); // QueryAgentSchedulingPreferencesRequest | body
+
+            try
+            { 
+                // Get agent scheduling preferences
+                AgentSchedulingPreferenceListing result = apiInstance.PostWorkforcemanagementSchedulingpreferencesQuery(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementSchedulingpreferencesQuery: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**QueryAgentSchedulingPreferencesRequest**](QueryAgentSchedulingPreferencesRequest)| body |  |
+
+### Return type
+
+[**AgentSchedulingPreferenceListing**](AgentSchedulingPreferenceListing)
+
+
 ## PostWorkforcemanagementShifttradingTradeJobs
 
 > [**ShiftTradeUpdateTradeJobResponse**](ShiftTradeUpdateTradeJobResponse) PostWorkforcemanagementShifttradingTradeJobs (string tradeId, UpdateShiftTradeJobRequest body, bool? forceAsync = null)
@@ -21668,6 +25527,68 @@ namespace Example
 [**ValidateAgentUnavailableTimesResponse**](ValidateAgentUnavailableTimesResponse)
 
 
+## PostWorkforcemanagementUsersActivity
+
+> [**UserActivityListing**](UserActivityListing) PostWorkforcemanagementUsersActivity (UsersActivityRequest body)
+
+
+Get a list of UserScheduleAdherence records for the requested users
+
+Requires ANY permissions: 
+
+* analytics:userObservation:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostWorkforcemanagementUsersActivityExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new WorkforceManagementApi();
+            var body = new UsersActivityRequest(); // UsersActivityRequest | Request body
+
+            try
+            { 
+                // Get a list of UserScheduleAdherence records for the requested users
+                UserActivityListing result = apiInstance.PostWorkforcemanagementUsersActivity(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling WorkforceManagementApi.PostWorkforcemanagementUsersActivity: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**UsersActivityRequest**](UsersActivityRequest)| Request body |  |
+
+### Return type
+
+[**UserActivityListing**](UserActivityListing)
+
+
 ## PutWorkforcemanagementAgentIntegrationsHris
 
 > [**AgentIntegrationsResponse**](AgentIntegrationsResponse) PutWorkforcemanagementAgentIntegrationsHris (string agentId, AgentIntegrationsRequest body)
@@ -21804,10 +25725,13 @@ namespace Example
 
 > [**TimeOffLimit**](TimeOffLimit) PutWorkforcemanagementManagementunitTimeofflimitValues (string managementUnitId, string timeOffLimitId, SetTimeOffLimitValuesRequest body)
 
+:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
+This resource has been deprecated
+:::
 
 Sets daily values for a date range of time off limit object
 
-Note that only limit daily values can be set through API, allocated and waitlisted values are read-only for time off limit API
+Note that only limit daily values can be set through API, allocated and waitlisted values are read-only for time off limit API. Deprecated: Use /api/v2/workforcemanagement/businessunits/{businessUnitId}/timeofflimits/{timeOffLimitId}/values instead
 
 Requires ANY permissions: 
 
@@ -21932,4 +25856,4 @@ namespace Example
 [**AgentScheduleBiddingPreferenceResponse**](AgentScheduleBiddingPreferenceResponse)
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 275.0.0_

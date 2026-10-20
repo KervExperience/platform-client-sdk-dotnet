@@ -7,9 +7,9 @@
 |Name | Type | Description | Notes|
 |------------ | ------------- | ------------- | -------------|
 | **Version** | [**NluDomainVersion**](NluDomainVersion) | The NLU domain version which performed the detection. | [optional] |
-| **Output** | [**NluDetectionOutput**](NluDetectionOutput) |  | [optional] |
 | **Input** | [**NluDetectionInput**](NluDetectionInput) |  | [optional] |
+| **Output** | [**NluDetectionOutput**](NluDetectionOutput) |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 275.0.0_

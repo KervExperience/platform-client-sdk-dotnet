@@ -677,8 +677,6 @@ void (empty response body)
 
 Delete a custom Key Performance Indicator.
 
-DeleteRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * routing:keyPerformanceIndicator:delete
@@ -3364,7 +3362,7 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **messengerType** | **string**| Messenger Type | [optional] <br />**Values**: sms, facebook, twitter, whatsapp, open, instagram, apple |
+| **messengerType** | **string**| Messenger Type | [optional] <br />**Values**: sms, facebook, twitter, whatsapp, open, instagram, apple, linkedin |
 | **name** | **string**| Recipient Name | [optional]  |
 | **pageSize** | **int?**| Page size | [optional] [default to 25] |
 | **pageNumber** | **int?**| Page number | [optional] [default to 1] |
@@ -3644,8 +3642,6 @@ namespace Example
 
 Retrieve a single Key Performance Indicator.
 
-GetRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * routing:keyPerformanceIndicator:view
@@ -3705,7 +3701,7 @@ namespace Example
 
 ## GetRoutingPredictorsKeyperformanceindicators
 
-> [**List&lt;KeyPerformanceIndicator&gt;**](KeyPerformanceIndicator) GetRoutingPredictorsKeyperformanceindicators (string kpiGroup = null, List<string> expand = null)
+> [**KeyPerformanceIndicatorEntityListing**](KeyPerformanceIndicatorEntityListing) GetRoutingPredictorsKeyperformanceindicators (string kpiGroup = null, List<string> expand = null)
 
 
 Get a list of Key Performance Indicators
@@ -3742,7 +3738,7 @@ namespace Example
             try
             { 
                 // Get a list of Key Performance Indicators
-                List<KeyPerformanceIndicator> result = apiInstance.GetRoutingPredictorsKeyperformanceindicators(kpiGroup, expand);
+                KeyPerformanceIndicatorEntityListing result = apiInstance.GetRoutingPredictorsKeyperformanceindicators(kpiGroup, expand);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -3764,7 +3760,7 @@ namespace Example
 
 ### Return type
 
-[**List<KeyPerformanceIndicator>**](KeyPerformanceIndicator)
+[**KeyPerformanceIndicatorEntityListing**](KeyPerformanceIndicatorEntityListing)
 
 
 ## GetRoutingPredictorsKeyperformanceindicatortypes
@@ -3773,8 +3769,6 @@ namespace Example
 
 
 Get a list of Key Performance Indicators Types available.
-
-GetRoutingPredictorsKeyperformanceindicatortypes is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ANY permissions: 
 
@@ -7302,8 +7296,6 @@ namespace Example
 
 Update a custom Key Performance Indicator.
 
-PatchRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * routing:keyPerformanceIndicator:edit
@@ -8478,6 +8470,8 @@ namespace Example
 
 Create a benefit assessment job.
 
+Queues with Benefit Assessment results less than 7 days old are skipped. If every queue in the requested divisions has recent results, the request is rejected.
+
 Requires ANY permissions: 
 
 * routing:assessment:add
@@ -9296,8 +9290,6 @@ namespace Example
 
 
 Create a custom Key Performance Indicator.
-
-PostRoutingPredictorsKeyperformanceindicators is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ANY permissions: 
 
@@ -11457,4 +11449,4 @@ namespace Example
 [**UserSkillEntityListing**](UserSkillEntityListing)
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 275.0.0_

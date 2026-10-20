@@ -64,13 +64,6 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetConversationsCalls**](#GetConversationsCalls) | **Get** /api/v2/conversations/calls | Get the logged-in user&#39;s active conversations and their Call participants state. |
 | [**GetConversationsCallsHistory**](#GetConversationsCallsHistory) | **Get** /api/v2/conversations/calls/history | Get call history |
 | [**GetConversationsCallsMaximumconferenceparties**](#GetConversationsCallsMaximumconferenceparties) | **Get** /api/v2/conversations/calls/maximumconferenceparties | Get the maximum number of participants that this user can have on a conference |
-| [**GetConversationsChat**](#GetConversationsChat) | **Get** /api/v2/conversations/chats/{conversationId} | Get chat conversation |
-| [**GetConversationsChatMessage**](#GetConversationsChatMessage) | **Get** /api/v2/conversations/chats/{conversationId}/messages/{messageId} | Get a web chat conversation message |
-| [**GetConversationsChatMessages**](#GetConversationsChatMessages) | **Get** /api/v2/conversations/chats/{conversationId}/messages | Get the messages of a chat conversation. |
-| [**GetConversationsChatParticipantCommunicationWrapup**](#GetConversationsChatParticipantCommunicationWrapup) | **Get** /api/v2/conversations/chats/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup | Get the wrap-up for this conversation communication.  |
-| [**GetConversationsChatParticipantWrapup**](#GetConversationsChatParticipantWrapup) | **Get** /api/v2/conversations/chats/{conversationId}/participants/{participantId}/wrapup | Get the wrap-up for this conversation participant.  |
-| [**GetConversationsChatParticipantWrapupcodes**](#GetConversationsChatParticipantWrapupcodes) | **Get** /api/v2/conversations/chats/{conversationId}/participants/{participantId}/wrapupcodes | Get list of wrapup codes for this conversation participant |
-| [**GetConversationsChats**](#GetConversationsChats) | **Get** /api/v2/conversations/chats | Get active chat conversations for the logged in user |
 | [**GetConversationsCobrowsesession**](#GetConversationsCobrowsesession) | **Get** /api/v2/conversations/cobrowsesessions/{conversationId} | Get cobrowse conversation |
 | [**GetConversationsCobrowsesessionParticipantCommunicationWrapup**](#GetConversationsCobrowsesessionParticipantCommunicationWrapup) | **Get** /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup | Get the wrap-up for this conversation communication.  |
 | [**GetConversationsCobrowsesessionParticipantWrapup**](#GetConversationsCobrowsesessionParticipantWrapup) | **Get** /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/wrapup | Get the wrap-up for this conversation participant.  |
@@ -154,6 +147,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PatchConversationParticipantAttributes**](#PatchConversationParticipantAttributes) | **Patch** /api/v2/conversations/{conversationId}/participants/{participantId}/attributes | Update the attributes on a conversation participant. |
 | [**PatchConversationRecordingstate**](#PatchConversationRecordingstate) | **Patch** /api/v2/conversations/{conversationId}/recordingstate | Update a conversation by setting its recording state |
 | [**PatchConversationSecureattributes**](#PatchConversationSecureattributes) | **Patch** /api/v2/conversations/{conversationId}/secureattributes | Update the secure attributes on a conversation. |
+| [**PatchConversationSuggestion**](#PatchConversationSuggestion) | **Patch** /api/v2/conversations/{conversationId}/suggestions/{suggestionId} | Update a suggestion. |
 | [**PatchConversationSummaryEngagements**](#PatchConversationSummaryEngagements) | **Patch** /api/v2/conversations/{conversationId}/summaries/{summaryId}/engagements | Update agent&#39;s engagement for the summary. |
 | [**PatchConversationSummaryFeedback**](#PatchConversationSummaryFeedback) | **Patch** /api/v2/conversations/{conversationId}/summaries/{summaryId}/feedback | Update the feedback for the summary. |
 | [**PatchConversationUtilizationlabel**](#PatchConversationUtilizationlabel) | **Patch** /api/v2/conversations/{conversationId}/utilizationlabel | Update the utilization label on a conversation. When there is no value provided, the system default label is applied |
@@ -171,10 +165,6 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PatchConversationsCallbackParticipantAttributes**](#PatchConversationsCallbackParticipantAttributes) | **Patch** /api/v2/conversations/callbacks/{conversationId}/participants/{participantId}/attributes | Update the attributes on a conversation participant. |
 | [**PatchConversationsCallbackParticipantCommunication**](#PatchConversationsCallbackParticipantCommunication) | **Patch** /api/v2/conversations/callbacks/{conversationId}/participants/{participantId}/communications/{communicationId} | Update conversation participant&#39;s communication by disconnecting it. |
 | [**PatchConversationsCallbacks**](#PatchConversationsCallbacks) | **Patch** /api/v2/conversations/callbacks | Update a scheduled callback |
-| [**PatchConversationsChat**](#PatchConversationsChat) | **Patch** /api/v2/conversations/chats/{conversationId} | Update a conversation by disconnecting all of the participants |
-| [**PatchConversationsChatParticipant**](#PatchConversationsChatParticipant) | **Patch** /api/v2/conversations/chats/{conversationId}/participants/{participantId} | Update conversation participant |
-| [**PatchConversationsChatParticipantAttributes**](#PatchConversationsChatParticipantAttributes) | **Patch** /api/v2/conversations/chats/{conversationId}/participants/{participantId}/attributes | Update the attributes on a conversation participant. |
-| [**PatchConversationsChatParticipantCommunication**](#PatchConversationsChatParticipantCommunication) | **Patch** /api/v2/conversations/chats/{conversationId}/participants/{participantId}/communications/{communicationId} | Update conversation participant&#39;s communication by disconnecting it. This endpoint does not update wrapup. |
 | [**PatchConversationsCobrowsesession**](#PatchConversationsCobrowsesession) | **Patch** /api/v2/conversations/cobrowsesessions/{conversationId} | Update a conversation by disconnecting all of the participants |
 | [**PatchConversationsCobrowsesessionParticipant**](#PatchConversationsCobrowsesessionParticipant) | **Patch** /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId} | Update conversation participant |
 | [**PatchConversationsCobrowsesessionParticipantAttributes**](#PatchConversationsCobrowsesessionParticipantAttributes) | **Patch** /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/attributes | Update the attributes on a conversation participant. |
@@ -232,6 +222,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostConversationsCall**](#PostConversationsCall) | **Post** /api/v2/conversations/calls/{conversationId} | Place a new call as part of a callback conversation. |
 | [**PostConversationsCallParticipantBarge**](#PostConversationsCallParticipantBarge) | **Post** /api/v2/conversations/calls/{conversationId}/participants/{participantId}/barge | Barge a given participant&#39;s call creating a barged in conference of connected participants. |
 | [**PostConversationsCallParticipantCoach**](#PostConversationsCallParticipantCoach) | **Post** /api/v2/conversations/calls/{conversationId}/participants/{participantId}/coach | Listen in on the conversation from the point of view of a given participant while speaking to just the given participant. |
+| [**PostConversationsCallParticipantCommunicationSummaries**](#PostConversationsCallParticipantCommunicationSummaries) | **Post** /api/v2/conversations/calls/{conversationId}/participants/{participantId}/communications/{communicationId}/summaries | Request an on-demand summary for a call communication. |
 | [**PostConversationsCallParticipantCommunicationWrapup**](#PostConversationsCallParticipantCommunicationWrapup) | **Post** /api/v2/conversations/calls/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup | Apply wrap-up for this conversation communication |
 | [**PostConversationsCallParticipantConsult**](#PostConversationsCallParticipantConsult) | **Post** /api/v2/conversations/calls/{conversationId}/participants/{participantId}/consult | Initiate and update consult transfer (Deprecated) |
 | [**PostConversationsCallParticipantConsultAgent**](#PostConversationsCallParticipantConsultAgent) | **Post** /api/v2/conversations/calls/{conversationId}/participants/{participantId}/consult/agent | Initiate a consult transfer to an agent |
@@ -251,11 +242,6 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostConversationsCallbacksBulkUpdate**](#PostConversationsCallbacksBulkUpdate) | **Post** /api/v2/conversations/callbacks/bulk/update | Update multiple scheduled callbacks |
 | [**PostConversationsCalls**](#PostConversationsCalls) | **Post** /api/v2/conversations/calls | Create a call conversation |
 | [**PostConversationsCallsUserUserId**](#PostConversationsCallsUserUserId) | **Post** /api/v2/conversations/calls/user/{userId} | Create a call conversation on behalf of a user |
-| [**PostConversationsChatCommunicationMessages**](#PostConversationsChatCommunicationMessages) | **Post** /api/v2/conversations/chats/{conversationId}/communications/{communicationId}/messages | Send a message on behalf of a communication in a chat conversation. |
-| [**PostConversationsChatCommunicationTyping**](#PostConversationsChatCommunicationTyping) | **Post** /api/v2/conversations/chats/{conversationId}/communications/{communicationId}/typing | Send a typing-indicator on behalf of a communication in a chat conversation. |
-| [**PostConversationsChatParticipantCommunicationWrapup**](#PostConversationsChatParticipantCommunicationWrapup) | **Post** /api/v2/conversations/chats/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup | Apply wrap-up for this conversation communication |
-| [**PostConversationsChatParticipantReplace**](#PostConversationsChatParticipantReplace) | **Post** /api/v2/conversations/chats/{conversationId}/participants/{participantId}/replace | Replace this participant with the specified user and/or address |
-| [**PostConversationsChats**](#PostConversationsChats) | **Post** /api/v2/conversations/chats | Create a web chat conversation |
 | [**PostConversationsCobrowsesessionParticipantCommunicationWrapup**](#PostConversationsCobrowsesessionParticipantCommunicationWrapup) | **Post** /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup | Apply wrap-up for this conversation communication |
 | [**PostConversationsCobrowsesessionParticipantReplace**](#PostConversationsCobrowsesessionParticipantReplace) | **Post** /api/v2/conversations/cobrowsesessions/{conversationId}/participants/{participantId}/replace | Replace this participant with the specified user and/or address |
 | [**PostConversationsCustomattributesSchemas**](#PostConversationsCustomattributesSchemas) | **Post** /api/v2/conversations/customattributes/schemas | Create a schema |
@@ -282,9 +268,11 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostConversationsMessageInboundOpenReceipt**](#PostConversationsMessageInboundOpenReceipt) | **Post** /api/v2/conversations/messages/{integrationId}/inbound/open/receipt | Send an inbound Open Receipt Message |
 | [**PostConversationsMessageInboundOpenStructuredResponse**](#PostConversationsMessageInboundOpenStructuredResponse) | **Post** /api/v2/conversations/messages/{integrationId}/inbound/open/structured/response | Send inbound Open Response |
 | [**PostConversationsMessageMessagesBulk**](#PostConversationsMessageMessagesBulk) | **Post** /api/v2/conversations/messages/{conversationId}/messages/bulk | Get messages in batch |
+| [**PostConversationsMessageParticipantCommunicationSummaries**](#PostConversationsMessageParticipantCommunicationSummaries) | **Post** /api/v2/conversations/messages/{conversationId}/participants/{participantId}/communications/{communicationId}/summaries | Request an on-demand summary for a message communication. |
 | [**PostConversationsMessageParticipantCommunicationWrapup**](#PostConversationsMessageParticipantCommunicationWrapup) | **Post** /api/v2/conversations/messages/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup | Apply wrap-up for this conversation communication |
 | [**PostConversationsMessageParticipantMonitor**](#PostConversationsMessageParticipantMonitor) | **Post** /api/v2/conversations/messages/{conversationId}/participants/{participantId}/monitor | Listen in on the conversation from the point of view of a given participant. |
 | [**PostConversationsMessageParticipantReplace**](#PostConversationsMessageParticipantReplace) | **Post** /api/v2/conversations/messages/{conversationId}/participants/{participantId}/replace | Replace this participant with the specified user and/or address |
+| [**PostConversationsMessageParticipantTakeover**](#PostConversationsMessageParticipantTakeover) | **Post** /api/v2/conversations/messages/{conversationId}/participants/{participantId}/takeover | The User performing this action will takeover the conversation from the participant specified. |
 | [**PostConversationsMessages**](#PostConversationsMessages) | **Post** /api/v2/conversations/messages | Create an outbound messaging conversation. |
 | [**PostConversationsMessagesAgentless**](#PostConversationsMessagesAgentless) | **Post** /api/v2/conversations/messages/agentless | Send an agentless outbound message |
 | [**PostConversationsMessagesInboundOpen**](#PostConversationsMessagesInboundOpen) | **Post** /api/v2/conversations/messages/inbound/open | Send an inbound Open Message |
@@ -314,7 +302,6 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PutConversationsCallParticipantCommunicationUuidata**](#PutConversationsCallParticipantCommunicationUuidata) | **Put** /api/v2/conversations/calls/{conversationId}/participants/{participantId}/communications/{communicationId}/uuidata | Set uuiData to be sent on future commands. |
 | [**PutConversationsCallRecordingstate**](#PutConversationsCallRecordingstate) | **Put** /api/v2/conversations/calls/{conversationId}/recordingstate | Update a conversation by setting its recording state |
 | [**PutConversationsCallbackRecordingstate**](#PutConversationsCallbackRecordingstate) | **Put** /api/v2/conversations/callbacks/{conversationId}/recordingstate | Update a conversation by setting its recording state |
-| [**PutConversationsChatRecordingstate**](#PutConversationsChatRecordingstate) | **Put** /api/v2/conversations/chats/{conversationId}/recordingstate | Update a conversation by setting its recording state |
 | [**PutConversationsCobrowsesessionRecordingstate**](#PutConversationsCobrowsesessionRecordingstate) | **Put** /api/v2/conversations/cobrowsesessions/{conversationId}/recordingstate | Update a conversation by setting its recording state |
 | [**PutConversationsCustomattributesSchema**](#PutConversationsCustomattributesSchema) | **Put** /api/v2/conversations/customattributes/schemas/{schemaId} | Update a schema |
 | [**PutConversationsEmailMessagesDraft**](#PutConversationsEmailMessagesDraft) | **Put** /api/v2/conversations/emails/{conversationId}/messages/draft | Update conversation draft reply |
@@ -3988,485 +3975,6 @@ This endpoint does require any parameters.
 [**MaxParticipants**](MaxParticipants)
 
 
-## GetConversationsChat
-
-> [**ChatConversation**](ChatConversation) GetConversationsChat (string conversationId)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Get chat conversation
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/.
-
-Requires NO permissions: 
-
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class GetConversationsChatExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-            var conversationId = conversationId_example;  // string | conversationId
-
-            try
-            { 
-                // Get chat conversation
-                ChatConversation result = apiInstance.GetConversationsChat(conversationId);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.GetConversationsChat: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **conversationId** | **string**| conversationId |  |
-
-### Return type
-
-[**ChatConversation**](ChatConversation)
-
-
-## GetConversationsChatMessage
-
-> [**WebChatMessage**](WebChatMessage) GetConversationsChatMessage (string conversationId, string messageId)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Get a web chat conversation message
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/. The current user must be involved with the conversation to get its messages.
-
-Requires NO permissions: 
-
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class GetConversationsChatMessageExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-            var conversationId = conversationId_example;  // string | conversationId
-            var messageId = messageId_example;  // string | messageId
-
-            try
-            { 
-                // Get a web chat conversation message
-                WebChatMessage result = apiInstance.GetConversationsChatMessage(conversationId, messageId);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.GetConversationsChatMessage: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **conversationId** | **string**| conversationId |  |
-| **messageId** | **string**| messageId |  |
-
-### Return type
-
-[**WebChatMessage**](WebChatMessage)
-
-
-## GetConversationsChatMessages
-
-> [**WebChatMessageEntityList**](WebChatMessageEntityList) GetConversationsChatMessages (string conversationId, string after = null, string before = null, string sortOrder = null, int? maxResults = null)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Get the messages of a chat conversation.
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/. The current user must be involved with the conversation to get its messages.
-
-Requires NO permissions: 
-
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class GetConversationsChatMessagesExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-            var conversationId = conversationId_example;  // string | conversationId
-            var after = after_example;  // string | If specified, get the messages chronologically after the id of this message (optional) 
-            var before = before_example;  // string | If specified, get the messages chronologically before the id of this message (optional) 
-            var sortOrder = sortOrder_example;  // string | Sort order (optional)  (default to ascending)
-            var maxResults = 56;  // int? | Limit the returned number of messages, up to a maximum of 100 (optional)  (default to 100)
-
-            try
-            { 
-                // Get the messages of a chat conversation.
-                WebChatMessageEntityList result = apiInstance.GetConversationsChatMessages(conversationId, after, before, sortOrder, maxResults);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.GetConversationsChatMessages: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **conversationId** | **string**| conversationId |  |
-| **after** | **string**| If specified, get the messages chronologically after the id of this message | [optional]  |
-| **before** | **string**| If specified, get the messages chronologically before the id of this message | [optional]  |
-| **sortOrder** | **string**| Sort order | [optional] [default to ascending]<br />**Values**: ascending, descending |
-| **maxResults** | **int?**| Limit the returned number of messages, up to a maximum of 100 | [optional] [default to 100] |
-
-### Return type
-
-[**WebChatMessageEntityList**](WebChatMessageEntityList)
-
-
-## GetConversationsChatParticipantCommunicationWrapup
-
-> [**AssignedWrapupCode**](AssignedWrapupCode) GetConversationsChatParticipantCommunicationWrapup (string conversationId, string participantId, string communicationId, bool? provisional = null)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Get the wrap-up for this conversation communication. 
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/.
-
-Requires NO permissions: 
-
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class GetConversationsChatParticipantCommunicationWrapupExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-            var conversationId = conversationId_example;  // string | conversationId
-            var participantId = participantId_example;  // string | participantId
-            var communicationId = communicationId_example;  // string | communicationId
-            var provisional = true;  // bool? | Indicates whether or not to fetch provisional wrap-up code. (optional)  (default to false)
-
-            try
-            { 
-                // Get the wrap-up for this conversation communication. 
-                AssignedWrapupCode result = apiInstance.GetConversationsChatParticipantCommunicationWrapup(conversationId, participantId, communicationId, provisional);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.GetConversationsChatParticipantCommunicationWrapup: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **conversationId** | **string**| conversationId |  |
-| **participantId** | **string**| participantId |  |
-| **communicationId** | **string**| communicationId |  |
-| **provisional** | **bool?**| Indicates whether or not to fetch provisional wrap-up code. | [optional] [default to false] |
-
-### Return type
-
-[**AssignedWrapupCode**](AssignedWrapupCode)
-
-
-## GetConversationsChatParticipantWrapup
-
-> [**AssignedWrapupCode**](AssignedWrapupCode) GetConversationsChatParticipantWrapup (string conversationId, string participantId, bool? provisional = null)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Get the wrap-up for this conversation participant. 
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/.
-
-Requires NO permissions: 
-
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class GetConversationsChatParticipantWrapupExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-            var conversationId = conversationId_example;  // string | conversationId
-            var participantId = participantId_example;  // string | participantId
-            var provisional = true;  // bool? | Indicates whether or not to fetch provisional wrap-up code. (optional)  (default to false)
-
-            try
-            { 
-                // Get the wrap-up for this conversation participant. 
-                AssignedWrapupCode result = apiInstance.GetConversationsChatParticipantWrapup(conversationId, participantId, provisional);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.GetConversationsChatParticipantWrapup: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **conversationId** | **string**| conversationId |  |
-| **participantId** | **string**| participantId |  |
-| **provisional** | **bool?**| Indicates whether or not to fetch provisional wrap-up code. | [optional] [default to false] |
-
-### Return type
-
-[**AssignedWrapupCode**](AssignedWrapupCode)
-
-
-## GetConversationsChatParticipantWrapupcodes
-
-> [**List&lt;WrapupCode&gt;**](WrapupCode) GetConversationsChatParticipantWrapupcodes (string conversationId, string participantId)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Get list of wrapup codes for this conversation participant
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/.
-
-Requires NO permissions: 
-
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class GetConversationsChatParticipantWrapupcodesExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-            var conversationId = conversationId_example;  // string | conversationId
-            var participantId = participantId_example;  // string | participantId
-
-            try
-            { 
-                // Get list of wrapup codes for this conversation participant
-                List<WrapupCode> result = apiInstance.GetConversationsChatParticipantWrapupcodes(conversationId, participantId);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.GetConversationsChatParticipantWrapupcodes: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **conversationId** | **string**| conversationId |  |
-| **participantId** | **string**| participantId |  |
-
-### Return type
-
-[**List<WrapupCode>**](WrapupCode)
-
-
-## GetConversationsChats
-
-> [**ChatConversationEntityListing**](ChatConversationEntityListing) GetConversationsChats ()
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Get active chat conversations for the logged in user
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/.
-
-Requires NO permissions: 
-
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class GetConversationsChatsExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-
-            try
-            { 
-                // Get active chat conversations for the logged in user
-                ChatConversationEntityListing result = apiInstance.GetConversationsChats();
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.GetConversationsChats: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-This endpoint does require any parameters.
-
-### Return type
-
-[**ChatConversationEntityListing**](ChatConversationEntityListing)
-
-
 ## GetConversationsCobrowsesession
 
 > [**CobrowseConversation**](CobrowseConversation) GetConversationsCobrowsesession (string conversationId)
@@ -6219,7 +5727,7 @@ namespace Example
 
 ## GetConversationsMessageDetails
 
-> [**MessageData**](MessageData) GetConversationsMessageDetails (string messageId, bool? useNormalizedMessage = null)
+> [**MessageData**](MessageData) GetConversationsMessageDetails (string messageId)
 
 
 Get message
@@ -6252,12 +5760,11 @@ namespace Example
 
             var apiInstance = new ConversationsApi();
             var messageId = messageId_example;  // string | messageId
-            var useNormalizedMessage = true;  // bool? | If true, response removes deprecated fields (textBody, media) (optional)  (default to false)
 
             try
             { 
                 // Get message
-                MessageData result = apiInstance.GetConversationsMessageDetails(messageId, useNormalizedMessage);
+                MessageData result = apiInstance.GetConversationsMessageDetails(messageId);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -6275,7 +5782,6 @@ namespace Example
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **messageId** | **string**| messageId |  |
-| **useNormalizedMessage** | **bool?**| If true, response removes deprecated fields (textBody, media) | [optional] [default to false] |
 
 ### Return type
 
@@ -6284,7 +5790,7 @@ namespace Example
 
 ## GetConversationsMessageMessage
 
-> [**MessageData**](MessageData) GetConversationsMessageMessage (string conversationId, string messageId, bool? useNormalizedMessage = null)
+> [**MessageData**](MessageData) GetConversationsMessageMessage (string conversationId, string messageId)
 
 
 Get conversation message
@@ -6318,12 +5824,11 @@ namespace Example
             var apiInstance = new ConversationsApi();
             var conversationId = conversationId_example;  // string | conversationId
             var messageId = messageId_example;  // string | messageId
-            var useNormalizedMessage = true;  // bool? | If true, response removes deprecated fields (textBody, media) (optional)  (default to false)
 
             try
             { 
                 // Get conversation message
-                MessageData result = apiInstance.GetConversationsMessageMessage(conversationId, messageId, useNormalizedMessage);
+                MessageData result = apiInstance.GetConversationsMessageMessage(conversationId, messageId);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -6342,7 +5847,6 @@ namespace Example
 |------------- | ------------- | ------------- | -------------|
 | **conversationId** | **string**| conversationId |  |
 | **messageId** | **string**| messageId |  |
-| **useNormalizedMessage** | **bool?**| If true, response removes deprecated fields (textBody, media) | [optional] [default to false] |
 
 ### Return type
 
@@ -9746,6 +9250,72 @@ namespace Example
 **string**
 
 
+## PatchConversationSuggestion
+
+> [**Suggestion**](Suggestion) PatchConversationSuggestion (string conversationId, string suggestionId, SuggestionPatchRequest body)
+
+
+Update a suggestion.
+
+Requires ALL permissions: 
+
+* conversation:suggestion:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchConversationSuggestionExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new ConversationsApi();
+            var conversationId = conversationId_example;  // string | Conversation ID
+            var suggestionId = suggestionId_example;  // string | Suggestion ID
+            var body = new SuggestionPatchRequest(); // SuggestionPatchRequest | 
+
+            try
+            { 
+                // Update a suggestion.
+                Suggestion result = apiInstance.PatchConversationSuggestion(conversationId, suggestionId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling ConversationsApi.PatchConversationSuggestion: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **conversationId** | **string**| Conversation ID |  |
+| **suggestionId** | **string**| Suggestion ID |  |
+| **body** | [**SuggestionPatchRequest**](SuggestionPatchRequest)|  |  |
+
+### Return type
+
+[**Suggestion**](Suggestion)
+
+
 ## PatchConversationSummaryEngagements
 
 > void PatchConversationSummaryEngagements (string conversationId, string summaryId, EngagementRequest body = null)
@@ -10859,289 +10429,6 @@ namespace Example
 ### Return type
 
 [**PatchCallbackResponse**](PatchCallbackResponse)
-
-
-## PatchConversationsChat
-
-> [**Conversation**](Conversation) PatchConversationsChat (string conversationId, Conversation body)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Update a conversation by disconnecting all of the participants
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/.
-
-Requires ANY permissions: 
-
-* conversation:communication:disconnect
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class PatchConversationsChatExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-            var conversationId = conversationId_example;  // string | conversationId
-            var body = new Conversation(); // Conversation | Conversation
-
-            try
-            { 
-                // Update a conversation by disconnecting all of the participants
-                Conversation result = apiInstance.PatchConversationsChat(conversationId, body);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.PatchConversationsChat: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **conversationId** | **string**| conversationId |  |
-| **body** | [**Conversation**](Conversation)| Conversation |  |
-
-### Return type
-
-[**Conversation**](Conversation)
-
-
-## PatchConversationsChatParticipant
-
-> void PatchConversationsChatParticipant (string conversationId, string participantId, MediaParticipantRequest body)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Update conversation participant
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/.
-
-Requires ANY permissions: 
-
-* conversation:participant:wrapup
-* conversation:call:record
-* conversation:communication:disconnect
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class PatchConversationsChatParticipantExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-            var conversationId = conversationId_example;  // string | conversationId
-            var participantId = participantId_example;  // string | participantId
-            var body = new MediaParticipantRequest(); // MediaParticipantRequest | Update request
-
-            try
-            { 
-                // Update conversation participant
-                apiInstance.PatchConversationsChatParticipant(conversationId, participantId, body);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.PatchConversationsChatParticipant: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **conversationId** | **string**| conversationId |  |
-| **participantId** | **string**| participantId |  |
-| **body** | [**MediaParticipantRequest**](MediaParticipantRequest)| Update request |  |
-
-### Return type
-
-void (empty response body)
-
-
-## PatchConversationsChatParticipantAttributes
-
-> [**ParticipantAttributes**](ParticipantAttributes) PatchConversationsChatParticipantAttributes (string conversationId, string participantId, ParticipantAttributes body)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Update the attributes on a conversation participant.
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/.
-
-Requires NO permissions: 
-
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class PatchConversationsChatParticipantAttributesExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-            var conversationId = conversationId_example;  // string | conversationId
-            var participantId = participantId_example;  // string | participantId
-            var body = new ParticipantAttributes(); // ParticipantAttributes | Participant attributes
-
-            try
-            { 
-                // Update the attributes on a conversation participant.
-                ParticipantAttributes result = apiInstance.PatchConversationsChatParticipantAttributes(conversationId, participantId, body);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.PatchConversationsChatParticipantAttributes: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **conversationId** | **string**| conversationId |  |
-| **participantId** | **string**| participantId |  |
-| **body** | [**ParticipantAttributes**](ParticipantAttributes)| Participant attributes |  |
-
-### Return type
-
-[**ParticipantAttributes**](ParticipantAttributes)
-
-
-## PatchConversationsChatParticipantCommunication
-
-> **Object** PatchConversationsChatParticipantCommunication (string conversationId, string participantId, string communicationId, MediaParticipantRequest body)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Update conversation participant's communication by disconnecting it. This endpoint does not update wrapup.
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/.
-
-Requires NO permissions: 
-
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class PatchConversationsChatParticipantCommunicationExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-            var conversationId = conversationId_example;  // string | conversationId
-            var participantId = participantId_example;  // string | participantId
-            var communicationId = communicationId_example;  // string | communicationId
-            var body = new MediaParticipantRequest(); // MediaParticipantRequest | Participant
-
-            try
-            { 
-                // Update conversation participant's communication by disconnecting it. This endpoint does not update wrapup.
-                Object result = apiInstance.PatchConversationsChatParticipantCommunication(conversationId, participantId, communicationId, body);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.PatchConversationsChatParticipantCommunication: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **conversationId** | **string**| conversationId |  |
-| **participantId** | **string**| participantId |  |
-| **communicationId** | **string**| communicationId |  |
-| **body** | [**MediaParticipantRequest**](MediaParticipantRequest)| Participant |  |
-
-### Return type
-
-**Object**
 
 
 ## PatchConversationsCobrowsesession
@@ -12549,7 +11836,7 @@ namespace Example
 
 Activate a WhatsApp messaging integration created using the WhatsApp embedded signup flow
 
-Please specify the phone number to associate with this WhatsApp integration from the list of available phone numbers returned to you in the GET call on the integration with a createStatus of Completed. You can then run a GET on the integration to check if its status has been updated to Active.
+Supply the two-step verification PIN. Embedded Signup v2: phoneNumber (E.164 from availablePhoneNumbers) and pin. Embedded Signup v4: pin and name are required; the name replaces the temporary name the backend assigned at creation with the desired integration name. Poll GET until status is Active.
 
 Requires ALL permissions: 
 
@@ -14892,6 +14179,74 @@ namespace Example
 void (empty response body)
 
 
+## PostConversationsCallParticipantCommunicationSummaries
+
+> [**OnDemandSummaryAcceptedResponse**](OnDemandSummaryAcceptedResponse) PostConversationsCallParticipantCommunicationSummaries (string conversationId, string participantId, string communicationId, OnDemandConversationSummaryRequest body = null)
+
+
+Request an on-demand summary for a call communication.
+
+Requires ALL permissions: 
+
+* conversation:summary:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostConversationsCallParticipantCommunicationSummariesExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new ConversationsApi();
+            var conversationId = conversationId_example;  // string | Conversation ID
+            var participantId = participantId_example;  // string | Participant ID
+            var communicationId = communicationId_example;  // string | Communication ID
+            var body = new OnDemandConversationSummaryRequest(); // OnDemandConversationSummaryRequest | On-demand summary request (optional) 
+
+            try
+            { 
+                // Request an on-demand summary for a call communication.
+                OnDemandSummaryAcceptedResponse result = apiInstance.PostConversationsCallParticipantCommunicationSummaries(conversationId, participantId, communicationId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling ConversationsApi.PostConversationsCallParticipantCommunicationSummaries: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **conversationId** | **string**| Conversation ID |  |
+| **participantId** | **string**| Participant ID |  |
+| **communicationId** | **string**| Communication ID |  |
+| **body** | [**OnDemandConversationSummaryRequest**](OnDemandConversationSummaryRequest)| On-demand summary request | [optional]  |
+
+### Return type
+
+[**OnDemandSummaryAcceptedResponse**](OnDemandSummaryAcceptedResponse)
+
+
 ## PostConversationsCallParticipantCommunicationWrapup
 
 > void PostConversationsCallParticipantCommunicationWrapup (string conversationId, string participantId, string communicationId, WrapupInput body = null)
@@ -16136,353 +15491,6 @@ namespace Example
 [**CreateCallResponse**](CreateCallResponse)
 
 
-## PostConversationsChatCommunicationMessages
-
-> [**WebChatMessage**](WebChatMessage) PostConversationsChatCommunicationMessages (string conversationId, string communicationId, CreateWebChatMessageRequest body)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Send a message on behalf of a communication in a chat conversation.
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/.
-
-Requires NO permissions: 
-
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class PostConversationsChatCommunicationMessagesExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-            var conversationId = conversationId_example;  // string | conversationId
-            var communicationId = communicationId_example;  // string | communicationId
-            var body = new CreateWebChatMessageRequest(); // CreateWebChatMessageRequest | Message
-
-            try
-            { 
-                // Send a message on behalf of a communication in a chat conversation.
-                WebChatMessage result = apiInstance.PostConversationsChatCommunicationMessages(conversationId, communicationId, body);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.PostConversationsChatCommunicationMessages: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **conversationId** | **string**| conversationId |  |
-| **communicationId** | **string**| communicationId |  |
-| **body** | [**CreateWebChatMessageRequest**](CreateWebChatMessageRequest)| Message |  |
-
-### Return type
-
-[**WebChatMessage**](WebChatMessage)
-
-
-## PostConversationsChatCommunicationTyping
-
-> [**WebChatTyping**](WebChatTyping) PostConversationsChatCommunicationTyping (string conversationId, string communicationId)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Send a typing-indicator on behalf of a communication in a chat conversation.
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/.
-
-Requires NO permissions: 
-
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class PostConversationsChatCommunicationTypingExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-            var conversationId = conversationId_example;  // string | conversationId
-            var communicationId = communicationId_example;  // string | communicationId
-
-            try
-            { 
-                // Send a typing-indicator on behalf of a communication in a chat conversation.
-                WebChatTyping result = apiInstance.PostConversationsChatCommunicationTyping(conversationId, communicationId);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.PostConversationsChatCommunicationTyping: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **conversationId** | **string**| conversationId |  |
-| **communicationId** | **string**| communicationId |  |
-
-### Return type
-
-[**WebChatTyping**](WebChatTyping)
-
-
-## PostConversationsChatParticipantCommunicationWrapup
-
-> void PostConversationsChatParticipantCommunicationWrapup (string conversationId, string participantId, string communicationId, WrapupInput body = null)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Apply wrap-up for this conversation communication
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/.
-
-Requires ANY permissions: 
-
-* conversation:participant:wrapup
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class PostConversationsChatParticipantCommunicationWrapupExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-            var conversationId = conversationId_example;  // string | conversationId
-            var participantId = participantId_example;  // string | participantId
-            var communicationId = communicationId_example;  // string | communicationId
-            var body = new WrapupInput(); // WrapupInput | Wrap-up (optional) 
-
-            try
-            { 
-                // Apply wrap-up for this conversation communication
-                apiInstance.PostConversationsChatParticipantCommunicationWrapup(conversationId, participantId, communicationId, body);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.PostConversationsChatParticipantCommunicationWrapup: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **conversationId** | **string**| conversationId |  |
-| **participantId** | **string**| participantId |  |
-| **communicationId** | **string**| communicationId |  |
-| **body** | [**WrapupInput**](WrapupInput)| Wrap-up | [optional]  |
-
-### Return type
-
-void (empty response body)
-
-
-## PostConversationsChatParticipantReplace
-
-> void PostConversationsChatParticipantReplace (string conversationId, string participantId, TransferRequest body)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Replace this participant with the specified user and/or address
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/.
-
-Requires ANY permissions: 
-
-* conversation:communication:blindTransfer
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class PostConversationsChatParticipantReplaceExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-            var conversationId = conversationId_example;  // string | conversationId
-            var participantId = participantId_example;  // string | participantId
-            var body = new TransferRequest(); // TransferRequest | Transfer request
-
-            try
-            { 
-                // Replace this participant with the specified user and/or address
-                apiInstance.PostConversationsChatParticipantReplace(conversationId, participantId, body);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.PostConversationsChatParticipantReplace: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **conversationId** | **string**| conversationId |  |
-| **participantId** | **string**| participantId |  |
-| **body** | [**TransferRequest**](TransferRequest)| Transfer request |  |
-
-### Return type
-
-void (empty response body)
-
-
-## PostConversationsChats
-
-> [**ChatConversation**](ChatConversation) PostConversationsChats (CreateWebChatRequest body)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Create a web chat conversation
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/.
-
-Requires ALL permissions: 
-
-* conversation:webchat:create
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class PostConversationsChatsExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-            var body = new CreateWebChatRequest(); // CreateWebChatRequest | Create web chat request
-
-            try
-            { 
-                // Create a web chat conversation
-                ChatConversation result = apiInstance.PostConversationsChats(body);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.PostConversationsChats: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **body** | [**CreateWebChatRequest**](CreateWebChatRequest)| Create web chat request |  |
-
-### Return type
-
-[**ChatConversation**](ChatConversation)
-
-
 ## PostConversationsCobrowsesessionParticipantCommunicationWrapup
 
 > void PostConversationsCobrowsesessionParticipantCommunicationWrapup (string conversationId, string participantId, string communicationId, WrapupInput body = null)
@@ -17514,7 +16522,7 @@ namespace Example
 
 ## PostConversationsMessageCommunicationMessages
 
-> [**MessageData**](MessageData) PostConversationsMessageCommunicationMessages (string conversationId, string communicationId, AdditionalMessage body, bool? useNormalizedMessage = null)
+> [**MessageData**](MessageData) PostConversationsMessageCommunicationMessages (string conversationId, string communicationId, AdditionalMessage body)
 
 
 Send message
@@ -17551,12 +16559,11 @@ namespace Example
             var conversationId = conversationId_example;  // string | conversationId
             var communicationId = communicationId_example;  // string | communicationId
             var body = new AdditionalMessage(); // AdditionalMessage | Message
-            var useNormalizedMessage = true;  // bool? | If true, response removes deprecated fields (textBody, media) (optional)  (default to false)
 
             try
             { 
                 // Send message
-                MessageData result = apiInstance.PostConversationsMessageCommunicationMessages(conversationId, communicationId, body, useNormalizedMessage);
+                MessageData result = apiInstance.PostConversationsMessageCommunicationMessages(conversationId, communicationId, body);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -17576,7 +16583,6 @@ namespace Example
 | **conversationId** | **string**| conversationId |  |
 | **communicationId** | **string**| communicationId |  |
 | **body** | [**AdditionalMessage**](AdditionalMessage)| Message |  |
-| **useNormalizedMessage** | **bool?**| If true, response removes deprecated fields (textBody, media) | [optional] [default to false] |
 
 ### Return type
 
@@ -18128,7 +17134,7 @@ namespace Example
 
 ## PostConversationsMessageMessagesBulk
 
-> [**TextMessageListing**](TextMessageListing) PostConversationsMessageMessagesBulk (string conversationId, bool? useNormalizedMessage = null, List<string> body = null)
+> [**TextMessageListing**](TextMessageListing) PostConversationsMessageMessagesBulk (string conversationId, List<string> body = null)
 
 
 Get messages in batch
@@ -18163,13 +17169,12 @@ namespace Example
 
             var apiInstance = new ConversationsApi();
             var conversationId = conversationId_example;  // string | 
-            var useNormalizedMessage = true;  // bool? | If true, response removes deprecated fields (textBody, media) (optional)  (default to false)
             var body = new List<string>(); // List<string> | messageIds (optional) 
 
             try
             { 
                 // Get messages in batch
-                TextMessageListing result = apiInstance.PostConversationsMessageMessagesBulk(conversationId, useNormalizedMessage, body);
+                TextMessageListing result = apiInstance.PostConversationsMessageMessagesBulk(conversationId, body);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -18187,12 +17192,79 @@ namespace Example
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **conversationId** | **string**|  |  |
-| **useNormalizedMessage** | **bool?**| If true, response removes deprecated fields (textBody, media) | [optional] [default to false] |
 | **body** | [**List<string>**](string)| messageIds | [optional]  |
 
 ### Return type
 
 [**TextMessageListing**](TextMessageListing)
+
+
+## PostConversationsMessageParticipantCommunicationSummaries
+
+> [**OnDemandSummaryAcceptedResponse**](OnDemandSummaryAcceptedResponse) PostConversationsMessageParticipantCommunicationSummaries (string conversationId, string participantId, string communicationId, OnDemandConversationSummaryRequest body = null)
+
+
+Request an on-demand summary for a message communication.
+
+Requires ALL permissions: 
+
+* conversation:summary:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostConversationsMessageParticipantCommunicationSummariesExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new ConversationsApi();
+            var conversationId = conversationId_example;  // string | Conversation ID
+            var participantId = participantId_example;  // string | Participant ID
+            var communicationId = communicationId_example;  // string | Communication ID
+            var body = new OnDemandConversationSummaryRequest(); // OnDemandConversationSummaryRequest | On-demand summary request (optional) 
+
+            try
+            { 
+                // Request an on-demand summary for a message communication.
+                OnDemandSummaryAcceptedResponse result = apiInstance.PostConversationsMessageParticipantCommunicationSummaries(conversationId, participantId, communicationId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling ConversationsApi.PostConversationsMessageParticipantCommunicationSummaries: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **conversationId** | **string**| Conversation ID |  |
+| **participantId** | **string**| Participant ID |  |
+| **communicationId** | **string**| Communication ID |  |
+| **body** | [**OnDemandConversationSummaryRequest**](OnDemandConversationSummaryRequest)| On-demand summary request | [optional]  |
+
+### Return type
+
+[**OnDemandSummaryAcceptedResponse**](OnDemandSummaryAcceptedResponse)
 
 
 ## PostConversationsMessageParticipantCommunicationWrapup
@@ -18390,6 +17462,71 @@ namespace Example
 void (empty response body)
 
 
+## PostConversationsMessageParticipantTakeover
+
+> void PostConversationsMessageParticipantTakeover (string conversationId, string participantId)
+
+
+The User performing this action will takeover the conversation from the participant specified.
+
+This operation allows a user performing the action to take over a conversation from the participant specified. The user must be monitoring the participant and must have the necessary permissions to perform the takeover action.
+
+Requires ANY permissions: 
+
+* conversation:message:takeover
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostConversationsMessageParticipantTakeoverExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new ConversationsApi();
+            var conversationId = conversationId_example;  // string | The id of the conversation being taken over
+            var participantId = participantId_example;  // string | The id of the participant being taken over.
+
+            try
+            { 
+                // The User performing this action will takeover the conversation from the participant specified.
+                apiInstance.PostConversationsMessageParticipantTakeover(conversationId, participantId);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling ConversationsApi.PostConversationsMessageParticipantTakeover: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **conversationId** | **string**| The id of the conversation being taken over |  |
+| **participantId** | **string**| The id of the participant being taken over. |  |
+
+### Return type
+
+void (empty response body)
+
+
 ## PostConversationsMessages
 
 > [**CreateOutboundMessagingConversationResponse**](CreateOutboundMessagingConversationResponse) PostConversationsMessages (CreateOutboundMessagingConversationRequest body)
@@ -18456,7 +17593,7 @@ namespace Example
 
 ## PostConversationsMessagesAgentless
 
-> [**SendAgentlessOutboundMessageResponse**](SendAgentlessOutboundMessageResponse) PostConversationsMessagesAgentless (SendAgentlessOutboundMessageRequest body, bool? useNormalizedMessage = null)
+> [**SendAgentlessOutboundMessageResponse**](SendAgentlessOutboundMessageResponse) PostConversationsMessagesAgentless (SendAgentlessOutboundMessageRequest body)
 
 
 Send an agentless outbound message
@@ -18490,12 +17627,11 @@ namespace Example
 
             var apiInstance = new ConversationsApi();
             var body = new SendAgentlessOutboundMessageRequest(); // SendAgentlessOutboundMessageRequest | Create agentless outbound messaging request
-            var useNormalizedMessage = true;  // bool? | If true, response removes deprecated fields (textBody, messagingTemplate) (optional)  (default to false)
 
             try
             { 
                 // Send an agentless outbound message
-                SendAgentlessOutboundMessageResponse result = apiInstance.PostConversationsMessagesAgentless(body, useNormalizedMessage);
+                SendAgentlessOutboundMessageResponse result = apiInstance.PostConversationsMessagesAgentless(body);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -18513,7 +17649,6 @@ namespace Example
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **body** | [**SendAgentlessOutboundMessageRequest**](SendAgentlessOutboundMessageRequest)| Create agentless outbound messaging request |  |
-| **useNormalizedMessage** | **bool?**| If true, response removes deprecated fields (textBody, messagingTemplate) | [optional] [default to false] |
 
 ### Return type
 
@@ -19105,7 +18240,7 @@ namespace Example
 
 Create a WhatsApp Integration using the WhatsApp embedded signup flow
 
-Use the access token returned from the embedded signup flow to obtain a list of available phone numbers that can be associated with the created integration. The returned WhatsApp integration will initially have a createStatus of Initiated until the list of available phone numbers can be obtained from the provider. Please run a GET on the created integration until it returns a createStatus of Completed, and the list of available phone numbers obtained from the provider. You can then specify one of the available phone numbers in the PATCH call on the integration to activate it.
+Use the access token (Embedded Signup v2) or the OAuth code and session_info IDs (Embedded Signup v4) from the embedded signup flow. Creation is asynchronous; poll GET until createStatus is Completed. Embedded Signup v2: name is required; select an E.164 number from availablePhoneNumbers and pass it to PATCH. Embedded Signup v4: name is optional; activate with pin only.
 
 Requires ALL permissions: 
 
@@ -19489,7 +18624,7 @@ void (empty response body)
 
 ## PostConversationsVideoAgentconferenceCommunication
 
-> [**VideoConferenceDetails**](VideoConferenceDetails) PostConversationsVideoAgentconferenceCommunication (string conversationId, string communicationId)
+> [**CreateJoinVideoResponse**](CreateJoinVideoResponse) PostConversationsVideoAgentconferenceCommunication (string conversationId, string communicationId)
 
 
 Create an Agent-Type video conference and assign an agent to it
@@ -19528,7 +18663,7 @@ namespace Example
             try
             { 
                 // Create an Agent-Type video conference and assign an agent to it
-                VideoConferenceDetails result = apiInstance.PostConversationsVideoAgentconferenceCommunication(conversationId, communicationId);
+                CreateJoinVideoResponse result = apiInstance.PostConversationsVideoAgentconferenceCommunication(conversationId, communicationId);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -19550,7 +18685,7 @@ namespace Example
 
 ### Return type
 
-[**VideoConferenceDetails**](VideoConferenceDetails)
+[**CreateJoinVideoResponse**](CreateJoinVideoResponse)
 
 
 ## PostConversationsVideoParticipantCommunicationWrapup
@@ -20242,75 +19377,6 @@ namespace Example
             catch (Exception e)
             {
                 Debug.Print("Exception when calling ConversationsApi.PutConversationsCallbackRecordingstate: " + e.Message );
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-
-|Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **conversationId** | **string**| conversationId |  |
-| **body** | [**SetRecordingState**](SetRecordingState)| SetRecordingState |  |
-
-### Return type
-
-**string**
-
-
-## PutConversationsChatRecordingstate
-
-> **string** PutConversationsChatRecordingstate (string conversationId, SetRecordingState body)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-Update a conversation by setting its recording state
-
-This endpoint is deprecated. Please see the article https://help.genesys.cloud/articles/deprecation-removal-of-acd-web-chat-version-2/.
-
-Requires ANY permissions: 
-
-* conversation:recording:pauseOthers
-
-### Example
-```{"language":"csharp"}
-using System;
-using System.Diagnostics;
-using PureCloudPlatform.Client.V2.Api;
-using PureCloudPlatform.Client.V2.Client;
-using PureCloudPlatform.Client.V2.Model;
-
-namespace Example
-{
-    public class PutConversationsChatRecordingstateExample
-    {
-        public void main()
-        { 
-            // Configure OAuth2 access token for authorization: PureCloud OAuth
-            // The following example is using the Authorization Code Grant
-            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
-                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
-                "http://redirecturi.com/",
-                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
-
-            var apiInstance = new ConversationsApi();
-            var conversationId = conversationId_example;  // string | conversationId
-            var body = new SetRecordingState(); // SetRecordingState | SetRecordingState
-
-            try
-            { 
-                // Update a conversation by setting its recording state
-                string result = apiInstance.PutConversationsChatRecordingstate(conversationId, body);
-                Debug.WriteLine(result);
-            }
-            catch (Exception e)
-            {
-                Debug.Print("Exception when calling ConversationsApi.PutConversationsChatRecordingstate: " + e.Message );
             }
         }
     }
@@ -21497,4 +20563,4 @@ namespace Example
 **string**
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 275.0.0_

@@ -7,11 +7,15 @@ All URIs are relative to *https://api.mypurecloud.com*
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**DeleteCasemanagementCase**](#DeleteCasemanagementCase) | **Delete** /api/v2/casemanagement/cases/{caseId} | Delete a Case. |
+| [**DeleteCasemanagementCaseCommentsMeCommentId**](#DeleteCasemanagementCaseCommentsMeCommentId) | **Delete** /api/v2/casemanagement/cases/{caseId}/comments/me/{commentId} | Delete my Comment. |
 | [**DeleteCasemanagementCaseplan**](#DeleteCasemanagementCaseplan) | **Delete** /api/v2/casemanagement/caseplans/{caseplanId} | Delete a Caseplan. |
 | [**DeleteCasemanagementCaseplanDataschema**](#DeleteCasemanagementCaseplanDataschema) | **Delete** /api/v2/casemanagement/caseplans/{caseplanId}/dataschemas/{schemaKeyName} | Remove a data schema from a draft Caseplan. |
+| [**DeleteCasemanagementCaseplanStageplan**](#DeleteCasemanagementCaseplanStageplan) | **Delete** /api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId} | Delete a Stageplan from a draft Caseplan. |
 | [**GetCasemanagementCase**](#GetCasemanagementCase) | **Get** /api/v2/casemanagement/cases/{caseId} | Get a Case. |
 | [**GetCasemanagementCaseAssociation**](#GetCasemanagementCaseAssociation) | **Get** /api/v2/casemanagement/cases/{caseId}/associations/{associationId} | Get a Case Association. |
 | [**GetCasemanagementCaseAssociations**](#GetCasemanagementCaseAssociations) | **Get** /api/v2/casemanagement/cases/{caseId}/associations | Get a list of Case associations for the Case. |
+| [**GetCasemanagementCaseComment**](#GetCasemanagementCaseComment) | **Get** /api/v2/casemanagement/cases/{caseId}/comments/{commentId} | Get a Comment. |
+| [**GetCasemanagementCaseComments**](#GetCasemanagementCaseComments) | **Get** /api/v2/casemanagement/cases/{caseId}/comments | Get comments for a Case. |
 | [**GetCasemanagementCaseStage**](#GetCasemanagementCaseStage) | **Get** /api/v2/casemanagement/cases/{caseId}/stages/{stageId} | Get a Stage. |
 | [**GetCasemanagementCaseStageStep**](#GetCasemanagementCaseStageStep) | **Get** /api/v2/casemanagement/cases/{caseId}/stages/{stageId}/steps/{stepId} | Get a Step. |
 | [**GetCasemanagementCaseStageSteps**](#GetCasemanagementCaseStageSteps) | **Get** /api/v2/casemanagement/cases/{caseId}/stages/{stageId}/steps | Get a list of Steps. |
@@ -27,22 +31,31 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetCasemanagementCaseplanVersionStageplans**](#GetCasemanagementCaseplanVersionStageplans) | **Get** /api/v2/casemanagement/caseplans/{caseplanId}/versions/{versionId}/stageplans | Get a list of Stageplans. |
 | [**GetCasemanagementCaseplans**](#GetCasemanagementCaseplans) | **Get** /api/v2/casemanagement/caseplans | Get a list of Caseplans. |
 | [**GetCasemanagementCasesExternalcontact**](#GetCasemanagementCasesExternalcontact) | **Get** /api/v2/casemanagement/cases/externalcontacts/{externalContactId} | Get a list of Cases for an External Contact. |
+| [**GetCasemanagementCasesQueryJob**](#GetCasemanagementCasesQueryJob) | **Get** /api/v2/casemanagement/cases/query/jobs/{jobId} | Get a case query job by id |
+| [**GetCasemanagementCasesQueryJobResults**](#GetCasemanagementCasesQueryJobResults) | **Get** /api/v2/casemanagement/cases/query/jobs/{jobId}/results | Get results for a case query job |
 | [**GetCasemanagementCasesReference**](#GetCasemanagementCasesReference) | **Get** /api/v2/casemanagement/cases/references/{referenceId} | Get a Case by reference. |
 | [**PatchCasemanagementCaseDatedue**](#PatchCasemanagementCaseDatedue) | **Patch** /api/v2/casemanagement/cases/{caseId}/datedue | Update the due date of a Case. |
+| [**PatchCasemanagementCaseDescription**](#PatchCasemanagementCaseDescription) | **Patch** /api/v2/casemanagement/cases/{caseId}/description | Update the description of a Case. |
+| [**PatchCasemanagementCaseExternalid**](#PatchCasemanagementCaseExternalid) | **Patch** /api/v2/casemanagement/cases/{caseId}/externalid | Update the external identifier of a Case. |
+| [**PatchCasemanagementCaseOwner**](#PatchCasemanagementCaseOwner) | **Patch** /api/v2/casemanagement/cases/{caseId}/owner | Update the ownerId of a Case |
 | [**PatchCasemanagementCasePriority**](#PatchCasemanagementCasePriority) | **Patch** /api/v2/casemanagement/cases/{caseId}/priority | Update priority of a Case. |
 | [**PatchCasemanagementCaseSummary**](#PatchCasemanagementCaseSummary) | **Patch** /api/v2/casemanagement/cases/{caseId}/summary | Update summary of a Case. |
 | [**PatchCasemanagementCaseplan**](#PatchCasemanagementCaseplan) | **Patch** /api/v2/casemanagement/caseplans/{caseplanId} | Update the attributes of a Caseplan. |
 | [**PatchCasemanagementCaseplanStageplan**](#PatchCasemanagementCaseplanStageplan) | **Patch** /api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId} | Update the attributes of a Stageplan. |
 | [**PatchCasemanagementCaseplanStageplanStepplan**](#PatchCasemanagementCaseplanStageplanStepplan) | **Patch** /api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId}/stepplans/{stepplanId} | Update the attributes of a Stepplan. |
 | [**PostCasemanagementCaseAssociations**](#PostCasemanagementCaseAssociations) | **Post** /api/v2/casemanagement/cases/{caseId}/associations | Create a Case association. |
+| [**PostCasemanagementCaseComments**](#PostCasemanagementCaseComments) | **Post** /api/v2/casemanagement/cases/{caseId}/comments | Add a comment to a Case. |
 | [**PostCasemanagementCaseTerminateJobs**](#PostCasemanagementCaseTerminateJobs) | **Post** /api/v2/casemanagement/cases/{caseId}/terminate/jobs | Create a Terminate Job for a Case. |
 | [**PostCasemanagementCaseplanDataschemas**](#PostCasemanagementCaseplanDataschemas) | **Post** /api/v2/casemanagement/caseplans/{caseplanId}/dataschemas | Add a data schema to a draft Caseplan. |
 | [**PostCasemanagementCaseplanPublish**](#PostCasemanagementCaseplanPublish) | **Post** /api/v2/casemanagement/caseplans/{caseplanId}/publish | Publish Caseplan. |
+| [**PostCasemanagementCaseplanStageplanReposition**](#PostCasemanagementCaseplanStageplanReposition) | **Post** /api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId}/reposition | Reposition a Stageplan within a draft Caseplan. |
+| [**PostCasemanagementCaseplanStageplans**](#PostCasemanagementCaseplanStageplans) | **Post** /api/v2/casemanagement/caseplans/{caseplanId}/stageplans | Create a Stageplan on a draft Caseplan. |
 | [**PostCasemanagementCaseplanVersions**](#PostCasemanagementCaseplanVersions) | **Post** /api/v2/casemanagement/caseplans/{caseplanId}/versions | Create Caseplan version. |
 | [**PostCasemanagementCaseplans**](#PostCasemanagementCaseplans) | **Post** /api/v2/casemanagement/caseplans | Create a Caseplan. |
 | [**PostCasemanagementCaseplansQuery**](#PostCasemanagementCaseplansQuery) | **Post** /api/v2/casemanagement/caseplans/query | Query for Caseplans. |
 | [**PostCasemanagementCases**](#PostCasemanagementCases) | **Post** /api/v2/casemanagement/cases | Create a Case. |
 | [**PostCasemanagementCasesAssociationsQuery**](#PostCasemanagementCasesAssociationsQuery) | **Post** /api/v2/casemanagement/cases/associations/query | Query for Case associations by interaction. |
+| [**PostCasemanagementCasesQueryJobs**](#PostCasemanagementCasesQueryJobs) | **Post** /api/v2/casemanagement/cases/query/jobs | Create a Case query job. |
 | [**PutCasemanagementCaseplanDataschema**](#PutCasemanagementCaseplanDataschema) | **Put** /api/v2/casemanagement/caseplans/{caseplanId}/dataschemas/{schemaKeyName} | Update a data schema on a draft Caseplan. |
 | [**PutCasemanagementCaseplanIntakesettings**](#PutCasemanagementCaseplanIntakesettings) | **Put** /api/v2/casemanagement/caseplans/{caseplanId}/intakesettings | Update the intake settings for a Caseplan. |
 
@@ -104,6 +117,70 @@ namespace Example
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **caseId** | **string**| Case identifier. |  |
+
+### Return type
+
+**Object**
+
+
+## DeleteCasemanagementCaseCommentsMeCommentId
+
+> **Object** DeleteCasemanagementCaseCommentsMeCommentId (string caseId, string commentId)
+
+
+Delete my Comment.
+
+Requires ANY permissions: 
+
+* caseManagement:commentSelf:delete
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class DeleteCasemanagementCaseCommentsMeCommentIdExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new CaseManagementApi();
+            var caseId = caseId_example;  // string | Case identifier.
+            var commentId = commentId_example;  // string | Comment identifier.
+
+            try
+            { 
+                // Delete my Comment.
+                Object result = apiInstance.DeleteCasemanagementCaseCommentsMeCommentId(caseId, commentId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling CaseManagementApi.DeleteCasemanagementCaseCommentsMeCommentId: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **caseId** | **string**| Case identifier. |  |
+| **commentId** | **string**| Comment identifier. |  |
 
 ### Return type
 
@@ -236,9 +313,75 @@ namespace Example
 **Object**
 
 
+## DeleteCasemanagementCaseplanStageplan
+
+> **Object** DeleteCasemanagementCaseplanStageplan (string caseplanId, string stageplanId)
+
+
+Delete a Stageplan from a draft Caseplan.
+
+DeleteCasemanagementCaseplanStageplan is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires ANY permissions: 
+
+* caseManagement:stageplan:delete
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class DeleteCasemanagementCaseplanStageplanExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new CaseManagementApi();
+            var caseplanId = caseplanId_example;  // string | Caseplan identifier.
+            var stageplanId = stageplanId_example;  // string | Stageplan identifier.
+
+            try
+            { 
+                // Delete a Stageplan from a draft Caseplan.
+                Object result = apiInstance.DeleteCasemanagementCaseplanStageplan(caseplanId, stageplanId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling CaseManagementApi.DeleteCasemanagementCaseplanStageplan: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **caseplanId** | **string**| Caseplan identifier. |  |
+| **stageplanId** | **string**| Stageplan identifier. |  |
+
+### Return type
+
+**Object**
+
+
 ## GetCasemanagementCase
 
-> [**Case**](Case) GetCasemanagementCase (string caseId, string expands = null)
+> [**Case**](Case) GetCasemanagementCase (string caseId, List<string> expands = null)
 
 
 Get a Case.
@@ -270,7 +413,7 @@ namespace Example
 
             var apiInstance = new CaseManagementApi();
             var caseId = caseId_example;  // string | Case identifier.
-            var expands = expands_example;  // string | Fields to expand. (optional) 
+            var expands = new List<string>(); // List<string> | Attributes to expand. Comma-separated if more than one. (optional) 
 
             try
             { 
@@ -293,7 +436,7 @@ namespace Example
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **caseId** | **string**| Case identifier. |  |
-| **expands** | **string**| Fields to expand. | [optional] <br />**Values**: caseplan |
+| **expands** | [**List<string>**](string)| Attributes to expand. Comma-separated if more than one. | [optional] <br />**Values**: caseplan, owner, modifiedBy, externalContact, customerIntent |
 
 ### Return type
 
@@ -430,6 +573,138 @@ namespace Example
 ### Return type
 
 [**CaseAssociationListing**](CaseAssociationListing)
+
+
+## GetCasemanagementCaseComment
+
+> [**Comment**](Comment) GetCasemanagementCaseComment (string caseId, string commentId)
+
+
+Get a Comment.
+
+Requires ANY permissions: 
+
+* caseManagement:comment:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetCasemanagementCaseCommentExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new CaseManagementApi();
+            var caseId = caseId_example;  // string | Case identifier.
+            var commentId = commentId_example;  // string | Comment identifier.
+
+            try
+            { 
+                // Get a Comment.
+                Comment result = apiInstance.GetCasemanagementCaseComment(caseId, commentId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling CaseManagementApi.GetCasemanagementCaseComment: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **caseId** | **string**| Case identifier. |  |
+| **commentId** | **string**| Comment identifier. |  |
+
+### Return type
+
+[**Comment**](Comment)
+
+
+## GetCasemanagementCaseComments
+
+> [**CommentListing**](CommentListing) GetCasemanagementCaseComments (string caseId, string after = null, int? pageSize = null, string sortOrder = null)
+
+
+Get comments for a Case.
+
+Requires ANY permissions: 
+
+* caseManagement:comment:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetCasemanagementCaseCommentsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new CaseManagementApi();
+            var caseId = caseId_example;  // string | Case identifier.
+            var after = after_example;  // string | Cursor pointing to the end of the previously returned page of comments. (optional) 
+            var pageSize = 56;  // int? | Number of comments to return. Maximum is 100. (optional) 
+            var sortOrder = sortOrder_example;  // string | Ascending or descending sort order. (optional)  (default to desc)
+
+            try
+            { 
+                // Get comments for a Case.
+                CommentListing result = apiInstance.GetCasemanagementCaseComments(caseId, after, pageSize, sortOrder);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling CaseManagementApi.GetCasemanagementCaseComments: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **caseId** | **string**| Case identifier. |  |
+| **after** | **string**| Cursor pointing to the end of the previously returned page of comments. | [optional]  |
+| **pageSize** | **int?**| Number of comments to return. Maximum is 100. | [optional]  |
+| **sortOrder** | **string**| Ascending or descending sort order. | [optional] [default to desc]<br />**Values**: asc, desc |
+
+### Return type
+
+[**CommentListing**](CommentListing)
 
 
 ## GetCasemanagementCaseStage
@@ -1440,9 +1715,133 @@ namespace Example
 [**CaseListing**](CaseListing)
 
 
+## GetCasemanagementCasesQueryJob
+
+> [**CaseQueryJobResponse**](CaseQueryJobResponse) GetCasemanagementCasesQueryJob (string jobId)
+
+
+Get a case query job by id
+
+Requires ALL permissions: 
+
+* caseManagement:queryJob:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetCasemanagementCasesQueryJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new CaseManagementApi();
+            var jobId = jobId_example;  // string | Job ID
+
+            try
+            { 
+                // Get a case query job by id
+                CaseQueryJobResponse result = apiInstance.GetCasemanagementCasesQueryJob(jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling CaseManagementApi.GetCasemanagementCasesQueryJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **jobId** | **string**| Job ID |  |
+
+### Return type
+
+[**CaseQueryJobResponse**](CaseQueryJobResponse)
+
+
+## GetCasemanagementCasesQueryJobResults
+
+> [**CaseQueryJobResultsResponse**](CaseQueryJobResultsResponse) GetCasemanagementCasesQueryJobResults (string jobId)
+
+
+Get results for a case query job
+
+Requires ALL permissions: 
+
+* caseManagement:queryJobResults:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetCasemanagementCasesQueryJobResultsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new CaseManagementApi();
+            var jobId = jobId_example;  // string | Job ID
+
+            try
+            { 
+                // Get results for a case query job
+                CaseQueryJobResultsResponse result = apiInstance.GetCasemanagementCasesQueryJobResults(jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling CaseManagementApi.GetCasemanagementCasesQueryJobResults: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **jobId** | **string**| Job ID |  |
+
+### Return type
+
+[**CaseQueryJobResultsResponse**](CaseQueryJobResultsResponse)
+
+
 ## GetCasemanagementCasesReference
 
-> [**Case**](Case) GetCasemanagementCasesReference (string referenceId, string expands = null)
+> [**Case**](Case) GetCasemanagementCasesReference (string referenceId, List<string> expands = null)
 
 
 Get a Case by reference.
@@ -1474,7 +1873,7 @@ namespace Example
 
             var apiInstance = new CaseManagementApi();
             var referenceId = referenceId_example;  // string | Case reference.
-            var expands = expands_example;  // string | Fields to expand. (optional) 
+            var expands = new List<string>(); // List<string> | Attributes to expand. Comma-separated if more than one. (optional) 
 
             try
             { 
@@ -1497,7 +1896,7 @@ namespace Example
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **referenceId** | **string**| Case reference. |  |
-| **expands** | **string**| Fields to expand. | [optional] <br />**Values**: caseplan |
+| **expands** | [**List<string>**](string)| Attributes to expand. Comma-separated if more than one. | [optional] <br />**Values**: caseplan, owner, modifiedBy, externalContact, customerIntent |
 
 ### Return type
 
@@ -1562,6 +1961,202 @@ namespace Example
 |------------- | ------------- | ------------- | -------------|
 | **caseId** | **string**| Case identifier. |  |
 | **body** | [**CaseDateDueUpdate**](CaseDateDueUpdate)| Due date update. |  |
+
+### Return type
+
+[**Case**](Case)
+
+
+## PatchCasemanagementCaseDescription
+
+> [**Case**](Case) PatchCasemanagementCaseDescription (string caseId, CaseDescriptionUpdate body)
+
+
+Update the description of a Case.
+
+PatchCasemanagementCaseDescription is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires ANY permissions: 
+
+* caseManagement:caseDescription:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchCasemanagementCaseDescriptionExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new CaseManagementApi();
+            var caseId = caseId_example;  // string | Case identifier.
+            var body = new CaseDescriptionUpdate(); // CaseDescriptionUpdate | Description update.
+
+            try
+            { 
+                // Update the description of a Case.
+                Case result = apiInstance.PatchCasemanagementCaseDescription(caseId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling CaseManagementApi.PatchCasemanagementCaseDescription: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **caseId** | **string**| Case identifier. |  |
+| **body** | [**CaseDescriptionUpdate**](CaseDescriptionUpdate)| Description update. |  |
+
+### Return type
+
+[**Case**](Case)
+
+
+## PatchCasemanagementCaseExternalid
+
+> [**Case**](Case) PatchCasemanagementCaseExternalid (string caseId, CaseExternalIdUpdate body)
+
+
+Update the external identifier of a Case.
+
+PatchCasemanagementCaseExternalid is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires ANY permissions: 
+
+* caseManagement:caseExternalId:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchCasemanagementCaseExternalidExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new CaseManagementApi();
+            var caseId = caseId_example;  // string | Case identifier.
+            var body = new CaseExternalIdUpdate(); // CaseExternalIdUpdate | External identifier update.
+
+            try
+            { 
+                // Update the external identifier of a Case.
+                Case result = apiInstance.PatchCasemanagementCaseExternalid(caseId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling CaseManagementApi.PatchCasemanagementCaseExternalid: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **caseId** | **string**| Case identifier. |  |
+| **body** | [**CaseExternalIdUpdate**](CaseExternalIdUpdate)| External identifier update. |  |
+
+### Return type
+
+[**Case**](Case)
+
+
+## PatchCasemanagementCaseOwner
+
+> [**Case**](Case) PatchCasemanagementCaseOwner (string caseId, CaseOwnerUpdate body)
+
+
+Update the ownerId of a Case
+
+Requires ANY permissions: 
+
+* caseManagement:caseOwner:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchCasemanagementCaseOwnerExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new CaseManagementApi();
+            var caseId = caseId_example;  // string | Case identifier.
+            var body = new CaseOwnerUpdate(); // CaseOwnerUpdate | OwnerId
+
+            try
+            { 
+                // Update the ownerId of a Case
+                Case result = apiInstance.PatchCasemanagementCaseOwner(caseId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling CaseManagementApi.PatchCasemanagementCaseOwner: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **caseId** | **string**| Case identifier. |  |
+| **body** | [**CaseOwnerUpdate**](CaseOwnerUpdate)| OwnerId |  |
 
 ### Return type
 
@@ -1958,6 +2553,70 @@ namespace Example
 [**CaseAssociation**](CaseAssociation)
 
 
+## PostCasemanagementCaseComments
+
+> [**Comment**](Comment) PostCasemanagementCaseComments (string caseId, CommentCreate body)
+
+
+Add a comment to a Case.
+
+Requires ANY permissions: 
+
+* caseManagement:comment:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostCasemanagementCaseCommentsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new CaseManagementApi();
+            var caseId = caseId_example;  // string | Case identifier.
+            var body = new CommentCreate(); // CommentCreate | Comment create request.
+
+            try
+            { 
+                // Add a comment to a Case.
+                Comment result = apiInstance.PostCasemanagementCaseComments(caseId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling CaseManagementApi.PostCasemanagementCaseComments: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **caseId** | **string**| Case identifier. |  |
+| **body** | [**CommentCreate**](CommentCreate)| Comment create request. |  |
+
+### Return type
+
+[**Comment**](Comment)
+
+
 ## PostCasemanagementCaseTerminateJobs
 
 > [**TerminateJob**](TerminateJob) PostCasemanagementCaseTerminateJobs (string caseId)
@@ -2144,6 +2803,140 @@ namespace Example
 ### Return type
 
 [**Caseplan**](Caseplan)
+
+
+## PostCasemanagementCaseplanStageplanReposition
+
+> **Object** PostCasemanagementCaseplanStageplanReposition (string caseplanId, string stageplanId, StageplanReposition body)
+
+
+Reposition a Stageplan within a draft Caseplan.
+
+PostCasemanagementCaseplanStageplanReposition is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires ANY permissions: 
+
+* caseManagement:stageplan:reposition
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostCasemanagementCaseplanStageplanRepositionExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new CaseManagementApi();
+            var caseplanId = caseplanId_example;  // string | Caseplan identifier.
+            var stageplanId = stageplanId_example;  // string | Stageplan identifier.
+            var body = new StageplanReposition(); // StageplanReposition | Stageplan reposition request.
+
+            try
+            { 
+                // Reposition a Stageplan within a draft Caseplan.
+                Object result = apiInstance.PostCasemanagementCaseplanStageplanReposition(caseplanId, stageplanId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling CaseManagementApi.PostCasemanagementCaseplanStageplanReposition: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **caseplanId** | **string**| Caseplan identifier. |  |
+| **stageplanId** | **string**| Stageplan identifier. |  |
+| **body** | [**StageplanReposition**](StageplanReposition)| Stageplan reposition request. |  |
+
+### Return type
+
+**Object**
+
+
+## PostCasemanagementCaseplanStageplans
+
+> [**Stageplan**](Stageplan) PostCasemanagementCaseplanStageplans (string caseplanId, StageplanCreate body)
+
+
+Create a Stageplan on a draft Caseplan.
+
+PostCasemanagementCaseplanStageplans is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires ANY permissions: 
+
+* caseManagement:stageplan:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostCasemanagementCaseplanStageplansExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new CaseManagementApi();
+            var caseplanId = caseplanId_example;  // string | Caseplan identifier.
+            var body = new StageplanCreate(); // StageplanCreate | Stageplan create request.
+
+            try
+            { 
+                // Create a Stageplan on a draft Caseplan.
+                Stageplan result = apiInstance.PostCasemanagementCaseplanStageplans(caseplanId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling CaseManagementApi.PostCasemanagementCaseplanStageplans: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **caseplanId** | **string**| Caseplan identifier. |  |
+| **body** | [**StageplanCreate**](StageplanCreate)| Stageplan create request. |  |
+
+### Return type
+
+[**Stageplan**](Stageplan)
 
 
 ## PostCasemanagementCaseplanVersions
@@ -2458,6 +3251,68 @@ namespace Example
 [**CaseAssociationQueryEntityListing**](CaseAssociationQueryEntityListing)
 
 
+## PostCasemanagementCasesQueryJobs
+
+> [**CaseQueryJobResponse**](CaseQueryJobResponse) PostCasemanagementCasesQueryJobs (CaseQueryJobCreate body)
+
+
+Create a Case query job.
+
+Requires ANY permissions: 
+
+* caseManagement:queryJob:add
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostCasemanagementCasesQueryJobsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new CaseManagementApi();
+            var body = new CaseQueryJobCreate(); // CaseQueryJobCreate | Case query job create request.
+
+            try
+            { 
+                // Create a Case query job.
+                CaseQueryJobResponse result = apiInstance.PostCasemanagementCasesQueryJobs(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling CaseManagementApi.PostCasemanagementCasesQueryJobs: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**CaseQueryJobCreate**](CaseQueryJobCreate)| Case query job create request. |  |
+
+### Return type
+
+[**CaseQueryJobResponse**](CaseQueryJobResponse)
+
+
 ## PutCasemanagementCaseplanDataschema
 
 > [**CaseplanDataSchema**](CaseplanDataSchema) PutCasemanagementCaseplanDataschema (string caseplanId, string schemaKeyName, CaseplanDataSchemaRequest body)
@@ -2588,4 +3443,4 @@ namespace Example
 [**IntakeSettingsListing**](IntakeSettingsListing)
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 275.0.0_

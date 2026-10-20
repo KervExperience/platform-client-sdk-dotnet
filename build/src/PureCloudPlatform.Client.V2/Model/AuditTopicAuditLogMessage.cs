@@ -390,7 +390,13 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Genesyscloudcopilot for "GenesysCloudCopilot"
             /// </summary>
             [EnumMember(Value = "GenesysCloudCopilot")]
-            Genesyscloudcopilot
+            Genesyscloudcopilot,
+            
+            /// <summary>
+            /// Enum Conversationrefinement for "ConversationRefinement"
+            /// </summary>
+            [EnumMember(Value = "ConversationRefinement")]
+            Conversationrefinement
         }
         /// <summary>
         /// Gets or Sets Action
@@ -1331,6 +1337,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "IdentityProvider")]
             Identityprovider,
+            
+            /// <summary>
+            /// Enum Rulesofbehavior for "RulesOfBehavior"
+            /// </summary>
+            [EnumMember(Value = "RulesOfBehavior")]
+            Rulesofbehavior,
             
             /// <summary>
             /// Enum Role for "Role"
@@ -2665,6 +2677,12 @@ namespace PureCloudPlatform.Client.V2.Model
             Numberorder,
             
             /// <summary>
+            /// Enum Bulkdisconnectrequest for "BulkDisconnectRequest"
+            /// </summary>
+            [EnumMember(Value = "BulkDisconnectRequest")]
+            Bulkdisconnectrequest,
+            
+            /// <summary>
             /// Enum Enterpriseagreement for "EnterpriseAgreement"
             /// </summary>
             [EnumMember(Value = "EnterpriseAgreement")]
@@ -2938,7 +2956,13 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Graphsettings for "GraphSettings"
             /// </summary>
             [EnumMember(Value = "GraphSettings")]
-            Graphsettings
+            Graphsettings,
+            
+            /// <summary>
+            /// Enum Refinementconfiguration for "RefinementConfiguration"
+            /// </summary>
+            [EnumMember(Value = "RefinementConfiguration")]
+            Refinementconfiguration
         }
         /// <summary>
         /// Gets or Sets ServiceName

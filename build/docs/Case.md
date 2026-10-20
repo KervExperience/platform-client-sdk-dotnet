@@ -7,12 +7,13 @@
 |Name | Type | Description | Notes|
 |------------ | ------------- | ------------- | -------------|
 | **Id** | **string** | The globally unique identifier for the object. | [optional] |
-| **Name** | **string** | The name of the Case. | [optional] |
 | **Division** | [**StarrableDivision**](StarrableDivision) | The division to which this entity belongs. | [optional] |
 | **Version** | **int?** | The version of the Case. | [optional] |
 | **Reference** | **string** | The reference identifier of the Case. | [optional] |
+| **ExternalId** | **string** | The identifier of the Case in an external system. | [optional] |
 | **Caseplan** | [**CaseplanReference**](CaseplanReference) | The Caseplan the Case was created from. | [optional] |
 | **Summary** | **string** | Overview information for the Case. | [optional] |
+| **Description** | **string** | The description of the Case. | [optional] |
 | **Owner** | [**CaseUserReference**](CaseUserReference) | The owner of the Case. | [optional] |
 | **Status** | **string** | The status of the Case. | [optional] |
 | **Priority** | **string** | The priority of the Case. | [optional] |
@@ -26,8 +27,9 @@
 | **CustomerIntent** | [**CustomerIntentReference**](CustomerIntentReference) | The customer intent for the Case. | [optional] |
 | **CreationStatus** | **string** | The creation status of the Case. | [optional] |
 | **TtlSeconds** | **int?** | The time-to-live in seconds for the lifetime of the Case. | [optional] |
+| **FailureReason** | [**FailureReason**](FailureReason) | The reason the Case failed, if applicable. | [optional] |
 | **SelfUri** | **string** | The URI for this object | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 275.0.0_

@@ -33,16 +33,16 @@ namespace PureCloudPlatform.Client.V2.Model
             OutdatedSdkVersion,
             
             /// <summary>
-            /// Enum Webdeployments for "web.deployments"
+            /// Enum Usersrules for "users.rules"
             /// </summary>
-            [EnumMember(Value = "web.deployments")]
-            Webdeployments,
+            [EnumMember(Value = "users.rules")]
+            Usersrules,
             
             /// <summary>
-            /// Enum Webmessaging for "web.messaging"
+            /// Enum Voicetranscription for "voice.transcription"
             /// </summary>
-            [EnumMember(Value = "web.messaging")]
-            Webmessaging,
+            [EnumMember(Value = "voice.transcription")]
+            Voicetranscription,
             
             /// <summary>
             /// Enum Agentassistant for "agent.assistant"
@@ -393,6 +393,12 @@ namespace PureCloudPlatform.Client.V2.Model
             Onboarding,
             
             /// <summary>
+            /// Enum Organizationnotice for "organization.notice"
+            /// </summary>
+            [EnumMember(Value = "organization.notice")]
+            Organizationnotice,
+            
+            /// <summary>
             /// Enum Outbound for "outbound"
             /// </summary>
             [EnumMember(Value = "outbound")]
@@ -451,6 +457,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "screen.monitoring")]
             Screenmonitoring,
+            
+            /// <summary>
+            /// Enum Sda for "sda"
+            /// </summary>
+            [EnumMember(Value = "sda")]
+            Sda,
             
             /// <summary>
             /// Enum Search for "search"
@@ -519,16 +531,16 @@ namespace PureCloudPlatform.Client.V2.Model
             Users,
             
             /// <summary>
-            /// Enum Usersrules for "users.rules"
+            /// Enum Webdeployments for "web.deployments"
             /// </summary>
-            [EnumMember(Value = "users.rules")]
-            Usersrules,
+            [EnumMember(Value = "web.deployments")]
+            Webdeployments,
             
             /// <summary>
-            /// Enum Voicetranscription for "voice.transcription"
+            /// Enum Webmessaging for "web.messaging"
             /// </summary>
-            [EnumMember(Value = "voice.transcription")]
-            Voicetranscription,
+            [EnumMember(Value = "web.messaging")]
+            Webmessaging,
             
             /// <summary>
             /// Enum Webchat for "webchat"

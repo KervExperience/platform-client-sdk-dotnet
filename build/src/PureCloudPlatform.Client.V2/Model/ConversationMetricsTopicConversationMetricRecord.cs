@@ -34,6 +34,18 @@ namespace PureCloudPlatform.Client.V2.Model
             OutdatedSdkVersion,
             
             /// <summary>
+            /// Enum Nagentdeclined for "nAgentDeclined"
+            /// </summary>
+            [EnumMember(Value = "nAgentDeclined")]
+            Nagentdeclined,
+            
+            /// <summary>
+            /// Enum Nalertexpired for "nAlertExpired"
+            /// </summary>
+            [EnumMember(Value = "nAlertExpired")]
+            Nalertexpired,
+            
+            /// <summary>
             /// Enum Nblindtransferred for "nBlindTransferred"
             /// </summary>
             [EnumMember(Value = "nBlindTransferred")]
@@ -284,6 +296,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "tCallbackNotReached")]
             Tcallbacknotreached,
+            
+            /// <summary>
+            /// Enum Tcallbackvirtualwait for "tCallbackVirtualWait"
+            /// </summary>
+            [EnumMember(Value = "tCallbackVirtualWait")]
+            Tcallbackvirtualwait,
             
             /// <summary>
             /// Enum Tcfcabandon for "tCfcAbandon"

@@ -16,7 +16,8 @@
 | **QueryStatement** | **string** |  | [optional] |
 | **Language** | **string** |  | [optional] |
 | **QueryReformulationContext** | [**ConversationKnowledgeArticleSuggestionsTopicQueryReformulationContext**](ConversationKnowledgeArticleSuggestionsTopicQueryReformulationContext) |  | [optional] |
+| **ParticipantType** | **string** |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 275.0.0_

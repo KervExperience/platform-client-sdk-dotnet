@@ -8,10 +8,11 @@
 |------------ | ------------- | ------------- | -------------|
 | **Entities** | [**List&lt;ListedProgram&gt;**](ListedProgram) |  | [optional] |
 | **PageSize** | **int?** |  | [optional] |
-| **NextUri** | **string** |  | [optional] |
+| **Total** | **int?** |  | [optional] |
 | **SelfUri** | **string** |  | [optional] |
+| **NextUri** | **string** |  | [optional] |
 | **PageCount** | **int?** |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 275.0.0_

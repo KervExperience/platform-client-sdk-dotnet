@@ -166,7 +166,25 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Views for "views"
             /// </summary>
             [EnumMember(Value = "views")]
-            Views
+            Views,
+            
+            /// <summary>
+            /// Enum Posttype for "postType"
+            /// </summary>
+            [EnumMember(Value = "postType")]
+            Posttype,
+            
+            /// <summary>
+            /// Enum Reposts for "reposts"
+            /// </summary>
+            [EnumMember(Value = "reposts")]
+            Reposts,
+            
+            /// <summary>
+            /// Enum Saves for "saves"
+            /// </summary>
+            [EnumMember(Value = "saves")]
+            Saves
         }
         /// <summary>
         /// Optional operator, default is matches

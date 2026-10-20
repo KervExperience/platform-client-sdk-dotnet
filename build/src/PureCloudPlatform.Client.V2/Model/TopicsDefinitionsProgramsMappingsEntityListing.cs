@@ -23,16 +23,18 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         /// <param name="Entities">Entities.</param>
         /// <param name="PageSize">PageSize.</param>
+        /// <param name="Total">Total.</param>
+        /// <param name="SelfUri">SelfUri.</param>
         /// <param name="PageCount">PageCount.</param>
         /// <param name="NextUri">NextUri.</param>
-        /// <param name="SelfUri">SelfUri.</param>
-        public TopicsDefinitionsProgramsMappingsEntityListing(List<TopicsDefinitionsProgramMappings> Entities = null, int? PageSize = null, int? PageCount = null, string NextUri = null, string SelfUri = null)
+        public TopicsDefinitionsProgramsMappingsEntityListing(List<TopicsDefinitionsProgramMappings> Entities = null, int? PageSize = null, int? Total = null, string SelfUri = null, int? PageCount = null, string NextUri = null)
         {
             this.Entities = Entities;
             this.PageSize = PageSize;
+            this.Total = Total;
+            this.SelfUri = SelfUri;
             this.PageCount = PageCount;
             this.NextUri = NextUri;
-            this.SelfUri = SelfUri;
             
         }
         
@@ -55,6 +57,22 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
+        /// Gets or Sets Total
+        /// </summary>
+        [DataMember(Name="total", EmitDefaultValue=false)]
+        public int? Total { get; set; }
+
+
+
+        /// <summary>
+        /// Gets or Sets SelfUri
+        /// </summary>
+        [DataMember(Name="selfUri", EmitDefaultValue=false)]
+        public string SelfUri { get; set; }
+
+
+
+        /// <summary>
         /// Gets or Sets PageCount
         /// </summary>
         [DataMember(Name="pageCount", EmitDefaultValue=false)]
@@ -69,14 +87,6 @@ namespace PureCloudPlatform.Client.V2.Model
         public string NextUri { get; set; }
 
 
-
-        /// <summary>
-        /// Gets or Sets SelfUri
-        /// </summary>
-        [DataMember(Name="selfUri", EmitDefaultValue=false)]
-        public string SelfUri { get; set; }
-
-
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -88,9 +98,10 @@ namespace PureCloudPlatform.Client.V2.Model
 
             sb.Append("  Entities: ").Append(Entities).Append("\n");
             sb.Append("  PageSize: ").Append(PageSize).Append("\n");
+            sb.Append("  Total: ").Append(Total).Append("\n");
+            sb.Append("  SelfUri: ").Append(SelfUri).Append("\n");
             sb.Append("  PageCount: ").Append(PageCount).Append("\n");
             sb.Append("  NextUri: ").Append(NextUri).Append("\n");
-            sb.Append("  SelfUri: ").Append(SelfUri).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -142,6 +153,16 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.PageSize.Equals(other.PageSize)
                 ) &&
                 (
+                    this.Total == other.Total ||
+                    this.Total != null &&
+                    this.Total.Equals(other.Total)
+                ) &&
+                (
+                    this.SelfUri == other.SelfUri ||
+                    this.SelfUri != null &&
+                    this.SelfUri.Equals(other.SelfUri)
+                ) &&
+                (
                     this.PageCount == other.PageCount ||
                     this.PageCount != null &&
                     this.PageCount.Equals(other.PageCount)
@@ -150,11 +171,6 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.NextUri == other.NextUri ||
                     this.NextUri != null &&
                     this.NextUri.Equals(other.NextUri)
-                ) &&
-                (
-                    this.SelfUri == other.SelfUri ||
-                    this.SelfUri != null &&
-                    this.SelfUri.Equals(other.SelfUri)
                 );
         }
 
@@ -175,14 +191,17 @@ namespace PureCloudPlatform.Client.V2.Model
                 if (this.PageSize != null)
                     hash = hash * 59 + this.PageSize.GetHashCode();
 
+                if (this.Total != null)
+                    hash = hash * 59 + this.Total.GetHashCode();
+
+                if (this.SelfUri != null)
+                    hash = hash * 59 + this.SelfUri.GetHashCode();
+
                 if (this.PageCount != null)
                     hash = hash * 59 + this.PageCount.GetHashCode();
 
                 if (this.NextUri != null)
                     hash = hash * 59 + this.NextUri.GetHashCode();
-
-                if (this.SelfUri != null)
-                    hash = hash * 59 + this.SelfUri.GetHashCode();
 
                 return hash;
             }

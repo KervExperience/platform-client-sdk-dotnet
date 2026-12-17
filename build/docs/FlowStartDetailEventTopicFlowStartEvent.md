@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.FlowStartDetailEventTopicFlowStartEvent
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -26,7 +27,11 @@
 | **ConversationExternalContactIds** | **List&lt;string&gt;** |  | [optional] |
 | **ConversationExternalOrganizationIds** | **List&lt;string&gt;** |  | [optional] |
 | **UtilizationLabel** | **string** |  | [optional] |
+| **OutboundCampaignId** | **string** |  | [optional] |
+| **OutboundContactListId** | **string** |  | [optional] |
+| **OutboundContactId** | **string** |  | [optional] |
+| **OutboundDivisionId** | **string** |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 275.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

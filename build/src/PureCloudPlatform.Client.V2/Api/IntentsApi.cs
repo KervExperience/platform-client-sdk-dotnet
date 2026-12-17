@@ -127,9 +127,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="categoryId">Category id</param>
+        /// <param name="includeUsage">When usage tracking is enabled, usage is absent when includeUsage is false or omitted, empty when no usage exists, and populated when usage exists. includeUsage is ignored when usage tracking is off. (optional)</param>
         /// <returns>IntentsCategory</returns>
         
-        IntentsCategory GetIntentsCategory (string categoryId);
+        IntentsCategory GetIntentsCategory (string categoryId, bool? includeUsage = null);
 
         /// <summary>
         /// Get category for categoryId
@@ -139,9 +140,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="categoryId">Category id</param>
+        /// <param name="includeUsage">When usage tracking is enabled, usage is absent when includeUsage is false or omitted, empty when no usage exists, and populated when usage exists. includeUsage is ignored when usage tracking is off. (optional)</param>
         /// <returns>ApiResponse of IntentsCategory</returns>
         
-        ApiResponse<IntentsCategory> GetIntentsCategoryWithHttpInfo (string categoryId);
+        ApiResponse<IntentsCategory> GetIntentsCategoryWithHttpInfo (string categoryId, bool? includeUsage = null);
 
         /// <summary>
         /// Get customer intent for customerIntentId
@@ -151,9 +153,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customerIntentId">Customer Intent id</param>
+        /// <param name="includeUsage">When usage tracking is enabled, usage is absent when includeUsage is false or omitted, empty when no usage exists, and populated when usage exists. includeUsage is ignored when usage tracking is off. (optional)</param>
         /// <returns>CustomerIntentResponse</returns>
         
-        CustomerIntentResponse GetIntentsCustomerintent (string customerIntentId);
+        CustomerIntentResponse GetIntentsCustomerintent (string customerIntentId, bool? includeUsage = null);
 
         /// <summary>
         /// Get customer intent for customerIntentId
@@ -163,9 +166,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customerIntentId">Customer Intent id</param>
+        /// <param name="includeUsage">When usage tracking is enabled, usage is absent when includeUsage is false or omitted, empty when no usage exists, and populated when usage exists. includeUsage is ignored when usage tracking is off. (optional)</param>
         /// <returns>ApiResponse of CustomerIntentResponse</returns>
         
-        ApiResponse<CustomerIntentResponse> GetIntentsCustomerintentWithHttpInfo (string customerIntentId);
+        ApiResponse<CustomerIntentResponse> GetIntentsCustomerintentWithHttpInfo (string customerIntentId, bool? includeUsage = null);
 
         /// <summary>
         /// Get source intents mapped to a customer intent
@@ -362,6 +366,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<IntentsCategory> PostIntentsCategoriesWithHttpInfo (IntentsCategory body);
 
         /// <summary>
+        /// Find similar categories
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PostIntentsCategoriesSimilar is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Similarity search criteria</param>
+        /// <returns>SimilarCategoriesResponse</returns>
+        
+        SimilarCategoriesResponse PostIntentsCategoriesSimilar (IntentsCategory body);
+
+        /// <summary>
+        /// Find similar categories
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PostIntentsCategoriesSimilar is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Similarity search criteria</param>
+        /// <returns>ApiResponse of SimilarCategoriesResponse</returns>
+        
+        ApiResponse<SimilarCategoriesResponse> PostIntentsCategoriesSimilarWithHttpInfo (IntentsCategory body);
+
+        /// <summary>
         /// Bulk add source intents to a customer intent
         /// </summary>
         /// <remarks>
@@ -460,6 +490,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of List&lt;CustomerIntentResponse&gt;</returns>
         
         ApiResponse<List<CustomerIntentResponse>> PostIntentsCustomerintentsBulkRetrieveWithHttpInfo (BatchGetCustomerIntentsRequest body);
+
+        /// <summary>
+        /// Find similar customer intents
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PostIntentsCustomerintentsSimilar is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Similarity search criteria</param>
+        /// <returns>SimilarCustomerIntentsResponse</returns>
+        
+        SimilarCustomerIntentsResponse PostIntentsCustomerintentsSimilar (SimilarCustomerIntentsRequest body);
+
+        /// <summary>
+        /// Find similar customer intents
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PostIntentsCustomerintentsSimilar is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Similarity search criteria</param>
+        /// <returns>ApiResponse of SimilarCustomerIntentsResponse</returns>
+        
+        ApiResponse<SimilarCustomerIntentsResponse> PostIntentsCustomerintentsSimilarWithHttpInfo (SimilarCustomerIntentsRequest body);
 
         #endregion Synchronous Operations
 
@@ -577,9 +633,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="categoryId">Category id</param>
+        /// <param name="includeUsage">When usage tracking is enabled, usage is absent when includeUsage is false or omitted, empty when no usage exists, and populated when usage exists. includeUsage is ignored when usage tracking is off. (optional)</param>
         /// <returns>Task of IntentsCategory</returns>
         
-        System.Threading.Tasks.Task<IntentsCategory> GetIntentsCategoryAsync (string categoryId);
+        System.Threading.Tasks.Task<IntentsCategory> GetIntentsCategoryAsync (string categoryId, bool? includeUsage = null);
 
         /// <summary>
         /// Get category for categoryId
@@ -589,9 +646,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="categoryId">Category id</param>
+        /// <param name="includeUsage">When usage tracking is enabled, usage is absent when includeUsage is false or omitted, empty when no usage exists, and populated when usage exists. includeUsage is ignored when usage tracking is off. (optional)</param>
         /// <returns>Task of ApiResponse (IntentsCategory)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<IntentsCategory>> GetIntentsCategoryAsyncWithHttpInfo (string categoryId);
+        System.Threading.Tasks.Task<ApiResponse<IntentsCategory>> GetIntentsCategoryAsyncWithHttpInfo (string categoryId, bool? includeUsage = null);
 
         /// <summary>
         /// Get customer intent for customerIntentId
@@ -601,9 +659,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customerIntentId">Customer Intent id</param>
+        /// <param name="includeUsage">When usage tracking is enabled, usage is absent when includeUsage is false or omitted, empty when no usage exists, and populated when usage exists. includeUsage is ignored when usage tracking is off. (optional)</param>
         /// <returns>Task of CustomerIntentResponse</returns>
         
-        System.Threading.Tasks.Task<CustomerIntentResponse> GetIntentsCustomerintentAsync (string customerIntentId);
+        System.Threading.Tasks.Task<CustomerIntentResponse> GetIntentsCustomerintentAsync (string customerIntentId, bool? includeUsage = null);
 
         /// <summary>
         /// Get customer intent for customerIntentId
@@ -613,9 +672,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customerIntentId">Customer Intent id</param>
+        /// <param name="includeUsage">When usage tracking is enabled, usage is absent when includeUsage is false or omitted, empty when no usage exists, and populated when usage exists. includeUsage is ignored when usage tracking is off. (optional)</param>
         /// <returns>Task of ApiResponse (CustomerIntentResponse)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<CustomerIntentResponse>> GetIntentsCustomerintentAsyncWithHttpInfo (string customerIntentId);
+        System.Threading.Tasks.Task<ApiResponse<CustomerIntentResponse>> GetIntentsCustomerintentAsyncWithHttpInfo (string customerIntentId, bool? includeUsage = null);
 
         /// <summary>
         /// Get source intents mapped to a customer intent
@@ -812,6 +872,32 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<IntentsCategory>> PostIntentsCategoriesAsyncWithHttpInfo (IntentsCategory body);
 
         /// <summary>
+        /// Find similar categories
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PostIntentsCategoriesSimilar is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Similarity search criteria</param>
+        /// <returns>Task of SimilarCategoriesResponse</returns>
+        
+        System.Threading.Tasks.Task<SimilarCategoriesResponse> PostIntentsCategoriesSimilarAsync (IntentsCategory body);
+
+        /// <summary>
+        /// Find similar categories
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PostIntentsCategoriesSimilar is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Similarity search criteria</param>
+        /// <returns>Task of ApiResponse (SimilarCategoriesResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<SimilarCategoriesResponse>> PostIntentsCategoriesSimilarAsyncWithHttpInfo (IntentsCategory body);
+
+        /// <summary>
         /// Bulk add source intents to a customer intent
         /// </summary>
         /// <remarks>
@@ -910,6 +996,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (List&lt;CustomerIntentResponse&gt;)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<List<CustomerIntentResponse>>> PostIntentsCustomerintentsBulkRetrieveAsyncWithHttpInfo (BatchGetCustomerIntentsRequest body);
+
+        /// <summary>
+        /// Find similar customer intents
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PostIntentsCustomerintentsSimilar is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Similarity search criteria</param>
+        /// <returns>Task of SimilarCustomerIntentsResponse</returns>
+        
+        System.Threading.Tasks.Task<SimilarCustomerIntentsResponse> PostIntentsCustomerintentsSimilarAsync (SimilarCustomerIntentsRequest body);
+
+        /// <summary>
+        /// Find similar customer intents
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PostIntentsCustomerintentsSimilar is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Similarity search criteria</param>
+        /// <returns>Task of ApiResponse (SimilarCustomerIntentsResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<SimilarCustomerIntentsResponse>> PostIntentsCustomerintentsSimilarAsyncWithHttpInfo (SimilarCustomerIntentsRequest body);
 
         #endregion Asynchronous Operations
 
@@ -1842,11 +1954,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="categoryId">Category id</param>
+        /// <param name="includeUsage">When usage tracking is enabled, usage is absent when includeUsage is false or omitted, empty when no usage exists, and populated when usage exists. includeUsage is ignored when usage tracking is off. (optional)</param>
         /// <returns>IntentsCategory</returns>
         
-        public IntentsCategory GetIntentsCategory (string categoryId)
+        public IntentsCategory GetIntentsCategory (string categoryId, bool? includeUsage = null)
         {
-             ApiResponse<IntentsCategory> localVarResponse = GetIntentsCategoryWithHttpInfo(categoryId);
+             ApiResponse<IntentsCategory> localVarResponse = GetIntentsCategoryWithHttpInfo(categoryId, includeUsage);
              return localVarResponse.Data;
         }
 
@@ -1856,9 +1969,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="categoryId">Category id</param>
+        /// <param name="includeUsage">When usage tracking is enabled, usage is absent when includeUsage is false or omitted, empty when no usage exists, and populated when usage exists. includeUsage is ignored when usage tracking is off. (optional)</param>
         /// <returns>ApiResponse of IntentsCategory</returns>
         
-        public ApiResponse< IntentsCategory > GetIntentsCategoryWithHttpInfo (string categoryId)
+        public ApiResponse< IntentsCategory > GetIntentsCategoryWithHttpInfo (string categoryId, bool? includeUsage = null)
         { 
             // verify the required parameter 'categoryId' is set
             if (categoryId == null)
@@ -1898,6 +2012,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (categoryId != null) localVarPathParams.Add("categoryId", this.Configuration.ApiClient.ParameterToString(categoryId));
 
             // Query params
+            if (includeUsage != null) localVarQueryParams.Add(new Tuple<string, string>("includeUsage", this.Configuration.ApiClient.ParameterToString(includeUsage)));
 
             // Header params
 
@@ -1943,11 +2058,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="categoryId">Category id</param>
+        /// <param name="includeUsage">When usage tracking is enabled, usage is absent when includeUsage is false or omitted, empty when no usage exists, and populated when usage exists. includeUsage is ignored when usage tracking is off. (optional)</param>
         /// <returns>Task of IntentsCategory</returns>
         
-        public async System.Threading.Tasks.Task<IntentsCategory> GetIntentsCategoryAsync (string categoryId)
+        public async System.Threading.Tasks.Task<IntentsCategory> GetIntentsCategoryAsync (string categoryId, bool? includeUsage = null)
         {
-             ApiResponse<IntentsCategory> localVarResponse = await GetIntentsCategoryAsyncWithHttpInfo(categoryId);
+             ApiResponse<IntentsCategory> localVarResponse = await GetIntentsCategoryAsyncWithHttpInfo(categoryId, includeUsage);
              return localVarResponse.Data;
 
         }
@@ -1958,9 +2074,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="categoryId">Category id</param>
+        /// <param name="includeUsage">When usage tracking is enabled, usage is absent when includeUsage is false or omitted, empty when no usage exists, and populated when usage exists. includeUsage is ignored when usage tracking is off. (optional)</param>
         /// <returns>Task of ApiResponse (IntentsCategory)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<IntentsCategory>> GetIntentsCategoryAsyncWithHttpInfo (string categoryId)
+        public async System.Threading.Tasks.Task<ApiResponse<IntentsCategory>> GetIntentsCategoryAsyncWithHttpInfo (string categoryId, bool? includeUsage = null)
         { 
             // verify the required parameter 'categoryId' is set
             if (categoryId == null)
@@ -2001,6 +2118,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (categoryId != null) localVarPathParams.Add("categoryId", this.Configuration.ApiClient.ParameterToString(categoryId));
 
             // Query params
+            if (includeUsage != null) localVarQueryParams.Add(new Tuple<string, string>("includeUsage", this.Configuration.ApiClient.ParameterToString(includeUsage)));
 
             // Header params
 
@@ -2047,11 +2165,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customerIntentId">Customer Intent id</param>
+        /// <param name="includeUsage">When usage tracking is enabled, usage is absent when includeUsage is false or omitted, empty when no usage exists, and populated when usage exists. includeUsage is ignored when usage tracking is off. (optional)</param>
         /// <returns>CustomerIntentResponse</returns>
         
-        public CustomerIntentResponse GetIntentsCustomerintent (string customerIntentId)
+        public CustomerIntentResponse GetIntentsCustomerintent (string customerIntentId, bool? includeUsage = null)
         {
-             ApiResponse<CustomerIntentResponse> localVarResponse = GetIntentsCustomerintentWithHttpInfo(customerIntentId);
+             ApiResponse<CustomerIntentResponse> localVarResponse = GetIntentsCustomerintentWithHttpInfo(customerIntentId, includeUsage);
              return localVarResponse.Data;
         }
 
@@ -2061,9 +2180,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customerIntentId">Customer Intent id</param>
+        /// <param name="includeUsage">When usage tracking is enabled, usage is absent when includeUsage is false or omitted, empty when no usage exists, and populated when usage exists. includeUsage is ignored when usage tracking is off. (optional)</param>
         /// <returns>ApiResponse of CustomerIntentResponse</returns>
         
-        public ApiResponse< CustomerIntentResponse > GetIntentsCustomerintentWithHttpInfo (string customerIntentId)
+        public ApiResponse< CustomerIntentResponse > GetIntentsCustomerintentWithHttpInfo (string customerIntentId, bool? includeUsage = null)
         { 
             // verify the required parameter 'customerIntentId' is set
             if (customerIntentId == null)
@@ -2103,6 +2223,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (customerIntentId != null) localVarPathParams.Add("customerIntentId", this.Configuration.ApiClient.ParameterToString(customerIntentId));
 
             // Query params
+            if (includeUsage != null) localVarQueryParams.Add(new Tuple<string, string>("includeUsage", this.Configuration.ApiClient.ParameterToString(includeUsage)));
 
             // Header params
 
@@ -2148,11 +2269,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customerIntentId">Customer Intent id</param>
+        /// <param name="includeUsage">When usage tracking is enabled, usage is absent when includeUsage is false or omitted, empty when no usage exists, and populated when usage exists. includeUsage is ignored when usage tracking is off. (optional)</param>
         /// <returns>Task of CustomerIntentResponse</returns>
         
-        public async System.Threading.Tasks.Task<CustomerIntentResponse> GetIntentsCustomerintentAsync (string customerIntentId)
+        public async System.Threading.Tasks.Task<CustomerIntentResponse> GetIntentsCustomerintentAsync (string customerIntentId, bool? includeUsage = null)
         {
-             ApiResponse<CustomerIntentResponse> localVarResponse = await GetIntentsCustomerintentAsyncWithHttpInfo(customerIntentId);
+             ApiResponse<CustomerIntentResponse> localVarResponse = await GetIntentsCustomerintentAsyncWithHttpInfo(customerIntentId, includeUsage);
              return localVarResponse.Data;
 
         }
@@ -2163,9 +2285,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customerIntentId">Customer Intent id</param>
+        /// <param name="includeUsage">When usage tracking is enabled, usage is absent when includeUsage is false or omitted, empty when no usage exists, and populated when usage exists. includeUsage is ignored when usage tracking is off. (optional)</param>
         /// <returns>Task of ApiResponse (CustomerIntentResponse)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<CustomerIntentResponse>> GetIntentsCustomerintentAsyncWithHttpInfo (string customerIntentId)
+        public async System.Threading.Tasks.Task<ApiResponse<CustomerIntentResponse>> GetIntentsCustomerintentAsyncWithHttpInfo (string customerIntentId, bool? includeUsage = null)
         { 
             // verify the required parameter 'customerIntentId' is set
             if (customerIntentId == null)
@@ -2206,6 +2329,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (customerIntentId != null) localVarPathParams.Add("customerIntentId", this.Configuration.ApiClient.ParameterToString(customerIntentId));
 
             // Query params
+            if (includeUsage != null) localVarQueryParams.Add(new Tuple<string, string>("includeUsage", this.Configuration.ApiClient.ParameterToString(includeUsage)));
 
             // Header params
 
@@ -3814,6 +3938,225 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Find similar categories 
+        /// 
+        /// PostIntentsCategoriesSimilar is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Similarity search criteria</param>
+        /// <returns>SimilarCategoriesResponse</returns>
+        
+        public SimilarCategoriesResponse PostIntentsCategoriesSimilar (IntentsCategory body)
+        {
+             ApiResponse<SimilarCategoriesResponse> localVarResponse = PostIntentsCategoriesSimilarWithHttpInfo(body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Find similar categories 
+        /// 
+        /// PostIntentsCategoriesSimilar is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Similarity search criteria</param>
+        /// <returns>ApiResponse of SimilarCategoriesResponse</returns>
+        
+        public ApiResponse< SimilarCategoriesResponse > PostIntentsCategoriesSimilarWithHttpInfo (IntentsCategory body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling IntentsApi->PostIntentsCategoriesSimilar");
+
+            var localVarPath = "/api/v2/intents/categories/similar";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostIntentsCategoriesSimilar: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostIntentsCategoriesSimilar: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostIntentsCategoriesSimilar: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SimilarCategoriesResponse>(localVarStatusCode,
+                localVarHeaders,
+                (SimilarCategoriesResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SimilarCategoriesResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Find similar categories 
+        /// 
+        /// PostIntentsCategoriesSimilar is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Similarity search criteria</param>
+        /// <returns>Task of SimilarCategoriesResponse</returns>
+        
+        public async System.Threading.Tasks.Task<SimilarCategoriesResponse> PostIntentsCategoriesSimilarAsync (IntentsCategory body)
+        {
+             ApiResponse<SimilarCategoriesResponse> localVarResponse = await PostIntentsCategoriesSimilarAsyncWithHttpInfo(body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Find similar categories 
+        /// 
+        /// PostIntentsCategoriesSimilar is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Similarity search criteria</param>
+        /// <returns>Task of ApiResponse (SimilarCategoriesResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<SimilarCategoriesResponse>> PostIntentsCategoriesSimilarAsyncWithHttpInfo (IntentsCategory body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling IntentsApi->PostIntentsCategoriesSimilar");
+            
+
+            var localVarPath = "/api/v2/intents/categories/similar";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostIntentsCategoriesSimilar: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostIntentsCategoriesSimilar: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostIntentsCategoriesSimilar: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SimilarCategoriesResponse>(localVarStatusCode,
+                localVarHeaders,
+                (SimilarCategoriesResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SimilarCategoriesResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Bulk add source intents to a customer intent 
         /// 
         /// </summary>
@@ -4693,6 +5036,225 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<List<CustomerIntentResponse>>(localVarStatusCode,
                 localVarHeaders,
                 (List<CustomerIntentResponse>) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(List<CustomerIntentResponse>)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Find similar customer intents 
+        /// 
+        /// PostIntentsCustomerintentsSimilar is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Similarity search criteria</param>
+        /// <returns>SimilarCustomerIntentsResponse</returns>
+        
+        public SimilarCustomerIntentsResponse PostIntentsCustomerintentsSimilar (SimilarCustomerIntentsRequest body)
+        {
+             ApiResponse<SimilarCustomerIntentsResponse> localVarResponse = PostIntentsCustomerintentsSimilarWithHttpInfo(body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Find similar customer intents 
+        /// 
+        /// PostIntentsCustomerintentsSimilar is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Similarity search criteria</param>
+        /// <returns>ApiResponse of SimilarCustomerIntentsResponse</returns>
+        
+        public ApiResponse< SimilarCustomerIntentsResponse > PostIntentsCustomerintentsSimilarWithHttpInfo (SimilarCustomerIntentsRequest body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling IntentsApi->PostIntentsCustomerintentsSimilar");
+
+            var localVarPath = "/api/v2/intents/customerintents/similar";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostIntentsCustomerintentsSimilar: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostIntentsCustomerintentsSimilar: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostIntentsCustomerintentsSimilar: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SimilarCustomerIntentsResponse>(localVarStatusCode,
+                localVarHeaders,
+                (SimilarCustomerIntentsResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SimilarCustomerIntentsResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Find similar customer intents 
+        /// 
+        /// PostIntentsCustomerintentsSimilar is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Similarity search criteria</param>
+        /// <returns>Task of SimilarCustomerIntentsResponse</returns>
+        
+        public async System.Threading.Tasks.Task<SimilarCustomerIntentsResponse> PostIntentsCustomerintentsSimilarAsync (SimilarCustomerIntentsRequest body)
+        {
+             ApiResponse<SimilarCustomerIntentsResponse> localVarResponse = await PostIntentsCustomerintentsSimilarAsyncWithHttpInfo(body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Find similar customer intents 
+        /// 
+        /// PostIntentsCustomerintentsSimilar is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Similarity search criteria</param>
+        /// <returns>Task of ApiResponse (SimilarCustomerIntentsResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<SimilarCustomerIntentsResponse>> PostIntentsCustomerintentsSimilarAsyncWithHttpInfo (SimilarCustomerIntentsRequest body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling IntentsApi->PostIntentsCustomerintentsSimilar");
+            
+
+            var localVarPath = "/api/v2/intents/customerintents/similar";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostIntentsCustomerintentsSimilar: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostIntentsCustomerintentsSimilar: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostIntentsCustomerintentsSimilar: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SimilarCustomerIntentsResponse>(localVarStatusCode,
+                localVarHeaders,
+                (SimilarCustomerIntentsResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SimilarCustomerIntentsResponse)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }

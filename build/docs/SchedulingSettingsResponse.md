@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.SchedulingSettingsResponse
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -12,8 +13,8 @@
 | **PlanningPeriod** | [**PlanningPeriodSettings**](PlanningPeriodSettings) | Planning period settings for scheduling. Only one of planningPeriod or monthlyPlanningPeriod will be defined if applicable, but both can be null | [optional] |
 | **MonthlyPlanningPeriod** | [**MonthlyPlanningPeriodSettings**](MonthlyPlanningPeriodSettings) | Monthly planning period settings for scheduling. Only one of planningPeriod or monthlyPlanningPeriod will be defined if applicable, but both can be null | [optional] |
 | **StartDayOfWeekend** | **string** | Start day of weekend for scheduling | [optional] |
-| **ScheduleVisibility** | [**ScheduleVisibilitySettingsResponse**](ScheduleVisibilitySettingsResponse) | Schedule visibility settings for agents | [optional] |
+| **ScheduleVisibility** | [**ScheduleVisibilitySettingsResponse**](ScheduleVisibilitySettingsResponse) | Schedule visibility settings for agents | |
 
 
 
-_PureCloudPlatform.Client.V2 275.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

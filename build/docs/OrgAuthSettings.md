@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.OrgAuthSettings
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -14,7 +15,8 @@
 | **InactivityTimeoutExclusions** | **List&lt;string&gt;** | The list of exempt apis from inactivity timeout. | [optional] |
 | **UniversalLogout** | **bool?** | Indicates whether universal logout is enabled for the organization. | [optional] |
 | **TokenStorageLocation** | **string** | The browser storage location used for authentication tokens. | [optional] |
+| **SsoLoginFirst** | **bool?** | Indicates whether single sign-on is displayed before Genesys Cloud credentials on the login page. | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 275.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

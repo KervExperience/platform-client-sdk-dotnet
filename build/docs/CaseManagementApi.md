@@ -39,6 +39,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PatchCasemanagementCaseExternalid**](#PatchCasemanagementCaseExternalid) | **Patch** /api/v2/casemanagement/cases/{caseId}/externalid | Update the external identifier of a Case. |
 | [**PatchCasemanagementCaseOwner**](#PatchCasemanagementCaseOwner) | **Patch** /api/v2/casemanagement/cases/{caseId}/owner | Update the ownerId of a Case |
 | [**PatchCasemanagementCasePriority**](#PatchCasemanagementCasePriority) | **Patch** /api/v2/casemanagement/cases/{caseId}/priority | Update priority of a Case. |
+| [**PatchCasemanagementCaseStage**](#PatchCasemanagementCaseStage) | **Patch** /api/v2/casemanagement/cases/{caseId}/stages/{stageId} | Update the attributes of a Stage. |
 | [**PatchCasemanagementCaseSummary**](#PatchCasemanagementCaseSummary) | **Patch** /api/v2/casemanagement/cases/{caseId}/summary | Update summary of a Case. |
 | [**PatchCasemanagementCaseplan**](#PatchCasemanagementCaseplan) | **Patch** /api/v2/casemanagement/caseplans/{caseplanId} | Update the attributes of a Caseplan. |
 | [**PatchCasemanagementCaseplanStageplan**](#PatchCasemanagementCaseplanStageplan) | **Patch** /api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId} | Update the attributes of a Stageplan. |
@@ -320,8 +321,6 @@ namespace Example
 
 Delete a Stageplan from a draft Caseplan.
 
-DeleteCasemanagementCaseplanStageplan is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * caseManagement:stageplan:delete
@@ -509,7 +508,7 @@ namespace Example
 
 ## GetCasemanagementCaseAssociations
 
-> [**CaseAssociationListing**](CaseAssociationListing) GetCasemanagementCaseAssociations (string caseId, string before = null, string after = null, string pageSize = null)
+> [**CaseAssociationListing**](CaseAssociationListing) GetCasemanagementCaseAssociations (string caseId, string after = null, int? pageSize = null)
 
 
 Get a list of Case associations for the Case.
@@ -541,14 +540,13 @@ namespace Example
 
             var apiInstance = new CaseManagementApi();
             var caseId = caseId_example;  // string | Case identifier.
-            var before = before_example;  // string | The cursor that points to the start of the set of entities that has been returned. (optional) 
-            var after = after_example;  // string | The cursor that points to the end of the set of entities that has been returned. (optional) 
-            var pageSize = pageSize_example;  // string | Number of entities to return. Maximum of 200. (optional) 
+            var after = after_example;  // string | Cursor that points to the end of the previously returned page. (optional) 
+            var pageSize = 56;  // int? | Number of entities to return. Maximum is 200. (optional) 
 
             try
             { 
                 // Get a list of Case associations for the Case.
-                CaseAssociationListing result = apiInstance.GetCasemanagementCaseAssociations(caseId, before, after, pageSize);
+                CaseAssociationListing result = apiInstance.GetCasemanagementCaseAssociations(caseId, after, pageSize);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -566,9 +564,8 @@ namespace Example
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **caseId** | **string**| Case identifier. |  |
-| **before** | **string**| The cursor that points to the start of the set of entities that has been returned. | [optional]  |
-| **after** | **string**| The cursor that points to the end of the set of entities that has been returned. | [optional]  |
-| **pageSize** | **string**| Number of entities to return. Maximum of 200. | [optional]  |
+| **after** | **string**| Cursor that points to the end of the previously returned page. | [optional]  |
+| **pageSize** | **int?**| Number of entities to return. Maximum is 200. | [optional]  |
 
 ### Return type
 
@@ -839,7 +836,7 @@ namespace Example
 
 ## GetCasemanagementCaseStageSteps
 
-> [**StepListing**](StepListing) GetCasemanagementCaseStageSteps (string caseId, string stageId, string before = null, string after = null, string pageSize = null)
+> [**StepListing**](StepListing) GetCasemanagementCaseStageSteps (string caseId, string stageId, string after = null, int? pageSize = null)
 
 
 Get a list of Steps.
@@ -872,14 +869,13 @@ namespace Example
             var apiInstance = new CaseManagementApi();
             var caseId = caseId_example;  // string | Case identifier.
             var stageId = stageId_example;  // string | Stage identifier.
-            var before = before_example;  // string | The cursor that points to the start of the set of entities that has been returned. (optional) 
-            var after = after_example;  // string | The cursor that points to the end of the set of entities that has been returned. (optional) 
-            var pageSize = pageSize_example;  // string | Number of entities to return. Maximum of 200. (optional) 
+            var after = after_example;  // string | Cursor that points to the end of the previously returned page. (optional) 
+            var pageSize = 56;  // int? | Number of entities to return. Maximum is 200. (optional) 
 
             try
             { 
                 // Get a list of Steps.
-                StepListing result = apiInstance.GetCasemanagementCaseStageSteps(caseId, stageId, before, after, pageSize);
+                StepListing result = apiInstance.GetCasemanagementCaseStageSteps(caseId, stageId, after, pageSize);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -898,9 +894,8 @@ namespace Example
 |------------- | ------------- | ------------- | -------------|
 | **caseId** | **string**| Case identifier. |  |
 | **stageId** | **string**| Stage identifier. |  |
-| **before** | **string**| The cursor that points to the start of the set of entities that has been returned. | [optional]  |
-| **after** | **string**| The cursor that points to the end of the set of entities that has been returned. | [optional]  |
-| **pageSize** | **string**| Number of entities to return. Maximum of 200. | [optional]  |
+| **after** | **string**| Cursor that points to the end of the previously returned page. | [optional]  |
+| **pageSize** | **int?**| Number of entities to return. Maximum is 200. | [optional]  |
 
 ### Return type
 
@@ -909,7 +904,7 @@ namespace Example
 
 ## GetCasemanagementCaseStages
 
-> [**StageListing**](StageListing) GetCasemanagementCaseStages (string caseId, string before = null, string after = null, string pageSize = null)
+> [**StageListing**](StageListing) GetCasemanagementCaseStages (string caseId, string after = null, int? pageSize = null)
 
 
 Get a list of Stages.
@@ -941,14 +936,13 @@ namespace Example
 
             var apiInstance = new CaseManagementApi();
             var caseId = caseId_example;  // string | Case identifier.
-            var before = before_example;  // string | The cursor that points to the start of the set of entities that has been returned. (optional) 
-            var after = after_example;  // string | The cursor that points to the end of the set of entities that has been returned. (optional) 
-            var pageSize = pageSize_example;  // string | Number of entities to return. Maximum of 200. (optional) 
+            var after = after_example;  // string | Cursor that points to the end of the previously returned page. (optional) 
+            var pageSize = 56;  // int? | Number of entities to return. Maximum is 200. (optional) 
 
             try
             { 
                 // Get a list of Stages.
-                StageListing result = apiInstance.GetCasemanagementCaseStages(caseId, before, after, pageSize);
+                StageListing result = apiInstance.GetCasemanagementCaseStages(caseId, after, pageSize);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -966,9 +960,8 @@ namespace Example
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **caseId** | **string**| Case identifier. |  |
-| **before** | **string**| The cursor that points to the start of the set of entities that has been returned. | [optional]  |
-| **after** | **string**| The cursor that points to the end of the set of entities that has been returned. | [optional]  |
-| **pageSize** | **string**| Number of entities to return. Maximum of 200. | [optional]  |
+| **after** | **string**| Cursor that points to the end of the previously returned page. | [optional]  |
+| **pageSize** | **int?**| Number of entities to return. Maximum is 200. | [optional]  |
 
 ### Return type
 
@@ -1433,7 +1426,7 @@ namespace Example
 
 ## GetCasemanagementCaseplanVersionStageplanStepplans
 
-> [**StepplanListing**](StepplanListing) GetCasemanagementCaseplanVersionStageplanStepplans (string caseplanId, string versionId, string stageplanId, string before = null, string after = null, string pageSize = null, List<string> expands = null)
+> [**StepplanListing**](StepplanListing) GetCasemanagementCaseplanVersionStageplanStepplans (string caseplanId, string versionId, string stageplanId, string after = null, int? pageSize = null, List<string> expands = null)
 
 
 Get a list of Stepplans.
@@ -1467,15 +1460,14 @@ namespace Example
             var caseplanId = caseplanId_example;  // string | Caseplan identifier.
             var versionId = versionId_example;  // string | Caseplan version identifier.
             var stageplanId = stageplanId_example;  // string | Stageplan identifier.
-            var before = before_example;  // string | The cursor that points to the start of the set of entities that has been returned. (optional) 
-            var after = after_example;  // string | The cursor that points to the end of the set of entities that has been returned. (optional) 
-            var pageSize = pageSize_example;  // string | Number of entities to return. Maximum of 200. (optional) 
+            var after = after_example;  // string | Cursor that points to the end of the previously returned page. (optional) 
+            var pageSize = 56;  // int? | Number of entities to return. Maximum is 200. (optional) 
             var expands = new List<string>(); // List<string> | Fields to expand. (optional) 
 
             try
             { 
                 // Get a list of Stepplans.
-                StepplanListing result = apiInstance.GetCasemanagementCaseplanVersionStageplanStepplans(caseplanId, versionId, stageplanId, before, after, pageSize, expands);
+                StepplanListing result = apiInstance.GetCasemanagementCaseplanVersionStageplanStepplans(caseplanId, versionId, stageplanId, after, pageSize, expands);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -1495,9 +1487,8 @@ namespace Example
 | **caseplanId** | **string**| Caseplan identifier. |  |
 | **versionId** | **string**| Caseplan version identifier. |  |
 | **stageplanId** | **string**| Stageplan identifier. |  |
-| **before** | **string**| The cursor that points to the start of the set of entities that has been returned. | [optional]  |
-| **after** | **string**| The cursor that points to the end of the set of entities that has been returned. | [optional]  |
-| **pageSize** | **string**| Number of entities to return. Maximum of 200. | [optional]  |
+| **after** | **string**| Cursor that points to the end of the previously returned page. | [optional]  |
+| **pageSize** | **int?**| Number of entities to return. Maximum is 200. | [optional]  |
 | **expands** | [**List<string>**](string)| Fields to expand. | [optional] <br />**Values**: caseplan, stageplan, worktype |
 
 ### Return type
@@ -1507,7 +1498,7 @@ namespace Example
 
 ## GetCasemanagementCaseplanVersionStageplans
 
-> [**StageplanListing**](StageplanListing) GetCasemanagementCaseplanVersionStageplans (string caseplanId, string versionId, string before = null, string after = null, string pageSize = null, List<string> expands = null)
+> [**StageplanListing**](StageplanListing) GetCasemanagementCaseplanVersionStageplans (string caseplanId, string versionId, string after = null, int? pageSize = null, List<string> expands = null)
 
 
 Get a list of Stageplans.
@@ -1540,15 +1531,14 @@ namespace Example
             var apiInstance = new CaseManagementApi();
             var caseplanId = caseplanId_example;  // string | Caseplan identifier.
             var versionId = versionId_example;  // string | Caseplan version identifier.
-            var before = before_example;  // string | The cursor that points to the start of the set of entities that has been returned. (optional) 
-            var after = after_example;  // string | The cursor that points to the end of the set of entities that has been returned. (optional) 
-            var pageSize = pageSize_example;  // string | Number of entities to return. Maximum of 200. (optional) 
+            var after = after_example;  // string | Cursor that points to the end of the previously returned page. (optional) 
+            var pageSize = 56;  // int? | Number of entities to return. Maximum is 200. (optional) 
             var expands = new List<string>(); // List<string> | Fields to expand. (optional) 
 
             try
             { 
                 // Get a list of Stageplans.
-                StageplanListing result = apiInstance.GetCasemanagementCaseplanVersionStageplans(caseplanId, versionId, before, after, pageSize, expands);
+                StageplanListing result = apiInstance.GetCasemanagementCaseplanVersionStageplans(caseplanId, versionId, after, pageSize, expands);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -1567,9 +1557,8 @@ namespace Example
 |------------- | ------------- | ------------- | -------------|
 | **caseplanId** | **string**| Caseplan identifier. |  |
 | **versionId** | **string**| Caseplan version identifier. |  |
-| **before** | **string**| The cursor that points to the start of the set of entities that has been returned. | [optional]  |
-| **after** | **string**| The cursor that points to the end of the set of entities that has been returned. | [optional]  |
-| **pageSize** | **string**| Number of entities to return. Maximum of 200. | [optional]  |
+| **after** | **string**| Cursor that points to the end of the previously returned page. | [optional]  |
+| **pageSize** | **int?**| Number of entities to return. Maximum is 200. | [optional]  |
 | **expands** | [**List<string>**](string)| Fields to expand. | [optional] <br />**Values**: caseplan |
 
 ### Return type
@@ -2227,6 +2216,74 @@ namespace Example
 [**Case**](Case)
 
 
+## PatchCasemanagementCaseStage
+
+> [**Stage**](Stage) PatchCasemanagementCaseStage (string caseId, string stageId, StageUpdate body)
+
+
+Update the attributes of a Stage.
+
+PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires ANY permissions: 
+
+* caseManagement:stage:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchCasemanagementCaseStageExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new CaseManagementApi();
+            var caseId = caseId_example;  // string | Case identifier.
+            var stageId = stageId_example;  // string | Stage identifier.
+            var body = new StageUpdate(); // StageUpdate | Stage update.
+
+            try
+            { 
+                // Update the attributes of a Stage.
+                Stage result = apiInstance.PatchCasemanagementCaseStage(caseId, stageId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling CaseManagementApi.PatchCasemanagementCaseStage: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **caseId** | **string**| Case identifier. |  |
+| **stageId** | **string**| Stage identifier. |  |
+| **body** | [**StageUpdate**](StageUpdate)| Stage update. |  |
+
+### Return type
+
+[**Stage**](Stage)
+
+
 ## PatchCasemanagementCaseSummary
 
 > [**Case**](Case) PatchCasemanagementCaseSummary (string caseId, CaseSummaryUpdate body)
@@ -2812,8 +2869,6 @@ namespace Example
 
 Reposition a Stageplan within a draft Caseplan.
 
-PostCasemanagementCaseplanStageplanReposition is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * caseManagement:stageplan:reposition
@@ -2879,8 +2934,6 @@ namespace Example
 
 
 Create a Stageplan on a draft Caseplan.
-
-PostCasemanagementCaseplanStageplans is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ANY permissions: 
 
@@ -3443,4 +3496,4 @@ namespace Example
 [**IntakeSettingsListing**](IntakeSettingsListing)
 
 
-_PureCloudPlatform.Client.V2 275.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

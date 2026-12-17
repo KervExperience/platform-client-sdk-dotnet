@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.EmailMessageReply
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -19,7 +20,8 @@
 | **HistoryIncluded** | **bool?** | Indicates whether the history of previous emails of the conversation is included within the email bodies of this message. | [optional] |
 | **EmailSizeBytes** | **int?** | Indicates an estimation of the size of the current email as a whole, in its final, ready to be sent form. | [optional] |
 | **MaxEmailSizeBytes** | **int?** | Indicates the maximum allowed size for an email to be send via SMTP server, based on the email domain configuration | [optional] |
+| **RecipientWarnings** | [**List&lt;RecipientWarning&gt;**](RecipientWarning) | The recipients that failed validation. Advisory only; recipient policy is enforced at send time. | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 275.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

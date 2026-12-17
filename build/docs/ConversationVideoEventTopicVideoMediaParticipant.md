@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.ConversationVideoEventTopicVideoMediaParticipant
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -55,4 +56,4 @@
 
 
 
-_PureCloudPlatform.Client.V2 275.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

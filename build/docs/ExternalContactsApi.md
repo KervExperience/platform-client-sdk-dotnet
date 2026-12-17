@@ -908,7 +908,7 @@ namespace Example
 
 ## GetExternalcontactsContactJourneySegments
 
-> [**SegmentAssignmentListing**](SegmentAssignmentListing) GetExternalcontactsContactJourneySegments (string contactId, bool? includeMerged = null, int? limit = null)
+> [**SegmentAssignmentListing**](SegmentAssignmentListing) GetExternalcontactsContactJourneySegments (string contactId, bool? includeMerged = null, int? limit = null, List<string> expand = null, List<string> segmentIds = null)
 
 
 Retrieve segment assignments by external contact ID.
@@ -942,11 +942,13 @@ namespace Example
             var contactId = contactId_example;  // string | ExternalContact ID
             var includeMerged = true;  // bool? | Indicates whether to return segment assignments from all external contacts in the merge-set of the given one. (optional) 
             var limit = 56;  // int? | Number of entities to return. Default of 25, maximum of 500. (optional) 
+            var expand = new List<string>(); // List<string> | Expand the response with additional fields. (optional) 
+            var segmentIds = new List<string>(); // List<string> | IDs of segments to return. Maximum of 5 (optional) 
 
             try
             { 
                 // Retrieve segment assignments by external contact ID.
-                SegmentAssignmentListing result = apiInstance.GetExternalcontactsContactJourneySegments(contactId, includeMerged, limit);
+                SegmentAssignmentListing result = apiInstance.GetExternalcontactsContactJourneySegments(contactId, includeMerged, limit, expand, segmentIds);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -966,6 +968,8 @@ namespace Example
 | **contactId** | **string**| ExternalContact ID |  |
 | **includeMerged** | **bool?**| Indicates whether to return segment assignments from all external contacts in the merge-set of the given one. | [optional]  |
 | **limit** | **int?**| Number of entities to return. Default of 25, maximum of 500. | [optional]  |
+| **expand** | [**List<string>**](string)| Expand the response with additional fields. | [optional] <br />**Values**: segment |
+| **segmentIds** | [**List<string>**](string)| IDs of segments to return. Maximum of 5 | [optional]  |
 
 ### Return type
 
@@ -1412,7 +1416,7 @@ namespace Example
                 "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
 
             var apiInstance = new ExternalContactsApi();
-            var divisionIds = new List<string>(); // List<string> | Division IDs of entities (optional) 
+            var divisionIds = new List<string>(); // List<string> | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division (optional) 
             var after = after_example;  // string | The cursor that points to the end of the set of entities (optional) 
             var pageSize = 56;  // int? | Number of entities to return (optional) 
 
@@ -1436,7 +1440,7 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **divisionIds** | [**List<string>**](string)| Division IDs of entities | [optional]  |
+| **divisionIds** | [**List<string>**](string)| Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division | [optional]  |
 | **after** | **string**| The cursor that points to the end of the set of entities | [optional]  |
 | **pageSize** | **int?**| Number of entities to return | [optional]  |
 
@@ -2007,8 +2011,6 @@ namespace Example
 
 Returns a single cluster scan
 
-GetExternalcontactsGraphsClusterscan is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * externalContacts:graphClusterScan:view
@@ -2073,8 +2075,6 @@ namespace Example
 
 Returns a single cluster found by a scan
 
-GetExternalcontactsGraphsClusterscanCluster is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * externalContacts:graphCluster:view
@@ -2138,8 +2138,6 @@ namespace Example
 
 
 Returns a list of clusters found by a scan
-
-GetExternalcontactsGraphsClusterscanClusters is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ANY permissions: 
 
@@ -2211,8 +2209,6 @@ namespace Example
 
 Returns the statistics about a single cluster scan
 
-GetExternalcontactsGraphsClusterscanStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * externalContacts:graphClusterScan:view
@@ -2275,8 +2271,6 @@ namespace Example
 
 Returns a list of cluster scans
 
-GetExternalcontactsGraphsClusterscans is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * externalContacts:graphClusterScan:view
@@ -2338,12 +2332,10 @@ namespace Example
 
 ## GetExternalcontactsGraphsClusterscansLatest
 
-> [**ClusterScan**](ClusterScan) GetExternalcontactsGraphsClusterscansLatest (List<string> expand = null)
+> [**LatestClusterScan**](LatestClusterScan) GetExternalcontactsGraphsClusterscansLatest (List<string> expand = null)
 
 
 Returns the latest cluster scan
-
-GetExternalcontactsGraphsClusterscansLatest is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ANY permissions: 
 
@@ -2376,7 +2368,7 @@ namespace Example
             try
             { 
                 // Returns the latest cluster scan
-                ClusterScan result = apiInstance.GetExternalcontactsGraphsClusterscansLatest(expand);
+                LatestClusterScan result = apiInstance.GetExternalcontactsGraphsClusterscansLatest(expand);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -2393,11 +2385,11 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **expand** | [**List<string>**](string)| which fields, if any, to expand | [optional] <br />**Values**: statistics.aggregated |
+| **expand** | [**List<string>**](string)| which fields, if any, to expand | [optional] <br />**Values**: statistics.aggregated, settings |
 
 ### Return type
 
-[**ClusterScan**](ClusterScan)
+[**LatestClusterScan**](LatestClusterScan)
 
 
 ## GetExternalcontactsGraphsClusterscansLatestStatistics
@@ -2406,8 +2398,6 @@ namespace Example
 
 
 Returns the statistics about the latest cluster scan
-
-GetExternalcontactsGraphsClusterscansLatestStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ANY permissions: 
 
@@ -2465,8 +2455,6 @@ This endpoint does require any parameters.
 
 
 Returns the org-wide settings for ExternalContact graph operations
-
-GetExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ANY permissions: 
 
@@ -3133,7 +3121,7 @@ namespace Example
                 "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
 
             var apiInstance = new ExternalContactsApi();
-            var divisionIds = new List<string>(); // List<string> | Division IDs of entities (optional) 
+            var divisionIds = new List<string>(); // List<string> | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division (optional) 
             var after = after_example;  // string | The cursor that points to the end of the set of entities (optional) 
             var pageSize = 56;  // int? | Number of entities to return (optional) 
 
@@ -3157,7 +3145,7 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **divisionIds** | [**List<string>**](string)| Division IDs of entities | [optional]  |
+| **divisionIds** | [**List<string>**](string)| Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division | [optional]  |
 | **after** | **string**| The cursor that points to the end of the set of entities | [optional]  |
 | **pageSize** | **int?**| Number of entities to return | [optional]  |
 
@@ -3751,7 +3739,7 @@ namespace Example
                 "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
 
             var apiInstance = new ExternalContactsApi();
-            var divisionIds = new List<string>(); // List<string> | Division IDs of entities (optional) 
+            var divisionIds = new List<string>(); // List<string> | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division (optional) 
             var after = after_example;  // string | The cursor that points to the end of the set of entities (optional) 
             var pageSize = 56;  // int? | Number of entities to return (optional) 
 
@@ -3775,7 +3763,7 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **divisionIds** | [**List<string>**](string)| Division IDs of entities | [optional]  |
+| **divisionIds** | [**List<string>**](string)| Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division | [optional]  |
 | **after** | **string**| The cursor that points to the end of the set of entities | [optional]  |
 | **pageSize** | **int?**| Number of entities to return | [optional]  |
 
@@ -4367,7 +4355,7 @@ namespace Example
                 "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
 
             var apiInstance = new ExternalContactsApi();
-            var divisionIds = new List<string>(); // List<string> | Division IDs of entities (optional) 
+            var divisionIds = new List<string>(); // List<string> | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division (optional) 
             var after = after_example;  // string | The cursor that points to the end of the set of entities (optional) 
             var pageSize = 56;  // int? | Number of entities to return (optional) 
 
@@ -4391,7 +4379,7 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **divisionIds** | [**List<string>**](string)| Division IDs of entities | [optional]  |
+| **divisionIds** | [**List<string>**](string)| Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division | [optional]  |
 | **after** | **string**| The cursor that points to the end of the set of entities | [optional]  |
 | **pageSize** | **int?**| Number of entities to return | [optional]  |
 
@@ -8815,8 +8803,6 @@ namespace Example
 
 Merge a single cluster found by a scan
 
-PutExternalcontactsGraphsClusterscanClusterMerge is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * externalContacts:graphCluster:merge
@@ -8880,8 +8866,6 @@ namespace Example
 
 
 Updates the org-wide settings for ExternalContact graph operations
-
-PutExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ANY permissions: 
 
@@ -9455,4 +9439,4 @@ namespace Example
 [**Relationship**](Relationship)
 
 
-_PureCloudPlatform.Client.V2 275.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

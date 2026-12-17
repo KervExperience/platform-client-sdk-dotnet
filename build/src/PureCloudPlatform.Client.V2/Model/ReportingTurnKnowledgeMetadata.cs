@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -107,6 +108,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "Timeout")]
             Timeout,
+            
+            /// <summary>
+            /// Enum Delegatedtoagenticvirtualagent for "DelegatedToAgenticVirtualAgent"
+            /// </summary>
+            [EnumMember(Value = "DelegatedToAgenticVirtualAgent")]
+            Delegatedtoagenticvirtualagent,
             
             /// <summary>
             /// Enum Unknown for "Unknown"

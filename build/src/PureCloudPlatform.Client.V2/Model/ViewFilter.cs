@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -216,7 +217,13 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Apple for "apple"
             /// </summary>
             [EnumMember(Value = "apple")]
-            Apple
+            Apple,
+            
+            /// <summary>
+            /// Enum Linkedin for "linkedin"
+            /// </summary>
+            [EnumMember(Value = "linkedin")]
+            Linkedin
         }
         /// <summary>
         /// Gets or Sets FlowOutcomeValues
@@ -705,6 +712,12 @@ namespace PureCloudPlatform.Client.V2.Model
             OutdatedSdkVersion,
             
             /// <summary>
+            /// Enum Webchat for "webchat"
+            /// </summary>
+            [EnumMember(Value = "webchat")]
+            Webchat,
+            
+            /// <summary>
             /// Enum Webmessagingoffer for "webMessagingOffer"
             /// </summary>
             [EnumMember(Value = "webMessagingOffer")]
@@ -981,6 +994,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "Apple")]
             Apple,
+            
+            /// <summary>
+            /// Enum Linkedin for "LinkedIn"
+            /// </summary>
+            [EnumMember(Value = "LinkedIn")]
+            Linkedin,
             
             /// <summary>
             /// Enum Other for "Other"
@@ -1584,7 +1603,13 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Voice for "Voice"
             /// </summary>
             [EnumMember(Value = "Voice")]
-            Voice
+            Voice,
+            
+            /// <summary>
+            /// Enum Message for "Message"
+            /// </summary>
+            [EnumMember(Value = "Message")]
+            Message
         }
         /// <summary>
         /// Gets or Sets SurveyResponseStatuses
@@ -1809,7 +1834,13 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Linkedin for "LinkedIn"
             /// </summary>
             [EnumMember(Value = "LinkedIn")]
-            Linkedin
+            Linkedin,
+            
+            /// <summary>
+            /// Enum Youtube for "YouTube"
+            /// </summary>
+            [EnumMember(Value = "YouTube")]
+            Youtube
         }
         /// <summary>
         /// Gets or Sets SocialSentimentCategory
@@ -3445,6 +3476,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "uploading")]
             Uploading,
+            
+            /// <summary>
+            /// Enum Video for "video"
+            /// </summary>
+            [EnumMember(Value = "video")]
+            Video,
             
             /// <summary>
             /// Enum Voicemail for "voicemail"

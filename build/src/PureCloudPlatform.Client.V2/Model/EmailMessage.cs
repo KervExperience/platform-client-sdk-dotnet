@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -279,6 +280,24 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
+        /// Custom headers to set on the outbound email.
+        /// </summary>
+        /// <value>Custom headers to set on the outbound email.</value>
+        [DataMember(Name="overrideHeaders", EmitDefaultValue=false)]
+        public List<HeaderEntry> OverrideHeaders { get; private set; }
+
+
+
+        /// <summary>
+        /// The recipients that failed validation. Advisory only; recipient policy is enforced at send time.
+        /// </summary>
+        /// <value>The recipients that failed validation. Advisory only; recipient policy is enforced at send time.</value>
+        [DataMember(Name="recipientWarnings", EmitDefaultValue=false)]
+        public List<RecipientWarning> RecipientWarnings { get; private set; }
+
+
+
+        /// <summary>
         /// The URI for this object
         /// </summary>
         /// <value>The URI for this object</value>
@@ -312,6 +331,8 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  DraftType: ").Append(DraftType).Append("\n");
             sb.Append("  EmailSizeBytes: ").Append(EmailSizeBytes).Append("\n");
             sb.Append("  MaxEmailSizeBytes: ").Append(MaxEmailSizeBytes).Append("\n");
+            sb.Append("  OverrideHeaders: ").Append(OverrideHeaders).Append("\n");
+            sb.Append("  RecipientWarnings: ").Append(RecipientWarnings).Append("\n");
             sb.Append("  SelfUri: ").Append(SelfUri).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -439,6 +460,16 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.MaxEmailSizeBytes.Equals(other.MaxEmailSizeBytes)
                 ) &&
                 (
+                    this.OverrideHeaders == other.OverrideHeaders ||
+                    this.OverrideHeaders != null &&
+                    this.OverrideHeaders.SequenceEqual(other.OverrideHeaders)
+                ) &&
+                (
+                    this.RecipientWarnings == other.RecipientWarnings ||
+                    this.RecipientWarnings != null &&
+                    this.RecipientWarnings.SequenceEqual(other.RecipientWarnings)
+                ) &&
+                (
                     this.SelfUri == other.SelfUri ||
                     this.SelfUri != null &&
                     this.SelfUri.Equals(other.SelfUri)
@@ -506,6 +537,12 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.MaxEmailSizeBytes != null)
                     hash = hash * 59 + this.MaxEmailSizeBytes.GetHashCode();
+
+                if (this.OverrideHeaders != null)
+                    hash = hash * 59 + this.OverrideHeaders.GetHashCode();
+
+                if (this.RecipientWarnings != null)
+                    hash = hash * 59 + this.RecipientWarnings.GetHashCode();
 
                 if (this.SelfUri != null)
                     hash = hash * 59 + this.SelfUri.GetHashCode();

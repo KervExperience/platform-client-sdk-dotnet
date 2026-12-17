@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.MessengerSettings
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -13,7 +14,8 @@
 | **Apps** | [**MessengerApps**](MessengerApps) | The apps embedded in the messenger | [optional] |
 | **HomeScreen** | [**MessengerHomeScreen**](MessengerHomeScreen) | The homescreen settings for messenger | [optional] |
 | **SessionPersistenceType** | **string** | The session persistence type for messenger | [optional] |
+| **RichSurveyEnabled** | **bool?** | Whether or not rich in-app surveys are enabled for messenger | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 275.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

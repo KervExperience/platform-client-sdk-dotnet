@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -26,24 +27,24 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="PageNumber">PageNumber.</param>
         /// <param name="Total">Total.</param>
         /// <param name="TotalNumberOfEntities">The total organization-wide number of entities..</param>
-        /// <param name="LastUri">LastUri.</param>
         /// <param name="FirstUri">FirstUri.</param>
         /// <param name="SelfUri">SelfUri.</param>
         /// <param name="NextUri">NextUri.</param>
         /// <param name="PreviousUri">PreviousUri.</param>
+        /// <param name="LastUri">LastUri.</param>
         /// <param name="PageCount">PageCount.</param>
-        public ScheduleDivisionViewEntityListing(List<SchedulesDivisionView> Entities = null, int? PageSize = null, int? PageNumber = null, long? Total = null, long? TotalNumberOfEntities = null, string LastUri = null, string FirstUri = null, string SelfUri = null, string NextUri = null, string PreviousUri = null, int? PageCount = null)
+        public ScheduleDivisionViewEntityListing(List<SchedulesDivisionView> Entities = null, int? PageSize = null, int? PageNumber = null, long? Total = null, long? TotalNumberOfEntities = null, string FirstUri = null, string SelfUri = null, string NextUri = null, string PreviousUri = null, string LastUri = null, int? PageCount = null)
         {
             this.Entities = Entities;
             this.PageSize = PageSize;
             this.PageNumber = PageNumber;
             this.Total = Total;
             this.TotalNumberOfEntities = TotalNumberOfEntities;
-            this.LastUri = LastUri;
             this.FirstUri = FirstUri;
             this.SelfUri = SelfUri;
             this.NextUri = NextUri;
             this.PreviousUri = PreviousUri;
+            this.LastUri = LastUri;
             this.PageCount = PageCount;
             
         }
@@ -92,14 +93,6 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// Gets or Sets LastUri
-        /// </summary>
-        [DataMember(Name="lastUri", EmitDefaultValue=false)]
-        public string LastUri { get; set; }
-
-
-
-        /// <summary>
         /// Gets or Sets FirstUri
         /// </summary>
         [DataMember(Name="firstUri", EmitDefaultValue=false)]
@@ -132,6 +125,14 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
+        /// Gets or Sets LastUri
+        /// </summary>
+        [DataMember(Name="lastUri", EmitDefaultValue=false)]
+        public string LastUri { get; set; }
+
+
+
+        /// <summary>
         /// Gets or Sets PageCount
         /// </summary>
         [DataMember(Name="pageCount", EmitDefaultValue=false)]
@@ -152,11 +153,11 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  PageNumber: ").Append(PageNumber).Append("\n");
             sb.Append("  Total: ").Append(Total).Append("\n");
             sb.Append("  TotalNumberOfEntities: ").Append(TotalNumberOfEntities).Append("\n");
-            sb.Append("  LastUri: ").Append(LastUri).Append("\n");
             sb.Append("  FirstUri: ").Append(FirstUri).Append("\n");
             sb.Append("  SelfUri: ").Append(SelfUri).Append("\n");
             sb.Append("  NextUri: ").Append(NextUri).Append("\n");
             sb.Append("  PreviousUri: ").Append(PreviousUri).Append("\n");
+            sb.Append("  LastUri: ").Append(LastUri).Append("\n");
             sb.Append("  PageCount: ").Append(PageCount).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -224,11 +225,6 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.TotalNumberOfEntities.Equals(other.TotalNumberOfEntities)
                 ) &&
                 (
-                    this.LastUri == other.LastUri ||
-                    this.LastUri != null &&
-                    this.LastUri.Equals(other.LastUri)
-                ) &&
-                (
                     this.FirstUri == other.FirstUri ||
                     this.FirstUri != null &&
                     this.FirstUri.Equals(other.FirstUri)
@@ -247,6 +243,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.PreviousUri == other.PreviousUri ||
                     this.PreviousUri != null &&
                     this.PreviousUri.Equals(other.PreviousUri)
+                ) &&
+                (
+                    this.LastUri == other.LastUri ||
+                    this.LastUri != null &&
+                    this.LastUri.Equals(other.LastUri)
                 ) &&
                 (
                     this.PageCount == other.PageCount ||
@@ -281,9 +282,6 @@ namespace PureCloudPlatform.Client.V2.Model
                 if (this.TotalNumberOfEntities != null)
                     hash = hash * 59 + this.TotalNumberOfEntities.GetHashCode();
 
-                if (this.LastUri != null)
-                    hash = hash * 59 + this.LastUri.GetHashCode();
-
                 if (this.FirstUri != null)
                     hash = hash * 59 + this.FirstUri.GetHashCode();
 
@@ -295,6 +293,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.PreviousUri != null)
                     hash = hash * 59 + this.PreviousUri.GetHashCode();
+
+                if (this.LastUri != null)
+                    hash = hash * 59 + this.LastUri.GetHashCode();
 
                 if (this.PageCount != null)
                     hash = hash * 59 + this.PageCount.GetHashCode();

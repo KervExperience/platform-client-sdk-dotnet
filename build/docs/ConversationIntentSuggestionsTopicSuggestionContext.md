@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.ConversationIntentSuggestionsTopicSuggestionContext
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -11,6 +12,7 @@
 | **UserId** | **Guid?** |  | [optional] |
 | **ExternalContactId** | **Guid?** |  | [optional] |
 | **AssistantId** | **Guid?** |  | [optional] |
+| **VariationId** | **Guid?** |  | [optional] |
 | **UtteranceId** | **Guid?** |  | [optional] |
 | **MessageId** | **string** |  | [optional] |
 | **QueryStatement** | **string** |  | [optional] |
@@ -20,4 +22,4 @@
 
 
 
-_PureCloudPlatform.Client.V2 275.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.ConversationSummaryTopicConversationSummaryEvent
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -23,6 +24,7 @@
 | **FollowupActions** | [**List&lt;ConversationSummaryTopicConversationFollowupAction&gt;**](ConversationSummaryTopicConversationFollowupAction) |  | [optional] |
 | **ExtractedEntities** | [**List&lt;ConversationSummaryTopicSummaryExtractedCustomEntity&gt;**](ConversationSummaryTopicSummaryExtractedCustomEntity) |  | [optional] |
 | **WrapUpCodes** | [**List&lt;ConversationSummaryTopicConversationWrapUpCode&gt;**](ConversationSummaryTopicConversationWrapUpCode) |  | [optional] |
+| **WrapUpCodePredictionEnabled** | **bool?** |  | [optional] |
 | **TriggerSource** | [**ConversationSummaryTopicTriggerSource**](ConversationSummaryTopicTriggerSource) |  | [optional] |
 | **SummarySourceType** | **string** |  | [optional] |
 | **TriggerType** | **string** |  | [optional] |
@@ -33,4 +35,4 @@
 
 
 
-_PureCloudPlatform.Client.V2 275.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

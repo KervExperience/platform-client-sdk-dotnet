@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -220,28 +221,28 @@ namespace PureCloudPlatform.Client.V2.Model
             OutdatedSdkVersion,
             
             /// <summary>
-            /// Enum Usersrules for "users.rules"
-            /// </summary>
-            [EnumMember(Value = "users.rules")]
-            Usersrules,
-            
-            /// <summary>
-            /// Enum Voicetranscription for "voice.transcription"
-            /// </summary>
-            [EnumMember(Value = "voice.transcription")]
-            Voicetranscription,
-            
-            /// <summary>
             /// Enum Agentassistant for "agent.assistant"
             /// </summary>
             [EnumMember(Value = "agent.assistant")]
             Agentassistant,
             
             /// <summary>
+            /// Enum Agenticintentclassifier for "agentic.intent.classifier"
+            /// </summary>
+            [EnumMember(Value = "agentic.intent.classifier")]
+            Agenticintentclassifier,
+            
+            /// <summary>
             /// Enum Agenticvirtualagents for "agentic.virtual.agents"
             /// </summary>
             [EnumMember(Value = "agentic.virtual.agents")]
             Agenticvirtualagents,
+            
+            /// <summary>
+            /// Enum Aiinference for "ai.inference"
+            /// </summary>
+            [EnumMember(Value = "ai.inference")]
+            Aiinference,
             
             /// <summary>
             /// Enum Analyticsagents for "analytics.agents"
@@ -716,6 +717,24 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "users")]
             Users,
+            
+            /// <summary>
+            /// Enum Usersrules for "users.rules"
+            /// </summary>
+            [EnumMember(Value = "users.rules")]
+            Usersrules,
+            
+            /// <summary>
+            /// Enum Video for "video"
+            /// </summary>
+            [EnumMember(Value = "video")]
+            Video,
+            
+            /// <summary>
+            /// Enum Voicetranscription for "voice.transcription"
+            /// </summary>
+            [EnumMember(Value = "voice.transcription")]
+            Voicetranscription,
             
             /// <summary>
             /// Enum Webdeployments for "web.deployments"

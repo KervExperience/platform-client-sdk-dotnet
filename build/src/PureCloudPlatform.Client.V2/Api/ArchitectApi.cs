@@ -512,6 +512,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<Object> DeleteFlowsMilestoneWithHttpInfo (string milestoneId);
 
         /// <summary>
+        /// Get Architect capabilities such as actions, data types, flow types, functions, and languages
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="expand">Categories to return (optional)</param>
+        /// <param name="language">Language ID (optional)</param>
+        /// <returns>Capabilities</returns>
+        
+        Capabilities GetArchitectCapabilities (List<string> expand = null, List<string> language = null);
+
+        /// <summary>
+        /// Get Architect capabilities such as actions, data types, flow types, functions, and languages
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="expand">Categories to return (optional)</param>
+        /// <param name="language">Language ID (optional)</param>
+        /// <returns>ApiResponse of Capabilities</returns>
+        
+        ApiResponse<Capabilities> GetArchitectCapabilitiesWithHttpInfo (List<string> expand = null, List<string> language = null);
+
+        /// <summary>
         /// Get Dependency Tracking objects that have a given display name
         /// </summary>
         /// <remarks>
@@ -1978,6 +2004,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<FlowEntityListing> GetFlowsWithHttpInfo (List<string> type = null, int? pageNumber = null, int? pageSize = null, string sortBy = null, string sortOrder = null, List<string> id = null, string name = null, string description = null, string nameOrDescription = null, string publishVersionId = null, string editableBy = null, string lockedBy = null, string lockedByClientId = null, string secure = null, bool? deleted = null, bool? includeSchemas = null, bool? virtualAgentEnabled = null, string publishedAfter = null, string publishedBefore = null, List<string> divisionId = null);
 
         /// <summary>
+        /// Get the details of a business process flow execution.
+        /// </summary>
+        /// <remarks>
+        /// Unlike the details of other flow executions, the output variables are available while the flow is still running, with their current values. Only executions of business process flows are found here.
+        /// GetFlowsBusinessprocessExecution is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="flowExecutionId">flow execution ID</param>
+        /// <returns>BusinessProcessFlowExecution</returns>
+        
+        BusinessProcessFlowExecution GetFlowsBusinessprocessExecution (string flowExecutionId);
+
+        /// <summary>
+        /// Get the details of a business process flow execution.
+        /// </summary>
+        /// <remarks>
+        /// Unlike the details of other flow executions, the output variables are available while the flow is still running, with their current values. Only executions of business process flows are found here.
+        /// GetFlowsBusinessprocessExecution is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="flowExecutionId">flow execution ID</param>
+        /// <returns>ApiResponse of BusinessProcessFlowExecution</returns>
+        
+        ApiResponse<BusinessProcessFlowExecution> GetFlowsBusinessprocessExecutionWithHttpInfo (string flowExecutionId);
+
+        /// <summary>
         /// Returns a specific datatable by id
         /// </summary>
         /// <remarks>
@@ -2770,7 +2822,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetFlowsValidateJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">Job ID</param>
@@ -2784,7 +2835,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetFlowsValidateJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">Job ID</param>
@@ -3526,6 +3576,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<Flow> PostFlowsActionsUnlockWithHttpInfo (string flow);
 
         /// <summary>
+        /// Launch an instance of a business process flow.
+        /// </summary>
+        /// <remarks>
+        /// The launch is asynchronous, it returns as soon as the flow starts. You can use the returned ID to query its status if you need.
+        /// PostFlowsBusinessprocessExecutions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="launchRequest"></param>
+        /// <returns>BusinessProcessFlowLaunchResponse</returns>
+        
+        BusinessProcessFlowLaunchResponse PostFlowsBusinessprocessExecutions (BusinessProcessFlowLaunchRequest launchRequest);
+
+        /// <summary>
+        /// Launch an instance of a business process flow.
+        /// </summary>
+        /// <remarks>
+        /// The launch is asynchronous, it returns as soon as the flow starts. You can use the returned ID to query its status if you need.
+        /// PostFlowsBusinessprocessExecutions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="launchRequest"></param>
+        /// <returns>ApiResponse of BusinessProcessFlowLaunchResponse</returns>
+        
+        ApiResponse<BusinessProcessFlowLaunchResponse> PostFlowsBusinessprocessExecutionsWithHttpInfo (BusinessProcessFlowLaunchRequest launchRequest);
+
+        /// <summary>
         /// Begin an export process for exporting all rows from a datatable
         /// </summary>
         /// <remarks>
@@ -3830,7 +3906,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PostFlowsValidateJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -3843,7 +3918,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PostFlowsValidateJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -4750,6 +4824,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (Object)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<Object>> DeleteFlowsMilestoneAsyncWithHttpInfo (string milestoneId);
+
+        /// <summary>
+        /// Get Architect capabilities such as actions, data types, flow types, functions, and languages
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="expand">Categories to return (optional)</param>
+        /// <param name="language">Language ID (optional)</param>
+        /// <returns>Task of Capabilities</returns>
+        
+        System.Threading.Tasks.Task<Capabilities> GetArchitectCapabilitiesAsync (List<string> expand = null, List<string> language = null);
+
+        /// <summary>
+        /// Get Architect capabilities such as actions, data types, flow types, functions, and languages
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="expand">Categories to return (optional)</param>
+        /// <param name="language">Language ID (optional)</param>
+        /// <returns>Task of ApiResponse (Capabilities)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Capabilities>> GetArchitectCapabilitiesAsyncWithHttpInfo (List<string> expand = null, List<string> language = null);
 
         /// <summary>
         /// Get Dependency Tracking objects that have a given display name
@@ -6218,6 +6318,32 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<FlowEntityListing>> GetFlowsAsyncWithHttpInfo (List<string> type = null, int? pageNumber = null, int? pageSize = null, string sortBy = null, string sortOrder = null, List<string> id = null, string name = null, string description = null, string nameOrDescription = null, string publishVersionId = null, string editableBy = null, string lockedBy = null, string lockedByClientId = null, string secure = null, bool? deleted = null, bool? includeSchemas = null, bool? virtualAgentEnabled = null, string publishedAfter = null, string publishedBefore = null, List<string> divisionId = null);
 
         /// <summary>
+        /// Get the details of a business process flow execution.
+        /// </summary>
+        /// <remarks>
+        /// Unlike the details of other flow executions, the output variables are available while the flow is still running, with their current values. Only executions of business process flows are found here.
+        /// GetFlowsBusinessprocessExecution is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="flowExecutionId">flow execution ID</param>
+        /// <returns>Task of BusinessProcessFlowExecution</returns>
+        
+        System.Threading.Tasks.Task<BusinessProcessFlowExecution> GetFlowsBusinessprocessExecutionAsync (string flowExecutionId);
+
+        /// <summary>
+        /// Get the details of a business process flow execution.
+        /// </summary>
+        /// <remarks>
+        /// Unlike the details of other flow executions, the output variables are available while the flow is still running, with their current values. Only executions of business process flows are found here.
+        /// GetFlowsBusinessprocessExecution is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="flowExecutionId">flow execution ID</param>
+        /// <returns>Task of ApiResponse (BusinessProcessFlowExecution)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<BusinessProcessFlowExecution>> GetFlowsBusinessprocessExecutionAsyncWithHttpInfo (string flowExecutionId);
+
+        /// <summary>
         /// Returns a specific datatable by id
         /// </summary>
         /// <remarks>
@@ -7010,7 +7136,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetFlowsValidateJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">Job ID</param>
@@ -7024,7 +7149,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetFlowsValidateJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">Job ID</param>
@@ -7766,6 +7890,32 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<Flow>> PostFlowsActionsUnlockAsyncWithHttpInfo (string flow);
 
         /// <summary>
+        /// Launch an instance of a business process flow.
+        /// </summary>
+        /// <remarks>
+        /// The launch is asynchronous, it returns as soon as the flow starts. You can use the returned ID to query its status if you need.
+        /// PostFlowsBusinessprocessExecutions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="launchRequest"></param>
+        /// <returns>Task of BusinessProcessFlowLaunchResponse</returns>
+        
+        System.Threading.Tasks.Task<BusinessProcessFlowLaunchResponse> PostFlowsBusinessprocessExecutionsAsync (BusinessProcessFlowLaunchRequest launchRequest);
+
+        /// <summary>
+        /// Launch an instance of a business process flow.
+        /// </summary>
+        /// <remarks>
+        /// The launch is asynchronous, it returns as soon as the flow starts. You can use the returned ID to query its status if you need.
+        /// PostFlowsBusinessprocessExecutions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="launchRequest"></param>
+        /// <returns>Task of ApiResponse (BusinessProcessFlowLaunchResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<BusinessProcessFlowLaunchResponse>> PostFlowsBusinessprocessExecutionsAsyncWithHttpInfo (BusinessProcessFlowLaunchRequest launchRequest);
+
+        /// <summary>
         /// Begin an export process for exporting all rows from a datatable
         /// </summary>
         /// <remarks>
@@ -8070,7 +8220,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PostFlowsValidateJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -8083,7 +8232,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PostFlowsValidateJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -12735,6 +12883,210 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<Object>(localVarStatusCode,
                 localVarHeaders,
                 (Object) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Object)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Get Architect capabilities such as actions, data types, flow types, functions, and languages 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="expand">Categories to return (optional)</param>
+        /// <param name="language">Language ID (optional)</param>
+        /// <returns>Capabilities</returns>
+        
+        public Capabilities GetArchitectCapabilities (List<string> expand = null, List<string> language = null)
+        {
+             ApiResponse<Capabilities> localVarResponse = GetArchitectCapabilitiesWithHttpInfo(expand, language);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get Architect capabilities such as actions, data types, flow types, functions, and languages 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="expand">Categories to return (optional)</param>
+        /// <param name="language">Language ID (optional)</param>
+        /// <returns>ApiResponse of Capabilities</returns>
+        
+        public ApiResponse< Capabilities > GetArchitectCapabilitiesWithHttpInfo (List<string> expand = null, List<string> language = null)
+        { 
+
+            var localVarPath = "/api/v2/architect/capabilities";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (expand != null) expand.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expand", this.Configuration.ApiClient.ParameterToString(obj))); });
+            if (language != null) language.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("language", this.Configuration.ApiClient.ParameterToString(obj))); });
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetArchitectCapabilities: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetArchitectCapabilities: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetArchitectCapabilities: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Capabilities>(localVarStatusCode,
+                localVarHeaders,
+                (Capabilities) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Capabilities)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get Architect capabilities such as actions, data types, flow types, functions, and languages 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="expand">Categories to return (optional)</param>
+        /// <param name="language">Language ID (optional)</param>
+        /// <returns>Task of Capabilities</returns>
+        
+        public async System.Threading.Tasks.Task<Capabilities> GetArchitectCapabilitiesAsync (List<string> expand = null, List<string> language = null)
+        {
+             ApiResponse<Capabilities> localVarResponse = await GetArchitectCapabilitiesAsyncWithHttpInfo(expand, language);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get Architect capabilities such as actions, data types, flow types, functions, and languages 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="expand">Categories to return (optional)</param>
+        /// <param name="language">Language ID (optional)</param>
+        /// <returns>Task of ApiResponse (Capabilities)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Capabilities>> GetArchitectCapabilitiesAsyncWithHttpInfo (List<string> expand = null, List<string> language = null)
+        { 
+
+            var localVarPath = "/api/v2/architect/capabilities";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (expand != null) expand.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expand", this.Configuration.ApiClient.ParameterToString(obj))); });
+            if (language != null) language.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("language", this.Configuration.ApiClient.ParameterToString(obj))); });
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetArchitectCapabilities: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetArchitectCapabilities: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetArchitectCapabilities: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Capabilities>(localVarStatusCode,
+                localVarHeaders,
+                (Capabilities) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Capabilities)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -23279,6 +23631,215 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Get the details of a business process flow execution. 
+        /// Unlike the details of other flow executions, the output variables are available while the flow is still running, with their current values. Only executions of business process flows are found here.
+        /// GetFlowsBusinessprocessExecution is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="flowExecutionId">flow execution ID</param>
+        /// <returns>BusinessProcessFlowExecution</returns>
+        
+        public BusinessProcessFlowExecution GetFlowsBusinessprocessExecution (string flowExecutionId)
+        {
+             ApiResponse<BusinessProcessFlowExecution> localVarResponse = GetFlowsBusinessprocessExecutionWithHttpInfo(flowExecutionId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get the details of a business process flow execution. 
+        /// Unlike the details of other flow executions, the output variables are available while the flow is still running, with their current values. Only executions of business process flows are found here.
+        /// GetFlowsBusinessprocessExecution is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="flowExecutionId">flow execution ID</param>
+        /// <returns>ApiResponse of BusinessProcessFlowExecution</returns>
+        
+        public ApiResponse< BusinessProcessFlowExecution > GetFlowsBusinessprocessExecutionWithHttpInfo (string flowExecutionId)
+        { 
+            // verify the required parameter 'flowExecutionId' is set
+            if (flowExecutionId == null)
+                throw new ApiException(400, "Missing required parameter 'flowExecutionId' when calling ArchitectApi->GetFlowsBusinessprocessExecution");
+
+            var localVarPath = "/api/v2/flows/businessprocess/executions/{flowExecutionId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (flowExecutionId != null) localVarPathParams.Add("flowExecutionId", this.Configuration.ApiClient.ParameterToString(flowExecutionId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetFlowsBusinessprocessExecution: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetFlowsBusinessprocessExecution: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetFlowsBusinessprocessExecution: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<BusinessProcessFlowExecution>(localVarStatusCode,
+                localVarHeaders,
+                (BusinessProcessFlowExecution) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(BusinessProcessFlowExecution)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get the details of a business process flow execution. 
+        /// Unlike the details of other flow executions, the output variables are available while the flow is still running, with their current values. Only executions of business process flows are found here.
+        /// GetFlowsBusinessprocessExecution is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="flowExecutionId">flow execution ID</param>
+        /// <returns>Task of BusinessProcessFlowExecution</returns>
+        
+        public async System.Threading.Tasks.Task<BusinessProcessFlowExecution> GetFlowsBusinessprocessExecutionAsync (string flowExecutionId)
+        {
+             ApiResponse<BusinessProcessFlowExecution> localVarResponse = await GetFlowsBusinessprocessExecutionAsyncWithHttpInfo(flowExecutionId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get the details of a business process flow execution. 
+        /// Unlike the details of other flow executions, the output variables are available while the flow is still running, with their current values. Only executions of business process flows are found here.
+        /// GetFlowsBusinessprocessExecution is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="flowExecutionId">flow execution ID</param>
+        /// <returns>Task of ApiResponse (BusinessProcessFlowExecution)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<BusinessProcessFlowExecution>> GetFlowsBusinessprocessExecutionAsyncWithHttpInfo (string flowExecutionId)
+        { 
+            // verify the required parameter 'flowExecutionId' is set
+            if (flowExecutionId == null)
+                throw new ApiException(400, "Missing required parameter 'flowExecutionId' when calling ArchitectApi->GetFlowsBusinessprocessExecution");
+            
+
+            var localVarPath = "/api/v2/flows/businessprocess/executions/{flowExecutionId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (flowExecutionId != null) localVarPathParams.Add("flowExecutionId", this.Configuration.ApiClient.ParameterToString(flowExecutionId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetFlowsBusinessprocessExecution: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetFlowsBusinessprocessExecution: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetFlowsBusinessprocessExecution: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<BusinessProcessFlowExecution>(localVarStatusCode,
+                localVarHeaders,
+                (BusinessProcessFlowExecution) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(BusinessProcessFlowExecution)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Returns a specific datatable by id 
         /// Given a datatableId returns the datatable object and schema associated with it.
         /// </summary>
@@ -29173,7 +29734,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Fetch Architect Validate Job Status 
         /// 
-        /// GetFlowsValidateJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">Job ID</param>
@@ -29189,7 +29749,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Fetch Architect Validate Job Status 
         /// 
-        /// GetFlowsValidateJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">Job ID</param>
@@ -29279,7 +29838,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Fetch Architect Validate Job Status 
         /// 
-        /// GetFlowsValidateJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">Job ID</param>
@@ -29296,7 +29854,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Fetch Architect Validate Job Status 
         /// 
-        /// GetFlowsValidateJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="jobId">Job ID</param>
@@ -35680,6 +36237,225 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Launch an instance of a business process flow. 
+        /// The launch is asynchronous, it returns as soon as the flow starts. You can use the returned ID to query its status if you need.
+        /// PostFlowsBusinessprocessExecutions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="launchRequest"></param>
+        /// <returns>BusinessProcessFlowLaunchResponse</returns>
+        
+        public BusinessProcessFlowLaunchResponse PostFlowsBusinessprocessExecutions (BusinessProcessFlowLaunchRequest launchRequest)
+        {
+             ApiResponse<BusinessProcessFlowLaunchResponse> localVarResponse = PostFlowsBusinessprocessExecutionsWithHttpInfo(launchRequest);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Launch an instance of a business process flow. 
+        /// The launch is asynchronous, it returns as soon as the flow starts. You can use the returned ID to query its status if you need.
+        /// PostFlowsBusinessprocessExecutions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="launchRequest"></param>
+        /// <returns>ApiResponse of BusinessProcessFlowLaunchResponse</returns>
+        
+        public ApiResponse< BusinessProcessFlowLaunchResponse > PostFlowsBusinessprocessExecutionsWithHttpInfo (BusinessProcessFlowLaunchRequest launchRequest)
+        { 
+            // verify the required parameter 'launchRequest' is set
+            if (launchRequest == null)
+                throw new ApiException(400, "Missing required parameter 'launchRequest' when calling ArchitectApi->PostFlowsBusinessprocessExecutions");
+
+            var localVarPath = "/api/v2/flows/businessprocess/executions";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (launchRequest != null && launchRequest.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(launchRequest); // http body (model) parameter
+            else
+                localVarPostBody = launchRequest; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostFlowsBusinessprocessExecutions: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostFlowsBusinessprocessExecutions: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostFlowsBusinessprocessExecutions: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<BusinessProcessFlowLaunchResponse>(localVarStatusCode,
+                localVarHeaders,
+                (BusinessProcessFlowLaunchResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(BusinessProcessFlowLaunchResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Launch an instance of a business process flow. 
+        /// The launch is asynchronous, it returns as soon as the flow starts. You can use the returned ID to query its status if you need.
+        /// PostFlowsBusinessprocessExecutions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="launchRequest"></param>
+        /// <returns>Task of BusinessProcessFlowLaunchResponse</returns>
+        
+        public async System.Threading.Tasks.Task<BusinessProcessFlowLaunchResponse> PostFlowsBusinessprocessExecutionsAsync (BusinessProcessFlowLaunchRequest launchRequest)
+        {
+             ApiResponse<BusinessProcessFlowLaunchResponse> localVarResponse = await PostFlowsBusinessprocessExecutionsAsyncWithHttpInfo(launchRequest);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Launch an instance of a business process flow. 
+        /// The launch is asynchronous, it returns as soon as the flow starts. You can use the returned ID to query its status if you need.
+        /// PostFlowsBusinessprocessExecutions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="launchRequest"></param>
+        /// <returns>Task of ApiResponse (BusinessProcessFlowLaunchResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<BusinessProcessFlowLaunchResponse>> PostFlowsBusinessprocessExecutionsAsyncWithHttpInfo (BusinessProcessFlowLaunchRequest launchRequest)
+        { 
+            // verify the required parameter 'launchRequest' is set
+            if (launchRequest == null)
+                throw new ApiException(400, "Missing required parameter 'launchRequest' when calling ArchitectApi->PostFlowsBusinessprocessExecutions");
+            
+
+            var localVarPath = "/api/v2/flows/businessprocess/executions";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (launchRequest != null && launchRequest.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(launchRequest); // http body (model) parameter
+            else
+                localVarPostBody = launchRequest; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostFlowsBusinessprocessExecutions: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostFlowsBusinessprocessExecutions: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostFlowsBusinessprocessExecutions: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<BusinessProcessFlowLaunchResponse>(localVarStatusCode,
+                localVarHeaders,
+                (BusinessProcessFlowLaunchResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(BusinessProcessFlowLaunchResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Begin an export process for exporting all rows from a datatable 
         /// Create an export job for exporting rows. The caller can then poll for status of the export using the token returned in the response
         /// </summary>
@@ -38288,7 +39064,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Register Architect Validate Job 
         /// 
-        /// PostFlowsValidateJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -38303,7 +39078,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Register Architect Validate Job 
         /// 
-        /// PostFlowsValidateJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -38396,7 +39170,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Register Architect Validate Job 
         /// 
-        /// PostFlowsValidateJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>
@@ -38412,7 +39185,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Register Architect Validate Job 
         /// 
-        /// PostFlowsValidateJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"></param>

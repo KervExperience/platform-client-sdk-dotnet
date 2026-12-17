@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.ContactListing
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -14,10 +15,10 @@
 | **FirstUri** | **string** |  | [optional] |
 | **SelfUri** | **string** |  | [optional] |
 | **NextUri** | **string** |  | [optional] |
-| **LastUri** | **string** |  | [optional] |
 | **PreviousUri** | **string** |  | [optional] |
+| **LastUri** | **string** |  | [optional] |
 | **PageCount** | **int?** |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 275.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

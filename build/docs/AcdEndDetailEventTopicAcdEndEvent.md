@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.AcdEndDetailEventTopicAcdEndEvent
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -39,7 +40,12 @@
 | **ConversationExternalOrganizationIds** | **List&lt;string&gt;** |  | [optional] |
 | **UtilizationLabel** | **string** |  | [optional] |
 | **FlowType** | **string** |  | [optional] |
+| **PreferredAgentIds** | **List&lt;Guid?&gt;** |  | [optional] |
+| **OutboundCampaignId** | **string** |  | [optional] |
+| **OutboundContactListId** | **string** |  | [optional] |
+| **OutboundContactId** | **string** |  | [optional] |
+| **OutboundDivisionId** | **string** |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 275.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

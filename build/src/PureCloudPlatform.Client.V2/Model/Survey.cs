@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -99,7 +100,13 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Voice for "Voice"
             /// </summary>
             [EnumMember(Value = "Voice")]
-            Voice
+            Voice,
+            
+            /// <summary>
+            /// Enum Message for "Message"
+            /// </summary>
+            [EnumMember(Value = "Message")]
+            Message
         }
         /// <summary>
         /// Gets or Sets Status

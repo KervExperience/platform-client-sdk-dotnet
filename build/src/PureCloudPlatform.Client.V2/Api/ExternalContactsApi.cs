@@ -319,9 +319,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="contactId">ExternalContact ID</param>
         /// <param name="includeMerged">Indicates whether to return segment assignments from all external contacts in the merge-set of the given one. (optional)</param>
         /// <param name="limit">Number of entities to return. Default of 25, maximum of 500. (optional)</param>
+        /// <param name="expand">Expand the response with additional fields. (optional)</param>
+        /// <param name="segmentIds">IDs of segments to return. Maximum of 5 (optional)</param>
         /// <returns>SegmentAssignmentListing</returns>
         
-        SegmentAssignmentListing GetExternalcontactsContactJourneySegments (string contactId, bool? includeMerged = null, int? limit = null);
+        SegmentAssignmentListing GetExternalcontactsContactJourneySegments (string contactId, bool? includeMerged = null, int? limit = null, List<string> expand = null, List<string> segmentIds = null);
 
         /// <summary>
         /// Retrieve segment assignments by external contact ID.
@@ -333,9 +335,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="contactId">ExternalContact ID</param>
         /// <param name="includeMerged">Indicates whether to return segment assignments from all external contacts in the merge-set of the given one. (optional)</param>
         /// <param name="limit">Number of entities to return. Default of 25, maximum of 500. (optional)</param>
+        /// <param name="expand">Expand the response with additional fields. (optional)</param>
+        /// <param name="segmentIds">IDs of segments to return. Maximum of 5 (optional)</param>
         /// <returns>ApiResponse of SegmentAssignmentListing</returns>
         
-        ApiResponse<SegmentAssignmentListing> GetExternalcontactsContactJourneySegmentsWithHttpInfo (string contactId, bool? includeMerged = null, int? limit = null);
+        ApiResponse<SegmentAssignmentListing> GetExternalcontactsContactJourneySegmentsWithHttpInfo (string contactId, bool? includeMerged = null, int? limit = null, List<string> expand = null, List<string> segmentIds = null);
 
         /// <summary>
         /// Retrieve all sessions for a given external contact.
@@ -518,7 +522,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ContactsExportListing</returns>
@@ -532,7 +536,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ApiResponse of ContactsExportListing</returns>
@@ -762,7 +766,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscan is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -776,7 +779,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscan is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -790,7 +792,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscanCluster is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -804,7 +805,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscanCluster is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -818,7 +818,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscanClusters is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -835,7 +834,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscanClusters is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -852,7 +850,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscanStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -865,7 +862,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscanStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -878,7 +874,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscans is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">Max number of records to return (must be between 1 and 100) (optional, default to 20)</param>
@@ -893,7 +888,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscans is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">Max number of records to return (must be between 1 and 100) (optional, default to 20)</param>
@@ -908,33 +902,30 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscansLatest is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="expand">which fields, if any, to expand (optional)</param>
-        /// <returns>ClusterScan</returns>
+        /// <returns>LatestClusterScan</returns>
         
-        ClusterScan GetExternalcontactsGraphsClusterscansLatest (List<string> expand = null);
+        LatestClusterScan GetExternalcontactsGraphsClusterscansLatest (List<string> expand = null);
 
         /// <summary>
         /// Returns the latest cluster scan
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscansLatest is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="expand">which fields, if any, to expand (optional)</param>
-        /// <returns>ApiResponse of ClusterScan</returns>
+        /// <returns>ApiResponse of LatestClusterScan</returns>
         
-        ApiResponse<ClusterScan> GetExternalcontactsGraphsClusterscansLatestWithHttpInfo (List<string> expand = null);
+        ApiResponse<LatestClusterScan> GetExternalcontactsGraphsClusterscansLatestWithHttpInfo (List<string> expand = null);
 
         /// <summary>
         /// Returns the statistics about the latest cluster scan
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscansLatestStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ClusterScanStatistics</returns>
@@ -946,7 +937,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscansLatestStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of ClusterScanStatistics</returns>
@@ -958,7 +948,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>GraphSettings</returns>
@@ -970,7 +959,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of GraphSettings</returns>
@@ -1220,7 +1208,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>NotesExportListing</returns>
@@ -1234,7 +1222,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ApiResponse of NotesExportListing</returns>
@@ -1488,7 +1476,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>OrganizationsExportListing</returns>
@@ -1502,7 +1490,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ApiResponse of OrganizationsExportListing</returns>
@@ -1730,7 +1718,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>RelationshipsExportListing</returns>
@@ -1744,7 +1732,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ApiResponse of RelationshipsExportListing</returns>
@@ -3490,7 +3478,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PutExternalcontactsGraphsClusterscanClusterMerge is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -3504,7 +3491,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PutExternalcontactsGraphsClusterscanClusterMerge is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -3518,7 +3504,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PutExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">OrgConfiguration</param>
@@ -3531,7 +3516,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PutExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">OrgConfiguration</param>
@@ -4057,9 +4041,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="contactId">ExternalContact ID</param>
         /// <param name="includeMerged">Indicates whether to return segment assignments from all external contacts in the merge-set of the given one. (optional)</param>
         /// <param name="limit">Number of entities to return. Default of 25, maximum of 500. (optional)</param>
+        /// <param name="expand">Expand the response with additional fields. (optional)</param>
+        /// <param name="segmentIds">IDs of segments to return. Maximum of 5 (optional)</param>
         /// <returns>Task of SegmentAssignmentListing</returns>
         
-        System.Threading.Tasks.Task<SegmentAssignmentListing> GetExternalcontactsContactJourneySegmentsAsync (string contactId, bool? includeMerged = null, int? limit = null);
+        System.Threading.Tasks.Task<SegmentAssignmentListing> GetExternalcontactsContactJourneySegmentsAsync (string contactId, bool? includeMerged = null, int? limit = null, List<string> expand = null, List<string> segmentIds = null);
 
         /// <summary>
         /// Retrieve segment assignments by external contact ID.
@@ -4071,9 +4057,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="contactId">ExternalContact ID</param>
         /// <param name="includeMerged">Indicates whether to return segment assignments from all external contacts in the merge-set of the given one. (optional)</param>
         /// <param name="limit">Number of entities to return. Default of 25, maximum of 500. (optional)</param>
+        /// <param name="expand">Expand the response with additional fields. (optional)</param>
+        /// <param name="segmentIds">IDs of segments to return. Maximum of 5 (optional)</param>
         /// <returns>Task of ApiResponse (SegmentAssignmentListing)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<SegmentAssignmentListing>> GetExternalcontactsContactJourneySegmentsAsyncWithHttpInfo (string contactId, bool? includeMerged = null, int? limit = null);
+        System.Threading.Tasks.Task<ApiResponse<SegmentAssignmentListing>> GetExternalcontactsContactJourneySegmentsAsyncWithHttpInfo (string contactId, bool? includeMerged = null, int? limit = null, List<string> expand = null, List<string> segmentIds = null);
 
         /// <summary>
         /// Retrieve all sessions for a given external contact.
@@ -4256,7 +4244,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ContactsExportListing</returns>
@@ -4270,7 +4258,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ApiResponse (ContactsExportListing)</returns>
@@ -4500,7 +4488,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscan is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -4514,7 +4501,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscan is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -4528,7 +4514,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscanCluster is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -4542,7 +4527,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscanCluster is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -4556,7 +4540,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscanClusters is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -4573,7 +4556,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscanClusters is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -4590,7 +4572,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscanStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -4603,7 +4584,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscanStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -4616,7 +4596,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscans is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">Max number of records to return (must be between 1 and 100) (optional, default to 20)</param>
@@ -4631,7 +4610,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscans is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">Max number of records to return (must be between 1 and 100) (optional, default to 20)</param>
@@ -4646,33 +4624,30 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscansLatest is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="expand">which fields, if any, to expand (optional)</param>
-        /// <returns>Task of ClusterScan</returns>
+        /// <returns>Task of LatestClusterScan</returns>
         
-        System.Threading.Tasks.Task<ClusterScan> GetExternalcontactsGraphsClusterscansLatestAsync (List<string> expand = null);
+        System.Threading.Tasks.Task<LatestClusterScan> GetExternalcontactsGraphsClusterscansLatestAsync (List<string> expand = null);
 
         /// <summary>
         /// Returns the latest cluster scan
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscansLatest is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="expand">which fields, if any, to expand (optional)</param>
-        /// <returns>Task of ApiResponse (ClusterScan)</returns>
+        /// <returns>Task of ApiResponse (LatestClusterScan)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<ClusterScan>> GetExternalcontactsGraphsClusterscansLatestAsyncWithHttpInfo (List<string> expand = null);
+        System.Threading.Tasks.Task<ApiResponse<LatestClusterScan>> GetExternalcontactsGraphsClusterscansLatestAsyncWithHttpInfo (List<string> expand = null);
 
         /// <summary>
         /// Returns the statistics about the latest cluster scan
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscansLatestStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ClusterScanStatistics</returns>
@@ -4684,7 +4659,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsClusterscansLatestStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ApiResponse (ClusterScanStatistics)</returns>
@@ -4696,7 +4670,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of GraphSettings</returns>
@@ -4708,7 +4681,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ApiResponse (GraphSettings)</returns>
@@ -4958,7 +4930,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of NotesExportListing</returns>
@@ -4972,7 +4944,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ApiResponse (NotesExportListing)</returns>
@@ -5226,7 +5198,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of OrganizationsExportListing</returns>
@@ -5240,7 +5212,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ApiResponse (OrganizationsExportListing)</returns>
@@ -5468,7 +5440,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of RelationshipsExportListing</returns>
@@ -5482,7 +5454,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ApiResponse (RelationshipsExportListing)</returns>
@@ -7228,7 +7200,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PutExternalcontactsGraphsClusterscanClusterMerge is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -7242,7 +7213,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PutExternalcontactsGraphsClusterscanClusterMerge is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -7256,7 +7226,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PutExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">OrgConfiguration</param>
@@ -7269,7 +7238,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PutExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">OrgConfiguration</param>
@@ -10071,11 +10039,13 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="contactId">ExternalContact ID</param>
         /// <param name="includeMerged">Indicates whether to return segment assignments from all external contacts in the merge-set of the given one. (optional)</param>
         /// <param name="limit">Number of entities to return. Default of 25, maximum of 500. (optional)</param>
+        /// <param name="expand">Expand the response with additional fields. (optional)</param>
+        /// <param name="segmentIds">IDs of segments to return. Maximum of 5 (optional)</param>
         /// <returns>SegmentAssignmentListing</returns>
         
-        public SegmentAssignmentListing GetExternalcontactsContactJourneySegments (string contactId, bool? includeMerged = null, int? limit = null)
+        public SegmentAssignmentListing GetExternalcontactsContactJourneySegments (string contactId, bool? includeMerged = null, int? limit = null, List<string> expand = null, List<string> segmentIds = null)
         {
-             ApiResponse<SegmentAssignmentListing> localVarResponse = GetExternalcontactsContactJourneySegmentsWithHttpInfo(contactId, includeMerged, limit);
+             ApiResponse<SegmentAssignmentListing> localVarResponse = GetExternalcontactsContactJourneySegmentsWithHttpInfo(contactId, includeMerged, limit, expand, segmentIds);
              return localVarResponse.Data;
         }
 
@@ -10087,9 +10057,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="contactId">ExternalContact ID</param>
         /// <param name="includeMerged">Indicates whether to return segment assignments from all external contacts in the merge-set of the given one. (optional)</param>
         /// <param name="limit">Number of entities to return. Default of 25, maximum of 500. (optional)</param>
+        /// <param name="expand">Expand the response with additional fields. (optional)</param>
+        /// <param name="segmentIds">IDs of segments to return. Maximum of 5 (optional)</param>
         /// <returns>ApiResponse of SegmentAssignmentListing</returns>
         
-        public ApiResponse< SegmentAssignmentListing > GetExternalcontactsContactJourneySegmentsWithHttpInfo (string contactId, bool? includeMerged = null, int? limit = null)
+        public ApiResponse< SegmentAssignmentListing > GetExternalcontactsContactJourneySegmentsWithHttpInfo (string contactId, bool? includeMerged = null, int? limit = null, List<string> expand = null, List<string> segmentIds = null)
         { 
             // verify the required parameter 'contactId' is set
             if (contactId == null)
@@ -10131,6 +10103,8 @@ namespace PureCloudPlatform.Client.V2.Api
             // Query params
             if (includeMerged != null) localVarQueryParams.Add(new Tuple<string, string>("includeMerged", this.Configuration.ApiClient.ParameterToString(includeMerged)));
             if (limit != null) localVarQueryParams.Add(new Tuple<string, string>("limit", this.Configuration.ApiClient.ParameterToString(limit)));
+            if (expand != null) expand.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expand", this.Configuration.ApiClient.ParameterToString(obj))); });
+            if (segmentIds != null) segmentIds.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("segmentIds", this.Configuration.ApiClient.ParameterToString(obj))); });
 
             // Header params
 
@@ -10178,11 +10152,13 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="contactId">ExternalContact ID</param>
         /// <param name="includeMerged">Indicates whether to return segment assignments from all external contacts in the merge-set of the given one. (optional)</param>
         /// <param name="limit">Number of entities to return. Default of 25, maximum of 500. (optional)</param>
+        /// <param name="expand">Expand the response with additional fields. (optional)</param>
+        /// <param name="segmentIds">IDs of segments to return. Maximum of 5 (optional)</param>
         /// <returns>Task of SegmentAssignmentListing</returns>
         
-        public async System.Threading.Tasks.Task<SegmentAssignmentListing> GetExternalcontactsContactJourneySegmentsAsync (string contactId, bool? includeMerged = null, int? limit = null)
+        public async System.Threading.Tasks.Task<SegmentAssignmentListing> GetExternalcontactsContactJourneySegmentsAsync (string contactId, bool? includeMerged = null, int? limit = null, List<string> expand = null, List<string> segmentIds = null)
         {
-             ApiResponse<SegmentAssignmentListing> localVarResponse = await GetExternalcontactsContactJourneySegmentsAsyncWithHttpInfo(contactId, includeMerged, limit);
+             ApiResponse<SegmentAssignmentListing> localVarResponse = await GetExternalcontactsContactJourneySegmentsAsyncWithHttpInfo(contactId, includeMerged, limit, expand, segmentIds);
              return localVarResponse.Data;
 
         }
@@ -10195,9 +10171,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="contactId">ExternalContact ID</param>
         /// <param name="includeMerged">Indicates whether to return segment assignments from all external contacts in the merge-set of the given one. (optional)</param>
         /// <param name="limit">Number of entities to return. Default of 25, maximum of 500. (optional)</param>
+        /// <param name="expand">Expand the response with additional fields. (optional)</param>
+        /// <param name="segmentIds">IDs of segments to return. Maximum of 5 (optional)</param>
         /// <returns>Task of ApiResponse (SegmentAssignmentListing)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<SegmentAssignmentListing>> GetExternalcontactsContactJourneySegmentsAsyncWithHttpInfo (string contactId, bool? includeMerged = null, int? limit = null)
+        public async System.Threading.Tasks.Task<ApiResponse<SegmentAssignmentListing>> GetExternalcontactsContactJourneySegmentsAsyncWithHttpInfo (string contactId, bool? includeMerged = null, int? limit = null, List<string> expand = null, List<string> segmentIds = null)
         { 
             // verify the required parameter 'contactId' is set
             if (contactId == null)
@@ -10240,6 +10218,8 @@ namespace PureCloudPlatform.Client.V2.Api
             // Query params
             if (includeMerged != null) localVarQueryParams.Add(new Tuple<string, string>("includeMerged", this.Configuration.ApiClient.ParameterToString(includeMerged)));
             if (limit != null) localVarQueryParams.Add(new Tuple<string, string>("limit", this.Configuration.ApiClient.ParameterToString(limit)));
+            if (expand != null) expand.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expand", this.Configuration.ApiClient.ParameterToString(obj))); });
+            if (segmentIds != null) segmentIds.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("segmentIds", this.Configuration.ApiClient.ParameterToString(obj))); });
 
             // Header params
 
@@ -11605,7 +11585,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ContactsExportListing</returns>
@@ -11621,7 +11601,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ApiResponse of ContactsExportListing</returns>
@@ -11709,7 +11689,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ContactsExportListing</returns>
@@ -11726,7 +11706,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ApiResponse (ContactsExportListing)</returns>
@@ -13643,7 +13623,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns a single cluster scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscan is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -13659,7 +13638,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns a single cluster scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscan is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -13749,7 +13727,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns a single cluster scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscan is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -13766,7 +13743,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns a single cluster scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscan is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -13858,7 +13834,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns a single cluster found by a scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscanCluster is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -13874,7 +13849,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns a single cluster found by a scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscanCluster is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -13967,7 +13941,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns a single cluster found by a scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscanCluster is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -13984,7 +13957,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns a single cluster found by a scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscanCluster is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -14080,7 +14052,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns a list of clusters found by a scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscanClusters is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -14099,7 +14070,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns a list of clusters found by a scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscanClusters is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -14195,7 +14165,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns a list of clusters found by a scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscanClusters is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -14215,7 +14184,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns a list of clusters found by a scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscanClusters is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -14313,7 +14281,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns the statistics about a single cluster scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscanStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -14328,7 +14295,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns the statistics about a single cluster scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscanStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -14416,7 +14382,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns the statistics about a single cluster scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscanStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -14432,7 +14397,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns the statistics about a single cluster scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscanStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -14522,7 +14486,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns a list of cluster scans 
         /// 
-        /// GetExternalcontactsGraphsClusterscans is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">Max number of records to return (must be between 1 and 100) (optional, default to 20)</param>
@@ -14539,7 +14502,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns a list of cluster scans 
         /// 
-        /// GetExternalcontactsGraphsClusterscans is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">Max number of records to return (must be between 1 and 100) (optional, default to 20)</param>
@@ -14628,7 +14590,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns a list of cluster scans 
         /// 
-        /// GetExternalcontactsGraphsClusterscans is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">Max number of records to return (must be between 1 and 100) (optional, default to 20)</param>
@@ -14646,7 +14607,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns a list of cluster scans 
         /// 
-        /// GetExternalcontactsGraphsClusterscans is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">Max number of records to return (must be between 1 and 100) (optional, default to 20)</param>
@@ -14736,28 +14696,26 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns the latest cluster scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscansLatest is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="expand">which fields, if any, to expand (optional)</param>
-        /// <returns>ClusterScan</returns>
+        /// <returns>LatestClusterScan</returns>
         
-        public ClusterScan GetExternalcontactsGraphsClusterscansLatest (List<string> expand = null)
+        public LatestClusterScan GetExternalcontactsGraphsClusterscansLatest (List<string> expand = null)
         {
-             ApiResponse<ClusterScan> localVarResponse = GetExternalcontactsGraphsClusterscansLatestWithHttpInfo(expand);
+             ApiResponse<LatestClusterScan> localVarResponse = GetExternalcontactsGraphsClusterscansLatestWithHttpInfo(expand);
              return localVarResponse.Data;
         }
 
         /// <summary>
         /// Returns the latest cluster scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscansLatest is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="expand">which fields, if any, to expand (optional)</param>
-        /// <returns>ApiResponse of ClusterScan</returns>
+        /// <returns>ApiResponse of LatestClusterScan</returns>
         
-        public ApiResponse< ClusterScan > GetExternalcontactsGraphsClusterscansLatestWithHttpInfo (List<string> expand = null)
+        public ApiResponse< LatestClusterScan > GetExternalcontactsGraphsClusterscansLatestWithHttpInfo (List<string> expand = null)
         { 
 
             var localVarPath = "/api/v2/externalcontacts/graphs/clusterscans/latest";
@@ -14825,9 +14783,9 @@ namespace PureCloudPlatform.Client.V2.Api
             else if (localVarStatusCode == 0)
                 throw new ApiException (localVarStatusCode, "Error calling GetExternalcontactsGraphsClusterscansLatest: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
 
-            return new ApiResponse<ClusterScan>(localVarStatusCode,
+            return new ApiResponse<LatestClusterScan>(localVarStatusCode,
                 localVarHeaders,
-                (ClusterScan) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(ClusterScan)),
+                (LatestClusterScan) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(LatestClusterScan)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -14836,15 +14794,14 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns the latest cluster scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscansLatest is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="expand">which fields, if any, to expand (optional)</param>
-        /// <returns>Task of ClusterScan</returns>
+        /// <returns>Task of LatestClusterScan</returns>
         
-        public async System.Threading.Tasks.Task<ClusterScan> GetExternalcontactsGraphsClusterscansLatestAsync (List<string> expand = null)
+        public async System.Threading.Tasks.Task<LatestClusterScan> GetExternalcontactsGraphsClusterscansLatestAsync (List<string> expand = null)
         {
-             ApiResponse<ClusterScan> localVarResponse = await GetExternalcontactsGraphsClusterscansLatestAsyncWithHttpInfo(expand);
+             ApiResponse<LatestClusterScan> localVarResponse = await GetExternalcontactsGraphsClusterscansLatestAsyncWithHttpInfo(expand);
              return localVarResponse.Data;
 
         }
@@ -14852,13 +14809,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns the latest cluster scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscansLatest is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="expand">which fields, if any, to expand (optional)</param>
-        /// <returns>Task of ApiResponse (ClusterScan)</returns>
+        /// <returns>Task of ApiResponse (LatestClusterScan)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<ClusterScan>> GetExternalcontactsGraphsClusterscansLatestAsyncWithHttpInfo (List<string> expand = null)
+        public async System.Threading.Tasks.Task<ApiResponse<LatestClusterScan>> GetExternalcontactsGraphsClusterscansLatestAsyncWithHttpInfo (List<string> expand = null)
         { 
 
             var localVarPath = "/api/v2/externalcontacts/graphs/clusterscans/latest";
@@ -14926,9 +14882,9 @@ namespace PureCloudPlatform.Client.V2.Api
             else if (localVarStatusCode == 0)
                 throw new ApiException (localVarStatusCode, "Error calling GetExternalcontactsGraphsClusterscansLatest: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
 
-            return new ApiResponse<ClusterScan>(localVarStatusCode,
+            return new ApiResponse<LatestClusterScan>(localVarStatusCode,
                 localVarHeaders,
-                (ClusterScan) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(ClusterScan)),
+                (LatestClusterScan) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(LatestClusterScan)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -14938,7 +14894,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns the statistics about the latest cluster scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscansLatestStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ClusterScanStatistics</returns>
@@ -14952,7 +14907,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns the statistics about the latest cluster scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscansLatestStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of ClusterScanStatistics</returns>
@@ -15035,7 +14989,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns the statistics about the latest cluster scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscansLatestStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ClusterScanStatistics</returns>
@@ -15050,7 +15003,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns the statistics about the latest cluster scan 
         /// 
-        /// GetExternalcontactsGraphsClusterscansLatestStatistics is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ApiResponse (ClusterScanStatistics)</returns>
@@ -15134,7 +15086,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns the org-wide settings for ExternalContact graph operations 
         /// 
-        /// GetExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>GraphSettings</returns>
@@ -15148,7 +15099,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns the org-wide settings for ExternalContact graph operations 
         /// 
-        /// GetExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of GraphSettings</returns>
@@ -15231,7 +15181,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns the org-wide settings for ExternalContact graph operations 
         /// 
-        /// GetExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of GraphSettings</returns>
@@ -15246,7 +15195,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Returns the org-wide settings for ExternalContact graph operations 
         /// 
-        /// GetExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ApiResponse (GraphSettings)</returns>
@@ -17216,7 +17164,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>NotesExportListing</returns>
@@ -17232,7 +17180,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ApiResponse of NotesExportListing</returns>
@@ -17320,7 +17268,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of NotesExportListing</returns>
@@ -17337,7 +17285,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ApiResponse (NotesExportListing)</returns>
@@ -19210,7 +19158,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>OrganizationsExportListing</returns>
@@ -19226,7 +19174,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ApiResponse of OrganizationsExportListing</returns>
@@ -19314,7 +19262,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of OrganizationsExportListing</returns>
@@ -19331,7 +19279,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ApiResponse (OrganizationsExportListing)</returns>
@@ -21245,7 +21193,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>RelationshipsExportListing</returns>
@@ -21261,7 +21209,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>ApiResponse of RelationshipsExportListing</returns>
@@ -21349,7 +21297,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of RelationshipsExportListing</returns>
@@ -21366,7 +21314,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="divisionIds">Division IDs of entities (optional)</param>
+        /// <param name="divisionIds">Division IDs of entities. If omitted or empty, the caller&#39;s divisions are used. * means the Unassigned division (optional)</param>
         /// <param name="after">The cursor that points to the end of the set of entities (optional)</param>
         /// <param name="pageSize">Number of entities to return (optional)</param>
         /// <returns>Task of ApiResponse (RelationshipsExportListing)</returns>
@@ -36483,7 +36431,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Merge a single cluster found by a scan 
         /// 
-        /// PutExternalcontactsGraphsClusterscanClusterMerge is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -36499,7 +36446,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Merge a single cluster found by a scan 
         /// 
-        /// PutExternalcontactsGraphsClusterscanClusterMerge is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -36592,7 +36538,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Merge a single cluster found by a scan 
         /// 
-        /// PutExternalcontactsGraphsClusterscanClusterMerge is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -36609,7 +36554,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Merge a single cluster found by a scan 
         /// 
-        /// PutExternalcontactsGraphsClusterscanClusterMerge is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scanId">Cluster scan ID</param>
@@ -36705,7 +36649,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Updates the org-wide settings for ExternalContact graph operations 
         /// 
-        /// PutExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">OrgConfiguration</param>
@@ -36720,7 +36663,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Updates the org-wide settings for ExternalContact graph operations 
         /// 
-        /// PutExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">OrgConfiguration</param>
@@ -36813,7 +36755,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Updates the org-wide settings for ExternalContact graph operations 
         /// 
-        /// PutExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">OrgConfiguration</param>
@@ -36829,7 +36770,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Updates the org-wide settings for ExternalContact graph operations 
         /// 
-        /// PutExternalcontactsGraphsSettings is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">OrgConfiguration</param>

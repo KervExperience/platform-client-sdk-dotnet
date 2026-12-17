@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.Suggestion
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -21,9 +22,10 @@
 | **KnowledgeArticle** | [**SuggestionKnowledgeArticle**](SuggestionKnowledgeArticle) | The suggested knowledge article that was provided as the suggestion. | [optional] |
 | **CannedResponse** | [**SuggestionCannedResponse**](SuggestionCannedResponse) | The suggested canned response that was provided as the suggestion. | [optional] |
 | **Script** | [**SuggestionScript**](SuggestionScript) | The suggested script that was provided as the suggestion. | [optional] |
+| **SuggestedKnowledgeAnswer** | [**SuggestionGeneratedKnowledgeAnswer**](SuggestionGeneratedKnowledgeAnswer) | The generated knowledge answer that was provided as the suggestion. | [optional] |
 | **ThirdPartySuggestion** | [**ThirdPartySuggestion**](ThirdPartySuggestion) | The third-party suggestion. | [optional] |
 | **SelfUri** | **string** | The URI for this object | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 275.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

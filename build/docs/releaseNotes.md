@@ -1,162 +1,196 @@
-Platform API version: 10857
+Platform API version: 11087
 
 
 
 
-# Major Changes (4 changes)
-
-**GET /api/v2/authorization/subjects/me** (1 change)
-
-* Parameter includeFullRoles was added
-
-**GET /api/v2/authorization/subjects/{subjectId}** (1 change)
-
-* Parameter includeFullRoles was added
-
-**Case** (1 change)
-
-* Property name was removed
-
-**ActivityPlanJobResponse** (1 change)
-
-* Enum value MaximizeOccurrence was removed from property type
+# Major Changes (0 changes)
 
 
-# Minor Changes (32 changes)
+# Minor Changes (60 changes)
 
-**ViewFilter** (1 change)
+**/api/v2/responsemanagement/libraries/divisionviews/query** (2 changes)
 
-* Enum value LinkedIn was added to property socialChannels
+* Path was added
+* Operation POST was added
 
-**ChecklistTransferConfig** (1 change)
+**/api/v2/telephony/calleridgroups/{callerIdGroupId}** (4 changes)
 
-* Model was added
+* Path was added
+* Operation GET was added
+* Operation PUT was added
+* Operation DELETE was added
 
-**SummaryTransferConfig** (1 change)
+**/api/v2/telephony/calleridgroups** (3 changes)
 
-* Model was added
+* Path was added
+* Operation GET was added
+* Operation POST was added
 
-**RoleSettings** (1 change)
+**/api/v2/telephony/calleridgroups/search** (2 changes)
 
-* Optional property genesysOrgPolicyBypass was added
+* Path was added
+* Operation POST was added
 
-**ConversationContentThumbnail** (1 change)
+**/api/v2/telephony/calleridgroups/effective/me** (2 changes)
 
-* Model was added
+* Path was added
+* Operation GET was added
 
-**MessageData** (1 change)
+**/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/{adjustmentId}** (1 change)
 
-* Enum value linkedin was added to property messengerType
+* Operation delete was added. Summary: Delete an adherence adjustment for the requested agent
 
-**SocialMediaMessageData** (1 change)
+**/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments** (2 changes)
 
-* Enum value linkedin was added to property messengerType
+* Path was added
+* Operation POST was added
 
-**OpenContentAttachment** (1 change)
+**/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/bulk** (1 change)
 
-* Optional property thumbnail was added
+* Operation delete was added. Summary: Delete adherence adjustments in bulk for a business unit
 
-**OpenContentThumbnail** (1 change)
+**AnalyticsSurvey** (1 change)
 
-* Model was added
+* Enum value Message was added to property surveyType
 
-**MessagingIntegration** (1 change)
+**ViewFilter** (2 changes)
 
-* Enum value linkedin was added to property messengerType
+* Enum value webchat was added to property journeyActionMapTypes
+* Enum value Message was added to property surveyTypes
 
-**ConversationThreadingWindowSetting** (1 change)
+**SelectedColumns** (1 change)
 
-* Enum value linkedin was added to property messengerType
+* Optional property columnWidth was added
 
-**WhatsAppEmbeddedSignupIntegrationActivationRequest** (1 change)
+**EventMessage** (5 changes)
 
-* name is no longer readonly
+* Enum value CAMPAIGN_WHATSAPP_DYNAMIC_MEDIA_REQUIRED was added to property code
+* Enum value CAMPAIGN_WHATSAPP_DYNAMIC_MEDIA_NOT_ALLOWED was added to property code
+* Enum value CAMPAIGN_WHATSAPP_INVALID_DYNAMIC_MEDIA_URL was added to property code
+* Enum value CAMPAIGN_WHATSAPP_INVALID_MEDIA was added to property code
+* Enum value OUTBOUND_BLENDING_QUEUE_LIMIT_EXCEEDED was added to property code
 
-**SuggestionContext** (1 change)
-
-* Optional property language was added
-
-**SummarySettingParticipantLabels** (1 change)
-
-* Optional property virtualAgent was added
-
-**CustomConversationAttributeOutput** (1 change)
+**KnowledgeSearchSetting** (1 change)
 
 * Model was added
 
-**CustomConversationAttributeUpdate** (1 change)
+**Survey** (1 change)
+
+* Enum value Message was added to property surveyType
+
+**CreateSurveyResponse** (1 change)
+
+* Enum value Message was added to property surveyType
+
+**CallerId** (1 change)
 
 * Model was added
 
-**GuideSessionTurnResponse** (1 change)
-
-* Optional property context was added
-
-**GuideSessionTurnResponseContext** (1 change)
+**CallerIdGroup** (1 change)
 
 * Model was added
 
-**CustomConversationAttributeInput** (1 change)
+**CallerIdGroupEntityListing** (1 change)
 
 * Model was added
 
-**GuideSessionMessage** (1 change)
+**CallerIdGroupsSearchResponse** (1 change)
 
 * Model was added
 
-**GuideSessionTurnRequest** (1 change)
-
-* Optional property context was added
-
-**GuideSessionTurnRequestContext** (1 change)
+**CallerIdGroupSearchCriteria** (1 change)
 
 * Model was added
 
-**TtsVoiceEntity** (2 changes)
+**CallerIdGroupSearchRequest** (1 change)
 
-* Enum value LongForm was added to property voiceType
-* Enum value Unknown was added to property voiceType
+* Model was added
 
-**Recipient** (1 change)
+**CallerIdOwnerDomainEntityRef** (1 change)
 
-* Enum value linkedin was added to property messengerType
+* Model was added
 
-**ActivityPlanJobResponse** (1 change)
+**OwnedCallerId** (1 change)
 
-* Enum value RunOccurrence was added to property type
+* Model was added
 
-**AlternativeShiftTradeResponse** (1 change)
+**OwnedCallerIdPagedEntityListing** (1 change)
 
-* Optional property reviewNote was added
+* Model was added
 
-**CreateAlternativeShiftTradeRequest** (1 change)
+**UpdateAdherenceAdjustmentAdminRequest** (1 change)
 
-* Optional property reviewNote was added
+* Optional property submitterNotes was added
 
-**AgentUpdateAlternativeShiftTradeRequest** (1 change)
+**AddAdherenceAdjustmentAdminRequest** (1 change)
 
-* Optional property reviewNote was added
+* Model was added
 
-**ShiftTradeInitiatingSideResponseItem** (1 change)
+**AgentQueryAdherenceAdjustmentsRequest** (1 change)
 
-* Optional property reviewNote was added
+* Optional property submitterIds was added
 
-**AddShiftTradeJobRequest** (1 change)
+**BuQueryAdherenceAdjustmentsRequest** (1 change)
 
-* Optional property reviewNote was added
+* Optional property submitterIds was added
 
-**UpdateShiftTradeJobRequest** (1 change)
+**BulkOpportunitiesError** (2 changes)
 
-* Optional property reviewNote was added
+* Enum value MealBreakBaselineChanged was added to property errorCode
+* Enum value ScheduleChangeRulesBlocked was added to property errorCode
+
+**AgentOpportunityEnrollmentResult** (4 changes)
+
+* Enum value MealBreakBaselineChanged was added to property systemMessageCode
+* Enum value ScheduleChangeRulesBlocked was added to property systemMessageCode
+* Optional property shiftActivityRuleEvaluation was added
+* Optional property scheduleChangeConstraintEvaluation was added
+
+**OpportunityScheduleChangeConstraintEvaluation** (1 change)
+
+* Model was added
+
+**OpportunityShiftActivityRuleEvaluation** (1 change)
+
+* Model was added
+
+**QueryOpportunityEnrollmentResult** (4 changes)
+
+* Enum value MealBreakBaselineChanged was added to property systemMessageCode
+* Enum value ScheduleChangeRulesBlocked was added to property systemMessageCode
+* Optional property shiftActivityRuleEvaluation was added
+* Optional property scheduleChangeConstraintEvaluation was added
+
+**OpportunityResult** (2 changes)
+
+* Enum value MealBreakBaselineChanged was added to property systemMessageCode
+* Enum value ScheduleChangeRulesBlocked was added to property systemMessageCode
+
+**OpportunityResultWithAgentIds** (2 changes)
+
+* Enum value MealBreakBaselineChanged was added to property systemMessageCode
+* Enum value ScheduleChangeRulesBlocked was added to property systemMessageCode
+
+**CreateJoinVideoResponse** (2 changes)
+
+* Optional property dateJoinCodeExpires was added
+* Optional property joinCodeExpiresInMs was added
 
 
-# Point Changes (3 changes)
+# Point Changes (4 changes)
 
-**PATCH /api/v2/conversations/messaging/integrations/whatsapp/embeddedsignup/{integrationId}** (1 change)
+**GET /api/v2/externalcontacts/contacts/exports** (1 change)
 
-* Description was changed
+* Description was changed for parameter divisionIds
 
-**GET /api/v2/orphanrecordings** (2 changes)
+**GET /api/v2/externalcontacts/notes/exports** (1 change)
 
-* Summary was changed
-* Description was changed for parameter hasConversation
+* Description was changed for parameter divisionIds
+
+**GET /api/v2/externalcontacts/organizations/exports** (1 change)
+
+* Description was changed for parameter divisionIds
+
+**GET /api/v2/externalcontacts/relationships/exports** (1 change)
+
+* Description was changed for parameter divisionIds

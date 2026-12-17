@@ -40,6 +40,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<Object> DeleteWorkforcemanagementAdherenceAdjustmentWithHttpInfo (string adjustmentId);
 
         /// <summary>
+        /// Delete an adherence adjustment for the requested agent
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId">The ID of the agent</param>
+        /// <param name="adjustmentId">The ID of the adherence adjustment</param>
+        /// <returns></returns>
+        
+        void DeleteWorkforcemanagementAgentAdherenceAdjustment (string agentId, string adjustmentId);
+
+        /// <summary>
+        /// Delete an adherence adjustment for the requested agent
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId">The ID of the agent</param>
+        /// <param name="adjustmentId">The ID of the adherence adjustment</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        
+        ApiResponse<Object> DeleteWorkforcemanagementAgentAdherenceAdjustmentWithHttpInfo (string agentId, string adjustmentId);
+
+        /// <summary>
         /// Delete business unit
         /// </summary>
         /// <remarks>
@@ -88,6 +114,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of Object(void)</returns>
         
         ApiResponse<Object> DeleteWorkforcemanagementBusinessunitActivitycodeWithHttpInfo (string businessUnitId, string activityCodeId);
+
+        /// <summary>
+        /// Delete adherence adjustments in bulk for a business unit
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="adjustmentIds">The IDs of the adherence adjustments to delete</param>
+        /// <returns></returns>
+        
+        void DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk (string businessUnitId, List<string> adjustmentIds);
+
+        /// <summary>
+        /// Delete adherence adjustments in bulk for a business unit
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="adjustmentIds">The IDs of the adherence adjustments to delete</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        
+        ApiResponse<Object> DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulkWithHttpInfo (string businessUnitId, List<string> adjustmentIds);
 
         /// <summary>
         /// Delete an adherence adjustment reason code for a business unit
@@ -1232,6 +1284,64 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<ActivityPlanJobResponse> GetWorkforcemanagementBusinessunitActivityplanJobsWithHttpInfo (string businessUnitId, string activityPlanId);
 
         /// <summary>
+        /// Get a specific occurrence for the activity plan
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <returns>ActivityPlanOccurrenceResponse</returns>
+        
+        ActivityPlanOccurrenceResponse GetWorkforcemanagementBusinessunitActivityplanOccurrence (string businessUnitId, string activityPlanId, string occurrenceId);
+
+        /// <summary>
+        /// Get a specific occurrence for the activity plan
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <returns>ApiResponse of ActivityPlanOccurrenceResponse</returns>
+        
+        ApiResponse<ActivityPlanOccurrenceResponse> GetWorkforcemanagementBusinessunitActivityplanOccurrenceWithHttpInfo (string businessUnitId, string activityPlanId, string occurrenceId);
+
+        /// <summary>
+        /// Gets an occurrence deletion job
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <param name="jobId">The ID of the activity plan occurrence deletion job</param>
+        /// <returns>ActivityPlanJobResponse</returns>
+        
+        ActivityPlanJobResponse GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob (string businessUnitId, string activityPlanId, string occurrenceId, string jobId);
+
+        /// <summary>
+        /// Gets an occurrence deletion job
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <param name="jobId">The ID of the activity plan occurrence deletion job</param>
+        /// <returns>ApiResponse of ActivityPlanJobResponse</returns>
+        
+        ApiResponse<ActivityPlanJobResponse> GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobWithHttpInfo (string businessUnitId, string activityPlanId, string occurrenceId, string jobId);
+
+        /// <summary>
         /// Gets a session users deletion job
         /// </summary>
         /// <remarks>
@@ -1292,6 +1402,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of ActivityPlanJobResponse</returns>
         
         ApiResponse<ActivityPlanJobResponse> GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJobWithHttpInfo (string businessUnitId, string activityPlanId, string occurrenceId, string jobId);
+
+        /// <summary>
+        /// Get all occurrences for an activity plan
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <returns>ActivityPlanOccurrenceListing</returns>
+        
+        ActivityPlanOccurrenceListing GetWorkforcemanagementBusinessunitActivityplanOccurrences (string businessUnitId, string activityPlanId);
+
+        /// <summary>
+        /// Get all occurrences for an activity plan
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <returns>ApiResponse of ActivityPlanOccurrenceListing</returns>
+        
+        ApiResponse<ActivityPlanOccurrenceListing> GetWorkforcemanagementBusinessunitActivityplanOccurrencesWithHttpInfo (string businessUnitId, string activityPlanId);
 
         /// <summary>
         /// Gets an occurrences deletion job
@@ -3790,6 +3926,30 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<DecisionMetricsResponse> GetWorkforcemanagementManagementunitDecisionmetricsWithHttpInfo (string managementUnitId);
 
         /// <summary>
+        /// Get admin self-scheduling settings for a management unit
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit</param>
+        /// <returns>SelfScheduleManagementUnitSettings</returns>
+        
+        SelfScheduleManagementUnitSettings GetWorkforcemanagementManagementunitSelfscheduleSettings (string managementUnitId);
+
+        /// <summary>
+        /// Get admin self-scheduling settings for a management unit
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit</param>
+        /// <returns>ApiResponse of SelfScheduleManagementUnitSettings</returns>
+        
+        ApiResponse<SelfScheduleManagementUnitSettings> GetWorkforcemanagementManagementunitSelfscheduleSettingsWithHttpInfo (string managementUnitId);
+
+        /// <summary>
         /// Gets a summary of all shift trades in the matched state
         /// </summary>
         /// <remarks>
@@ -4229,9 +4389,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="managementUnitId">The ID of the management unit, or &#39;mine&#39; for the management unit of the logged-in user.</param>
         /// <param name="expand">Include to access additional data on the work plans (optional)</param>
         /// <param name="exclude">Exclude specific data on the work plans from the response (optional)</param>
+        /// <param name="forceDownloadService">Force the result of this operation to be sent via download service. For testing/app development purposes (optional)</param>
         /// <returns>WorkPlanListResponse</returns>
         
-        WorkPlanListResponse GetWorkforcemanagementManagementunitWorkplans (string managementUnitId, List<string> expand = null, List<string> exclude = null);
+        WorkPlanListResponse GetWorkforcemanagementManagementunitWorkplans (string managementUnitId, List<string> expand = null, List<string> exclude = null, bool? forceDownloadService = null);
 
         /// <summary>
         /// Get work plans
@@ -4243,9 +4404,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="managementUnitId">The ID of the management unit, or &#39;mine&#39; for the management unit of the logged-in user.</param>
         /// <param name="expand">Include to access additional data on the work plans (optional)</param>
         /// <param name="exclude">Exclude specific data on the work plans from the response (optional)</param>
+        /// <param name="forceDownloadService">Force the result of this operation to be sent via download service. For testing/app development purposes (optional)</param>
         /// <returns>ApiResponse of WorkPlanListResponse</returns>
         
-        ApiResponse<WorkPlanListResponse> GetWorkforcemanagementManagementunitWorkplansWithHttpInfo (string managementUnitId, List<string> expand = null, List<string> exclude = null);
+        ApiResponse<WorkPlanListResponse> GetWorkforcemanagementManagementunitWorkplansWithHttpInfo (string managementUnitId, List<string> expand = null, List<string> exclude = null, bool? forceDownloadService = null);
 
         /// <summary>
         /// Get management units
@@ -4442,6 +4604,122 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of BusinessUnitSchedulingPreferencesSettingsResponse</returns>
         
         ApiResponse<BusinessUnitSchedulingPreferencesSettingsResponse> GetWorkforcemanagementSchedulingpreferencesSettingsWithHttpInfo ();
+
+        /// <summary>
+        /// Lookup a single agent activity move based on its identifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="activityMoveId">The ID of the activity move</param>
+        /// <returns>SelfScheduleActivityMoveListItem</returns>
+        
+        SelfScheduleActivityMoveListItem GetWorkforcemanagementSelfscheduleActivitymove (string activityMoveId);
+
+        /// <summary>
+        /// Lookup a single agent activity move based on its identifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="activityMoveId">The ID of the activity move</param>
+        /// <returns>ApiResponse of SelfScheduleActivityMoveListItem</returns>
+        
+        ApiResponse<SelfScheduleActivityMoveListItem> GetWorkforcemanagementSelfscheduleActivitymoveWithHttpInfo (string activityMoveId);
+
+        /// <summary>
+        /// View result of create self-schedule activity move operation. Only the user who started the operation can query the status
+        /// </summary>
+        /// <remarks>
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The ID of the job</param>
+        /// <returns>SelfScheduleJob</returns>
+        
+        SelfScheduleJob GetWorkforcemanagementSelfscheduleJob (string jobId);
+
+        /// <summary>
+        /// View result of create self-schedule activity move operation. Only the user who started the operation can query the status
+        /// </summary>
+        /// <remarks>
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The ID of the job</param>
+        /// <returns>ApiResponse of SelfScheduleJob</returns>
+        
+        ApiResponse<SelfScheduleJob> GetWorkforcemanagementSelfscheduleJobWithHttpInfo (string jobId);
+
+        /// <summary>
+        /// View result of self-schedule search for best time for offer operation. Only the user who started the operation can query the status
+        /// </summary>
+        /// <remarks>
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The ID of the offer job</param>
+        /// <returns>SelfScheduleOffersJob</returns>
+        
+        SelfScheduleOffersJob GetWorkforcemanagementSelfscheduleOffersJob (string jobId);
+
+        /// <summary>
+        /// View result of self-schedule search for best time for offer operation. Only the user who started the operation can query the status
+        /// </summary>
+        /// <remarks>
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The ID of the offer job</param>
+        /// <returns>ApiResponse of SelfScheduleOffersJob</returns>
+        
+        ApiResponse<SelfScheduleOffersJob> GetWorkforcemanagementSelfscheduleOffersJobWithHttpInfo (string jobId);
+
+        /// <summary>
+        /// Query self-schedule activity moves for agent
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>SelfScheduleQuery</returns>
+        
+        SelfScheduleQuery GetWorkforcemanagementSelfscheduleQuery ();
+
+        /// <summary>
+        /// Query self-schedule activity moves for agent
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of SelfScheduleQuery</returns>
+        
+        ApiResponse<SelfScheduleQuery> GetWorkforcemanagementSelfscheduleQueryWithHttpInfo ();
+
+        /// <summary>
+        /// Agent gets the self-schedule management unit settings.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>SelfScheduleAgentManagementUnitSettings</returns>
+        
+        SelfScheduleAgentManagementUnitSettings GetWorkforcemanagementSelfscheduleSettings ();
+
+        /// <summary>
+        /// Agent gets the self-schedule management unit settings.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of SelfScheduleAgentManagementUnitSettings</returns>
+        
+        ApiResponse<SelfScheduleAgentManagementUnitSettings> GetWorkforcemanagementSelfscheduleSettingsWithHttpInfo ();
 
         /// <summary>
         /// Gets all of my shift trades
@@ -4732,6 +5010,30 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of TimeOffRequestList</returns>
         
         ApiResponse<TimeOffRequestList> GetWorkforcemanagementTimeoffrequestsWithHttpInfo ();
+
+        /// <summary>
+        /// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status
+        /// </summary>
+        /// <remarks>
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <returns>EvaluateTimeOffResponse</returns>
+        
+        EvaluateTimeOffResponse GetWorkforcemanagementTimeoffrequestsEvaluateJob (string jobId);
+
+        /// <summary>
+        /// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status
+        /// </summary>
+        /// <remarks>
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <returns>ApiResponse of EvaluateTimeOffResponse</returns>
+        
+        ApiResponse<EvaluateTimeOffResponse> GetWorkforcemanagementTimeoffrequestsEvaluateJobWithHttpInfo (string jobId);
 
         /// <summary>
         /// Get availability management unit&#39;s settings for agent
@@ -5804,6 +6106,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<UpdateMuAgentWorkPlansBatchResponse> PatchWorkforcemanagementManagementunitAgentsWorkplansBulkWithHttpInfo (string managementUnitId, UpdateMuAgentWorkPlansBatchRequest body);
 
         /// <summary>
+        /// Update admin self-scheduling settings for a management unit
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit</param>
+        /// <param name="body">body</param>
+        /// <returns>SelfScheduleManagementUnitSettings</returns>
+        
+        SelfScheduleManagementUnitSettings PatchWorkforcemanagementManagementunitSelfscheduleSettings (string managementUnitId, SelfScheduleManagementUnitSettingsRequest body);
+
+        /// <summary>
+        /// Update admin self-scheduling settings for a management unit
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit</param>
+        /// <param name="body">body</param>
+        /// <returns>ApiResponse of SelfScheduleManagementUnitSettings</returns>
+        
+        ApiResponse<SelfScheduleManagementUnitSettings> PatchWorkforcemanagementManagementunitSelfscheduleSettingsWithHttpInfo (string managementUnitId, SelfScheduleManagementUnitSettingsRequest body);
+
+        /// <summary>
         /// Updates a time off limit object.
         /// </summary>
         /// <remarks>
@@ -6086,6 +6414,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<TimeOffRequestResponse> PatchWorkforcemanagementTimeoffrequestWithHttpInfo (string timeOffRequestId, AgentTimeOffRequestPatch body);
 
         /// <summary>
+        /// Update status of time-off request evaluation job operation
+        /// </summary>
+        /// <remarks>
+        /// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <param name="body">The request body</param>
+        /// <returns>EvaluateTimeOffJobResponse</returns>
+        
+        EvaluateTimeOffJobResponse PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus (string jobId, UpdateEvaluateTimeOffJobStatus body);
+
+        /// <summary>
+        /// Update status of time-off request evaluation job operation
+        /// </summary>
+        /// <remarks>
+        /// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <param name="body">The request body</param>
+        /// <returns>ApiResponse of EvaluateTimeOffJobResponse</returns>
+        
+        ApiResponse<EvaluateTimeOffJobResponse> PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusWithHttpInfo (string jobId, UpdateEvaluateTimeOffJobStatus body);
+
+        /// <summary>
         /// Update agent unavailable times
         /// </summary>
         /// <remarks>
@@ -6314,6 +6668,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of WfmHistoricalAdherenceBulkResponse</returns>
         
         ApiResponse<WfmHistoricalAdherenceBulkResponse> PostWorkforcemanagementAdherenceHistoricalBulkWithHttpInfo (WfmHistoricalAdherenceBulkQuery body);
+
+        /// <summary>
+        /// Submit an adherence adjustment on behalf of the requested agent
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId">The ID of the agent</param>
+        /// <param name="body">body</param>
+        /// <returns>AdherenceAdjustment</returns>
+        
+        AdherenceAdjustment PostWorkforcemanagementAgentAdherenceAdjustments (string agentId, AddAdherenceAdjustmentAdminRequest body);
+
+        /// <summary>
+        /// Submit an adherence adjustment on behalf of the requested agent
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId">The ID of the agent</param>
+        /// <param name="body">body</param>
+        /// <returns>ApiResponse of AdherenceAdjustment</returns>
+        
+        ApiResponse<AdherenceAdjustment> PostWorkforcemanagementAgentAdherenceAdjustmentsWithHttpInfo (string agentId, AddAdherenceAdjustmentAdminRequest body);
 
         /// <summary>
         /// Query adherence adjustments for the requested agent
@@ -6667,9 +7047,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">body</param>
+        /// <param name="expand">Include to access additional data on the agent schedules (optional)</param>
         /// <returns>BuCurrentAgentScheduleSearchResponse</returns>
         
-        BuCurrentAgentScheduleSearchResponse PostWorkforcemanagementAgentschedulesMine (BuGetCurrentAgentScheduleRequest body);
+        BuCurrentAgentScheduleSearchResponse PostWorkforcemanagementAgentschedulesMine (BuGetCurrentAgentScheduleRequest body, List<string> expand = null);
 
         /// <summary>
         /// Get published schedule for the current user
@@ -6679,9 +7060,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">body</param>
+        /// <param name="expand">Include to access additional data on the agent schedules (optional)</param>
         /// <returns>ApiResponse of BuCurrentAgentScheduleSearchResponse</returns>
         
-        ApiResponse<BuCurrentAgentScheduleSearchResponse> PostWorkforcemanagementAgentschedulesMineWithHttpInfo (BuGetCurrentAgentScheduleRequest body);
+        ApiResponse<BuCurrentAgentScheduleSearchResponse> PostWorkforcemanagementAgentschedulesMineWithHttpInfo (BuGetCurrentAgentScheduleRequest body, List<string> expand = null);
 
         /// <summary>
         /// Request a list of alternative shift offers for a given schedule
@@ -6806,6 +7188,34 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of ActivityPlanJobResponse</returns>
         
         ApiResponse<ActivityPlanJobResponse> PostWorkforcemanagementBusinessunitActivityplanDeletionsJobsWithHttpInfo (string businessUnitId, string activityPlanId);
+
+        /// <summary>
+        /// Delete an occurrence for the activity plan
+        /// </summary>
+        /// <remarks>
+        /// Triggers a job to delete an occurrence of the activity plan. The activity plan cannot be updated until the job completes
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <returns>ActivityPlanJobResponse</returns>
+        
+        ActivityPlanJobResponse PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs (string businessUnitId, string activityPlanId, string occurrenceId);
+
+        /// <summary>
+        /// Delete an occurrence for the activity plan
+        /// </summary>
+        /// <remarks>
+        /// Triggers a job to delete an occurrence of the activity plan. The activity plan cannot be updated until the job completes
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <returns>ApiResponse of ActivityPlanJobResponse</returns>
+        
+        ApiResponse<ActivityPlanJobResponse> PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobsWithHttpInfo (string businessUnitId, string activityPlanId, string occurrenceId);
 
         /// <summary>
         /// Triggers a job to delete users from a session in the activity plan occurrence
@@ -7336,6 +7746,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of Object(void)</returns>
         
         ApiResponse<Object> PostWorkforcemanagementBusinessunitCapacityplansBulkRemoveWithHttpInfo (string businessUnitId, CapacityPlanDeleteRequest body);
+
+        /// <summary>
+        /// Creates signed upload URLs for importing hourly and daily forecasts for a capacity plan
+        /// </summary>
+        /// <remarks>
+        /// Returns two upload URLs, one for the hourly forecast and one for the daily forecast. Once both uploads are complete, call POST /capacityplans (new capacity plan) or PATCH /capacityplans/{capacityPlanId} (existing capacity plan) or POST /capacityplans/{capacityPlanId}/copy (copy capacity plan) with both upload keys in importedForecast
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="body">body</param>
+        /// <returns>CapacityPlanForecastImportUploadResponse</returns>
+        
+        CapacityPlanForecastImportUploadResponse PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls (string businessUnitId, CapacityPlanForecastImportUploadRequest body);
+
+        /// <summary>
+        /// Creates signed upload URLs for importing hourly and daily forecasts for a capacity plan
+        /// </summary>
+        /// <remarks>
+        /// Returns two upload URLs, one for the hourly forecast and one for the daily forecast. Once both uploads are complete, call POST /capacityplans (new capacity plan) or PATCH /capacityplans/{capacityPlanId} (existing capacity plan) or POST /capacityplans/{capacityPlanId}/copy (copy capacity plan) with both upload keys in importedForecast
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="body">body</param>
+        /// <returns>ApiResponse of CapacityPlanForecastImportUploadResponse</returns>
+        
+        ApiResponse<CapacityPlanForecastImportUploadResponse> PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurlsWithHttpInfo (string businessUnitId, CapacityPlanForecastImportUploadRequest body);
 
         /// <summary>
         /// Initiates the decision metrics update process
@@ -9254,6 +9690,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<TimeOffRequestList> PostWorkforcemanagementManagementunitTimeoffrequestsWithHttpInfo (string managementUnitId, CreateAdminTimeOffRequest body);
 
         /// <summary>
+        /// Evaluate a list of time-off requests for auto-approval
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit.</param>
+        /// <param name="body">body</param>
+        /// <returns>EvaluateTimeOffJobResponse</returns>
+        
+        EvaluateTimeOffJobResponse PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs (string managementUnitId, EvaluateTimeOffRequest body);
+
+        /// <summary>
+        /// Evaluate a list of time-off requests for auto-approval
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit.</param>
+        /// <param name="body">body</param>
+        /// <returns>ApiResponse of EvaluateTimeOffJobResponse</returns>
+        
+        ApiResponse<EvaluateTimeOffJobResponse> PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsWithHttpInfo (string managementUnitId, EvaluateTimeOffRequest body);
+
+        /// <summary>
         /// Retrieves integration statuses for a list of time off requests
         /// </summary>
         /// <remarks>
@@ -9776,6 +10238,54 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<AgentSchedulingPreferenceListing> PostWorkforcemanagementSchedulingpreferencesQueryWithHttpInfo (QueryAgentSchedulingPreferencesRequest body);
 
         /// <summary>
+        /// Agent starts an async job to edit a shift request by updating the start time of one or more activities.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The request body</param>
+        /// <returns>SelfScheduleJob</returns>
+        
+        SelfScheduleJob PostWorkforcemanagementSelfscheduleJobs (SelfScheduleJobRequest body);
+
+        /// <summary>
+        /// Agent starts an async job to edit a shift request by updating the start time of one or more activities.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The request body</param>
+        /// <returns>ApiResponse of SelfScheduleJob</returns>
+        
+        ApiResponse<SelfScheduleJob> PostWorkforcemanagementSelfscheduleJobsWithHttpInfo (SelfScheduleJobRequest body);
+
+        /// <summary>
+        /// Agent starts async job to search for best time for offers
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The request body</param>
+        /// <returns>SelfScheduleOffersJob</returns>
+        
+        SelfScheduleOffersJob PostWorkforcemanagementSelfscheduleOffersJobs (SelfScheduleOffersJobRequest body);
+
+        /// <summary>
+        /// Agent starts async job to search for best time for offers
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The request body</param>
+        /// <returns>ApiResponse of SelfScheduleOffersJob</returns>
+        
+        ApiResponse<SelfScheduleOffersJob> PostWorkforcemanagementSelfscheduleOffersJobsWithHttpInfo (SelfScheduleOffersJobRequest body);
+
+        /// <summary>
         /// Updates a shift trade. This route can only be called by the initiating user
         /// </summary>
         /// <remarks>
@@ -10296,6 +10806,32 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<Object>> DeleteWorkforcemanagementAdherenceAdjustmentAsyncWithHttpInfo (string adjustmentId);
 
         /// <summary>
+        /// Delete an adherence adjustment for the requested agent
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId">The ID of the agent</param>
+        /// <param name="adjustmentId">The ID of the adherence adjustment</param>
+        /// <returns>Task of void</returns>
+        
+        System.Threading.Tasks.Task DeleteWorkforcemanagementAgentAdherenceAdjustmentAsync (string agentId, string adjustmentId);
+
+        /// <summary>
+        /// Delete an adherence adjustment for the requested agent
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId">The ID of the agent</param>
+        /// <param name="adjustmentId">The ID of the adherence adjustment</param>
+        /// <returns>Task of ApiResponse</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteWorkforcemanagementAgentAdherenceAdjustmentAsyncWithHttpInfo (string agentId, string adjustmentId);
+
+        /// <summary>
         /// Delete business unit
         /// </summary>
         /// <remarks>
@@ -10344,6 +10880,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse</returns>
         
         System.Threading.Tasks.Task<ApiResponse<Object>> DeleteWorkforcemanagementBusinessunitActivitycodeAsyncWithHttpInfo (string businessUnitId, string activityCodeId);
+
+        /// <summary>
+        /// Delete adherence adjustments in bulk for a business unit
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="adjustmentIds">The IDs of the adherence adjustments to delete</param>
+        /// <returns>Task of void</returns>
+        
+        System.Threading.Tasks.Task DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulkAsync (string businessUnitId, List<string> adjustmentIds);
+
+        /// <summary>
+        /// Delete adherence adjustments in bulk for a business unit
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="adjustmentIds">The IDs of the adherence adjustments to delete</param>
+        /// <returns>Task of ApiResponse</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulkAsyncWithHttpInfo (string businessUnitId, List<string> adjustmentIds);
 
         /// <summary>
         /// Delete an adherence adjustment reason code for a business unit
@@ -11488,6 +12050,64 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<ActivityPlanJobResponse>> GetWorkforcemanagementBusinessunitActivityplanJobsAsyncWithHttpInfo (string businessUnitId, string activityPlanId);
 
         /// <summary>
+        /// Get a specific occurrence for the activity plan
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <returns>Task of ActivityPlanOccurrenceResponse</returns>
+        
+        System.Threading.Tasks.Task<ActivityPlanOccurrenceResponse> GetWorkforcemanagementBusinessunitActivityplanOccurrenceAsync (string businessUnitId, string activityPlanId, string occurrenceId);
+
+        /// <summary>
+        /// Get a specific occurrence for the activity plan
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <returns>Task of ApiResponse (ActivityPlanOccurrenceResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<ActivityPlanOccurrenceResponse>> GetWorkforcemanagementBusinessunitActivityplanOccurrenceAsyncWithHttpInfo (string businessUnitId, string activityPlanId, string occurrenceId);
+
+        /// <summary>
+        /// Gets an occurrence deletion job
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <param name="jobId">The ID of the activity plan occurrence deletion job</param>
+        /// <returns>Task of ActivityPlanJobResponse</returns>
+        
+        System.Threading.Tasks.Task<ActivityPlanJobResponse> GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobAsync (string businessUnitId, string activityPlanId, string occurrenceId, string jobId);
+
+        /// <summary>
+        /// Gets an occurrence deletion job
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <param name="jobId">The ID of the activity plan occurrence deletion job</param>
+        /// <returns>Task of ApiResponse (ActivityPlanJobResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<ActivityPlanJobResponse>> GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobAsyncWithHttpInfo (string businessUnitId, string activityPlanId, string occurrenceId, string jobId);
+
+        /// <summary>
         /// Gets a session users deletion job
         /// </summary>
         /// <remarks>
@@ -11548,6 +12168,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (ActivityPlanJobResponse)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<ActivityPlanJobResponse>> GetWorkforcemanagementBusinessunitActivityplanOccurrenceSessionsDeletionsJobAsyncWithHttpInfo (string businessUnitId, string activityPlanId, string occurrenceId, string jobId);
+
+        /// <summary>
+        /// Get all occurrences for an activity plan
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <returns>Task of ActivityPlanOccurrenceListing</returns>
+        
+        System.Threading.Tasks.Task<ActivityPlanOccurrenceListing> GetWorkforcemanagementBusinessunitActivityplanOccurrencesAsync (string businessUnitId, string activityPlanId);
+
+        /// <summary>
+        /// Get all occurrences for an activity plan
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <returns>Task of ApiResponse (ActivityPlanOccurrenceListing)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<ActivityPlanOccurrenceListing>> GetWorkforcemanagementBusinessunitActivityplanOccurrencesAsyncWithHttpInfo (string businessUnitId, string activityPlanId);
 
         /// <summary>
         /// Gets an occurrences deletion job
@@ -14046,6 +14692,30 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<DecisionMetricsResponse>> GetWorkforcemanagementManagementunitDecisionmetricsAsyncWithHttpInfo (string managementUnitId);
 
         /// <summary>
+        /// Get admin self-scheduling settings for a management unit
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit</param>
+        /// <returns>Task of SelfScheduleManagementUnitSettings</returns>
+        
+        System.Threading.Tasks.Task<SelfScheduleManagementUnitSettings> GetWorkforcemanagementManagementunitSelfscheduleSettingsAsync (string managementUnitId);
+
+        /// <summary>
+        /// Get admin self-scheduling settings for a management unit
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit</param>
+        /// <returns>Task of ApiResponse (SelfScheduleManagementUnitSettings)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<SelfScheduleManagementUnitSettings>> GetWorkforcemanagementManagementunitSelfscheduleSettingsAsyncWithHttpInfo (string managementUnitId);
+
+        /// <summary>
         /// Gets a summary of all shift trades in the matched state
         /// </summary>
         /// <remarks>
@@ -14485,9 +15155,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="managementUnitId">The ID of the management unit, or &#39;mine&#39; for the management unit of the logged-in user.</param>
         /// <param name="expand">Include to access additional data on the work plans (optional)</param>
         /// <param name="exclude">Exclude specific data on the work plans from the response (optional)</param>
+        /// <param name="forceDownloadService">Force the result of this operation to be sent via download service. For testing/app development purposes (optional)</param>
         /// <returns>Task of WorkPlanListResponse</returns>
         
-        System.Threading.Tasks.Task<WorkPlanListResponse> GetWorkforcemanagementManagementunitWorkplansAsync (string managementUnitId, List<string> expand = null, List<string> exclude = null);
+        System.Threading.Tasks.Task<WorkPlanListResponse> GetWorkforcemanagementManagementunitWorkplansAsync (string managementUnitId, List<string> expand = null, List<string> exclude = null, bool? forceDownloadService = null);
 
         /// <summary>
         /// Get work plans
@@ -14499,9 +15170,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="managementUnitId">The ID of the management unit, or &#39;mine&#39; for the management unit of the logged-in user.</param>
         /// <param name="expand">Include to access additional data on the work plans (optional)</param>
         /// <param name="exclude">Exclude specific data on the work plans from the response (optional)</param>
+        /// <param name="forceDownloadService">Force the result of this operation to be sent via download service. For testing/app development purposes (optional)</param>
         /// <returns>Task of ApiResponse (WorkPlanListResponse)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<WorkPlanListResponse>> GetWorkforcemanagementManagementunitWorkplansAsyncWithHttpInfo (string managementUnitId, List<string> expand = null, List<string> exclude = null);
+        System.Threading.Tasks.Task<ApiResponse<WorkPlanListResponse>> GetWorkforcemanagementManagementunitWorkplansAsyncWithHttpInfo (string managementUnitId, List<string> expand = null, List<string> exclude = null, bool? forceDownloadService = null);
 
         /// <summary>
         /// Get management units
@@ -14698,6 +15370,122 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (BusinessUnitSchedulingPreferencesSettingsResponse)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<BusinessUnitSchedulingPreferencesSettingsResponse>> GetWorkforcemanagementSchedulingpreferencesSettingsAsyncWithHttpInfo ();
+
+        /// <summary>
+        /// Lookup a single agent activity move based on its identifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="activityMoveId">The ID of the activity move</param>
+        /// <returns>Task of SelfScheduleActivityMoveListItem</returns>
+        
+        System.Threading.Tasks.Task<SelfScheduleActivityMoveListItem> GetWorkforcemanagementSelfscheduleActivitymoveAsync (string activityMoveId);
+
+        /// <summary>
+        /// Lookup a single agent activity move based on its identifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="activityMoveId">The ID of the activity move</param>
+        /// <returns>Task of ApiResponse (SelfScheduleActivityMoveListItem)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<SelfScheduleActivityMoveListItem>> GetWorkforcemanagementSelfscheduleActivitymoveAsyncWithHttpInfo (string activityMoveId);
+
+        /// <summary>
+        /// View result of create self-schedule activity move operation. Only the user who started the operation can query the status
+        /// </summary>
+        /// <remarks>
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The ID of the job</param>
+        /// <returns>Task of SelfScheduleJob</returns>
+        
+        System.Threading.Tasks.Task<SelfScheduleJob> GetWorkforcemanagementSelfscheduleJobAsync (string jobId);
+
+        /// <summary>
+        /// View result of create self-schedule activity move operation. Only the user who started the operation can query the status
+        /// </summary>
+        /// <remarks>
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The ID of the job</param>
+        /// <returns>Task of ApiResponse (SelfScheduleJob)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<SelfScheduleJob>> GetWorkforcemanagementSelfscheduleJobAsyncWithHttpInfo (string jobId);
+
+        /// <summary>
+        /// View result of self-schedule search for best time for offer operation. Only the user who started the operation can query the status
+        /// </summary>
+        /// <remarks>
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The ID of the offer job</param>
+        /// <returns>Task of SelfScheduleOffersJob</returns>
+        
+        System.Threading.Tasks.Task<SelfScheduleOffersJob> GetWorkforcemanagementSelfscheduleOffersJobAsync (string jobId);
+
+        /// <summary>
+        /// View result of self-schedule search for best time for offer operation. Only the user who started the operation can query the status
+        /// </summary>
+        /// <remarks>
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The ID of the offer job</param>
+        /// <returns>Task of ApiResponse (SelfScheduleOffersJob)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<SelfScheduleOffersJob>> GetWorkforcemanagementSelfscheduleOffersJobAsyncWithHttpInfo (string jobId);
+
+        /// <summary>
+        /// Query self-schedule activity moves for agent
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of SelfScheduleQuery</returns>
+        
+        System.Threading.Tasks.Task<SelfScheduleQuery> GetWorkforcemanagementSelfscheduleQueryAsync ();
+
+        /// <summary>
+        /// Query self-schedule activity moves for agent
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of ApiResponse (SelfScheduleQuery)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<SelfScheduleQuery>> GetWorkforcemanagementSelfscheduleQueryAsyncWithHttpInfo ();
+
+        /// <summary>
+        /// Agent gets the self-schedule management unit settings.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of SelfScheduleAgentManagementUnitSettings</returns>
+        
+        System.Threading.Tasks.Task<SelfScheduleAgentManagementUnitSettings> GetWorkforcemanagementSelfscheduleSettingsAsync ();
+
+        /// <summary>
+        /// Agent gets the self-schedule management unit settings.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of ApiResponse (SelfScheduleAgentManagementUnitSettings)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<SelfScheduleAgentManagementUnitSettings>> GetWorkforcemanagementSelfscheduleSettingsAsyncWithHttpInfo ();
 
         /// <summary>
         /// Gets all of my shift trades
@@ -14988,6 +15776,30 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (TimeOffRequestList)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<TimeOffRequestList>> GetWorkforcemanagementTimeoffrequestsAsyncWithHttpInfo ();
+
+        /// <summary>
+        /// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status
+        /// </summary>
+        /// <remarks>
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <returns>Task of EvaluateTimeOffResponse</returns>
+        
+        System.Threading.Tasks.Task<EvaluateTimeOffResponse> GetWorkforcemanagementTimeoffrequestsEvaluateJobAsync (string jobId);
+
+        /// <summary>
+        /// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status
+        /// </summary>
+        /// <remarks>
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <returns>Task of ApiResponse (EvaluateTimeOffResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<EvaluateTimeOffResponse>> GetWorkforcemanagementTimeoffrequestsEvaluateJobAsyncWithHttpInfo (string jobId);
 
         /// <summary>
         /// Get availability management unit&#39;s settings for agent
@@ -16060,6 +16872,32 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<UpdateMuAgentWorkPlansBatchResponse>> PatchWorkforcemanagementManagementunitAgentsWorkplansBulkAsyncWithHttpInfo (string managementUnitId, UpdateMuAgentWorkPlansBatchRequest body);
 
         /// <summary>
+        /// Update admin self-scheduling settings for a management unit
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of SelfScheduleManagementUnitSettings</returns>
+        
+        System.Threading.Tasks.Task<SelfScheduleManagementUnitSettings> PatchWorkforcemanagementManagementunitSelfscheduleSettingsAsync (string managementUnitId, SelfScheduleManagementUnitSettingsRequest body);
+
+        /// <summary>
+        /// Update admin self-scheduling settings for a management unit
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of ApiResponse (SelfScheduleManagementUnitSettings)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<SelfScheduleManagementUnitSettings>> PatchWorkforcemanagementManagementunitSelfscheduleSettingsAsyncWithHttpInfo (string managementUnitId, SelfScheduleManagementUnitSettingsRequest body);
+
+        /// <summary>
         /// Updates a time off limit object.
         /// </summary>
         /// <remarks>
@@ -16342,6 +17180,32 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<TimeOffRequestResponse>> PatchWorkforcemanagementTimeoffrequestAsyncWithHttpInfo (string timeOffRequestId, AgentTimeOffRequestPatch body);
 
         /// <summary>
+        /// Update status of time-off request evaluation job operation
+        /// </summary>
+        /// <remarks>
+        /// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <param name="body">The request body</param>
+        /// <returns>Task of EvaluateTimeOffJobResponse</returns>
+        
+        System.Threading.Tasks.Task<EvaluateTimeOffJobResponse> PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusAsync (string jobId, UpdateEvaluateTimeOffJobStatus body);
+
+        /// <summary>
+        /// Update status of time-off request evaluation job operation
+        /// </summary>
+        /// <remarks>
+        /// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <param name="body">The request body</param>
+        /// <returns>Task of ApiResponse (EvaluateTimeOffJobResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<EvaluateTimeOffJobResponse>> PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusAsyncWithHttpInfo (string jobId, UpdateEvaluateTimeOffJobStatus body);
+
+        /// <summary>
         /// Update agent unavailable times
         /// </summary>
         /// <remarks>
@@ -16570,6 +17434,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (WfmHistoricalAdherenceBulkResponse)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<WfmHistoricalAdherenceBulkResponse>> PostWorkforcemanagementAdherenceHistoricalBulkAsyncWithHttpInfo (WfmHistoricalAdherenceBulkQuery body);
+
+        /// <summary>
+        /// Submit an adherence adjustment on behalf of the requested agent
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId">The ID of the agent</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of AdherenceAdjustment</returns>
+        
+        System.Threading.Tasks.Task<AdherenceAdjustment> PostWorkforcemanagementAgentAdherenceAdjustmentsAsync (string agentId, AddAdherenceAdjustmentAdminRequest body);
+
+        /// <summary>
+        /// Submit an adherence adjustment on behalf of the requested agent
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId">The ID of the agent</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of ApiResponse (AdherenceAdjustment)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<AdherenceAdjustment>> PostWorkforcemanagementAgentAdherenceAdjustmentsAsyncWithHttpInfo (string agentId, AddAdherenceAdjustmentAdminRequest body);
 
         /// <summary>
         /// Query adherence adjustments for the requested agent
@@ -16923,9 +17813,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">body</param>
+        /// <param name="expand">Include to access additional data on the agent schedules (optional)</param>
         /// <returns>Task of BuCurrentAgentScheduleSearchResponse</returns>
         
-        System.Threading.Tasks.Task<BuCurrentAgentScheduleSearchResponse> PostWorkforcemanagementAgentschedulesMineAsync (BuGetCurrentAgentScheduleRequest body);
+        System.Threading.Tasks.Task<BuCurrentAgentScheduleSearchResponse> PostWorkforcemanagementAgentschedulesMineAsync (BuGetCurrentAgentScheduleRequest body, List<string> expand = null);
 
         /// <summary>
         /// Get published schedule for the current user
@@ -16935,9 +17826,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">body</param>
+        /// <param name="expand">Include to access additional data on the agent schedules (optional)</param>
         /// <returns>Task of ApiResponse (BuCurrentAgentScheduleSearchResponse)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<BuCurrentAgentScheduleSearchResponse>> PostWorkforcemanagementAgentschedulesMineAsyncWithHttpInfo (BuGetCurrentAgentScheduleRequest body);
+        System.Threading.Tasks.Task<ApiResponse<BuCurrentAgentScheduleSearchResponse>> PostWorkforcemanagementAgentschedulesMineAsyncWithHttpInfo (BuGetCurrentAgentScheduleRequest body, List<string> expand = null);
 
         /// <summary>
         /// Request a list of alternative shift offers for a given schedule
@@ -17062,6 +17954,34 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (ActivityPlanJobResponse)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<ActivityPlanJobResponse>> PostWorkforcemanagementBusinessunitActivityplanDeletionsJobsAsyncWithHttpInfo (string businessUnitId, string activityPlanId);
+
+        /// <summary>
+        /// Delete an occurrence for the activity plan
+        /// </summary>
+        /// <remarks>
+        /// Triggers a job to delete an occurrence of the activity plan. The activity plan cannot be updated until the job completes
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <returns>Task of ActivityPlanJobResponse</returns>
+        
+        System.Threading.Tasks.Task<ActivityPlanJobResponse> PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobsAsync (string businessUnitId, string activityPlanId, string occurrenceId);
+
+        /// <summary>
+        /// Delete an occurrence for the activity plan
+        /// </summary>
+        /// <remarks>
+        /// Triggers a job to delete an occurrence of the activity plan. The activity plan cannot be updated until the job completes
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <returns>Task of ApiResponse (ActivityPlanJobResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<ActivityPlanJobResponse>> PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobsAsyncWithHttpInfo (string businessUnitId, string activityPlanId, string occurrenceId);
 
         /// <summary>
         /// Triggers a job to delete users from a session in the activity plan occurrence
@@ -17592,6 +18512,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse</returns>
         
         System.Threading.Tasks.Task<ApiResponse<Object>> PostWorkforcemanagementBusinessunitCapacityplansBulkRemoveAsyncWithHttpInfo (string businessUnitId, CapacityPlanDeleteRequest body);
+
+        /// <summary>
+        /// Creates signed upload URLs for importing hourly and daily forecasts for a capacity plan
+        /// </summary>
+        /// <remarks>
+        /// Returns two upload URLs, one for the hourly forecast and one for the daily forecast. Once both uploads are complete, call POST /capacityplans (new capacity plan) or PATCH /capacityplans/{capacityPlanId} (existing capacity plan) or POST /capacityplans/{capacityPlanId}/copy (copy capacity plan) with both upload keys in importedForecast
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of CapacityPlanForecastImportUploadResponse</returns>
+        
+        System.Threading.Tasks.Task<CapacityPlanForecastImportUploadResponse> PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurlsAsync (string businessUnitId, CapacityPlanForecastImportUploadRequest body);
+
+        /// <summary>
+        /// Creates signed upload URLs for importing hourly and daily forecasts for a capacity plan
+        /// </summary>
+        /// <remarks>
+        /// Returns two upload URLs, one for the hourly forecast and one for the daily forecast. Once both uploads are complete, call POST /capacityplans (new capacity plan) or PATCH /capacityplans/{capacityPlanId} (existing capacity plan) or POST /capacityplans/{capacityPlanId}/copy (copy capacity plan) with both upload keys in importedForecast
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of ApiResponse (CapacityPlanForecastImportUploadResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<CapacityPlanForecastImportUploadResponse>> PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurlsAsyncWithHttpInfo (string businessUnitId, CapacityPlanForecastImportUploadRequest body);
 
         /// <summary>
         /// Initiates the decision metrics update process
@@ -19510,6 +20456,32 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<TimeOffRequestList>> PostWorkforcemanagementManagementunitTimeoffrequestsAsyncWithHttpInfo (string managementUnitId, CreateAdminTimeOffRequest body);
 
         /// <summary>
+        /// Evaluate a list of time-off requests for auto-approval
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit.</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of EvaluateTimeOffJobResponse</returns>
+        
+        System.Threading.Tasks.Task<EvaluateTimeOffJobResponse> PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsAsync (string managementUnitId, EvaluateTimeOffRequest body);
+
+        /// <summary>
+        /// Evaluate a list of time-off requests for auto-approval
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit.</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of ApiResponse (EvaluateTimeOffJobResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<EvaluateTimeOffJobResponse>> PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsAsyncWithHttpInfo (string managementUnitId, EvaluateTimeOffRequest body);
+
+        /// <summary>
         /// Retrieves integration statuses for a list of time off requests
         /// </summary>
         /// <remarks>
@@ -20030,6 +21002,54 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (AgentSchedulingPreferenceListing)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<AgentSchedulingPreferenceListing>> PostWorkforcemanagementSchedulingpreferencesQueryAsyncWithHttpInfo (QueryAgentSchedulingPreferencesRequest body);
+
+        /// <summary>
+        /// Agent starts an async job to edit a shift request by updating the start time of one or more activities.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The request body</param>
+        /// <returns>Task of SelfScheduleJob</returns>
+        
+        System.Threading.Tasks.Task<SelfScheduleJob> PostWorkforcemanagementSelfscheduleJobsAsync (SelfScheduleJobRequest body);
+
+        /// <summary>
+        /// Agent starts an async job to edit a shift request by updating the start time of one or more activities.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The request body</param>
+        /// <returns>Task of ApiResponse (SelfScheduleJob)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<SelfScheduleJob>> PostWorkforcemanagementSelfscheduleJobsAsyncWithHttpInfo (SelfScheduleJobRequest body);
+
+        /// <summary>
+        /// Agent starts async job to search for best time for offers
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The request body</param>
+        /// <returns>Task of SelfScheduleOffersJob</returns>
+        
+        System.Threading.Tasks.Task<SelfScheduleOffersJob> PostWorkforcemanagementSelfscheduleOffersJobsAsync (SelfScheduleOffersJobRequest body);
+
+        /// <summary>
+        /// Agent starts async job to search for best time for offers
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The request body</param>
+        /// <returns>Task of ApiResponse (SelfScheduleOffersJob)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<SelfScheduleOffersJob>> PostWorkforcemanagementSelfscheduleOffersJobsAsyncWithHttpInfo (SelfScheduleOffersJobRequest body);
 
         /// <summary>
         /// Updates a shift trade. This route can only be called by the initiating user
@@ -20819,6 +21839,222 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Delete an adherence adjustment for the requested agent 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId">The ID of the agent</param>
+        /// <param name="adjustmentId">The ID of the adherence adjustment</param>
+        /// <returns></returns>
+        
+        public void DeleteWorkforcemanagementAgentAdherenceAdjustment (string agentId, string adjustmentId)
+        {
+             DeleteWorkforcemanagementAgentAdherenceAdjustmentWithHttpInfo(agentId, adjustmentId);
+        }
+
+        /// <summary>
+        /// Delete an adherence adjustment for the requested agent 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId">The ID of the agent</param>
+        /// <param name="adjustmentId">The ID of the adherence adjustment</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        
+        public ApiResponse<Object> DeleteWorkforcemanagementAgentAdherenceAdjustmentWithHttpInfo (string agentId, string adjustmentId)
+        { 
+            // verify the required parameter 'agentId' is set
+            if (agentId == null)
+                throw new ApiException(400, "Missing required parameter 'agentId' when calling WorkforceManagementApi->DeleteWorkforcemanagementAgentAdherenceAdjustment");
+            // verify the required parameter 'adjustmentId' is set
+            if (adjustmentId == null)
+                throw new ApiException(400, "Missing required parameter 'adjustmentId' when calling WorkforceManagementApi->DeleteWorkforcemanagementAgentAdherenceAdjustment");
+
+            var localVarPath = "/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/{adjustmentId}";
+            var localVarHttpMethod = "Delete";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (agentId != null) localVarPathParams.Add("agentId", this.Configuration.ApiClient.ParameterToString(agentId));
+            if (adjustmentId != null) localVarPathParams.Add("adjustmentId", this.Configuration.ApiClient.ParameterToString(adjustmentId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteWorkforcemanagementAgentAdherenceAdjustment: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteWorkforcemanagementAgentAdherenceAdjustment: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteWorkforcemanagementAgentAdherenceAdjustment: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Delete an adherence adjustment for the requested agent 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId">The ID of the agent</param>
+        /// <param name="adjustmentId">The ID of the adherence adjustment</param>
+        /// <returns>Task of void</returns>
+        
+        public async System.Threading.Tasks.Task DeleteWorkforcemanagementAgentAdherenceAdjustmentAsync (string agentId, string adjustmentId)
+        {
+             await DeleteWorkforcemanagementAgentAdherenceAdjustmentAsyncWithHttpInfo(agentId, adjustmentId);
+
+        }
+
+        /// <summary>
+        /// Delete an adherence adjustment for the requested agent 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId">The ID of the agent</param>
+        /// <param name="adjustmentId">The ID of the adherence adjustment</param>
+        /// <returns>Task of ApiResponse</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Object>> DeleteWorkforcemanagementAgentAdherenceAdjustmentAsyncWithHttpInfo (string agentId, string adjustmentId)
+        { 
+            // verify the required parameter 'agentId' is set
+            if (agentId == null)
+                throw new ApiException(400, "Missing required parameter 'agentId' when calling WorkforceManagementApi->DeleteWorkforcemanagementAgentAdherenceAdjustment");
+            
+            // verify the required parameter 'adjustmentId' is set
+            if (adjustmentId == null)
+                throw new ApiException(400, "Missing required parameter 'adjustmentId' when calling WorkforceManagementApi->DeleteWorkforcemanagementAgentAdherenceAdjustment");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/{adjustmentId}";
+            var localVarHttpMethod = "Delete";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (agentId != null) localVarPathParams.Add("agentId", this.Configuration.ApiClient.ParameterToString(agentId));
+            if (adjustmentId != null) localVarPathParams.Add("adjustmentId", this.Configuration.ApiClient.ParameterToString(adjustmentId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteWorkforcemanagementAgentAdherenceAdjustment: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteWorkforcemanagementAgentAdherenceAdjustment: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteWorkforcemanagementAgentAdherenceAdjustment: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Delete business unit 
         /// A business unit cannot be deleted if it contains one or more management units
         /// </summary>
@@ -21227,6 +22463,222 @@ namespace PureCloudPlatform.Client.V2.Api
                 throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteWorkforcemanagementBusinessunitActivitycode: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
             else if (localVarStatusCode == 0)
                 throw new ApiException (localVarStatusCode, "Error calling DeleteWorkforcemanagementBusinessunitActivitycode: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Delete adherence adjustments in bulk for a business unit 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="adjustmentIds">The IDs of the adherence adjustments to delete</param>
+        /// <returns></returns>
+        
+        public void DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk (string businessUnitId, List<string> adjustmentIds)
+        {
+             DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulkWithHttpInfo(businessUnitId, adjustmentIds);
+        }
+
+        /// <summary>
+        /// Delete adherence adjustments in bulk for a business unit 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="adjustmentIds">The IDs of the adherence adjustments to delete</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        
+        public ApiResponse<Object> DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulkWithHttpInfo (string businessUnitId, List<string> adjustmentIds)
+        { 
+            // verify the required parameter 'businessUnitId' is set
+            if (businessUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'businessUnitId' when calling WorkforceManagementApi->DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk");
+            // verify the required parameter 'adjustmentIds' is set
+            if (adjustmentIds == null)
+                throw new ApiException(400, "Missing required parameter 'adjustmentIds' when calling WorkforceManagementApi->DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk");
+
+            var localVarPath = "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/bulk";
+            var localVarHttpMethod = "Delete";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (businessUnitId != null) localVarPathParams.Add("businessUnitId", this.Configuration.ApiClient.ParameterToString(businessUnitId));
+
+            // Query params
+            if (adjustmentIds != null) adjustmentIds.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("adjustmentIds", this.Configuration.ApiClient.ParameterToString(obj))); });
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Delete adherence adjustments in bulk for a business unit 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="adjustmentIds">The IDs of the adherence adjustments to delete</param>
+        /// <returns>Task of void</returns>
+        
+        public async System.Threading.Tasks.Task DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulkAsync (string businessUnitId, List<string> adjustmentIds)
+        {
+             await DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulkAsyncWithHttpInfo(businessUnitId, adjustmentIds);
+
+        }
+
+        /// <summary>
+        /// Delete adherence adjustments in bulk for a business unit 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="adjustmentIds">The IDs of the adherence adjustments to delete</param>
+        /// <returns>Task of ApiResponse</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Object>> DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulkAsyncWithHttpInfo (string businessUnitId, List<string> adjustmentIds)
+        { 
+            // verify the required parameter 'businessUnitId' is set
+            if (businessUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'businessUnitId' when calling WorkforceManagementApi->DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk");
+            
+            // verify the required parameter 'adjustmentIds' is set
+            if (adjustmentIds == null)
+                throw new ApiException(400, "Missing required parameter 'adjustmentIds' when calling WorkforceManagementApi->DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/bulk";
+            var localVarHttpMethod = "Delete";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (businessUnitId != null) localVarPathParams.Add("businessUnitId", this.Configuration.ApiClient.ParameterToString(businessUnitId));
+
+            // Query params
+            if (adjustmentIds != null) adjustmentIds.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("adjustmentIds", this.Configuration.ApiClient.ParameterToString(obj))); });
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
 
             return new ApiResponse<Object>(localVarStatusCode,
                 localVarHeaders,
@@ -30791,6 +32243,481 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Get a specific occurrence for the activity plan 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <returns>ActivityPlanOccurrenceResponse</returns>
+        
+        public ActivityPlanOccurrenceResponse GetWorkforcemanagementBusinessunitActivityplanOccurrence (string businessUnitId, string activityPlanId, string occurrenceId)
+        {
+             ApiResponse<ActivityPlanOccurrenceResponse> localVarResponse = GetWorkforcemanagementBusinessunitActivityplanOccurrenceWithHttpInfo(businessUnitId, activityPlanId, occurrenceId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get a specific occurrence for the activity plan 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <returns>ApiResponse of ActivityPlanOccurrenceResponse</returns>
+        
+        public ApiResponse< ActivityPlanOccurrenceResponse > GetWorkforcemanagementBusinessunitActivityplanOccurrenceWithHttpInfo (string businessUnitId, string activityPlanId, string occurrenceId)
+        { 
+            // verify the required parameter 'businessUnitId' is set
+            if (businessUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'businessUnitId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrence");
+            // verify the required parameter 'activityPlanId' is set
+            if (activityPlanId == null)
+                throw new ApiException(400, "Missing required parameter 'activityPlanId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrence");
+            // verify the required parameter 'occurrenceId' is set
+            if (occurrenceId == null)
+                throw new ApiException(400, "Missing required parameter 'occurrenceId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrence");
+
+            var localVarPath = "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (businessUnitId != null) localVarPathParams.Add("businessUnitId", this.Configuration.ApiClient.ParameterToString(businessUnitId));
+            if (activityPlanId != null) localVarPathParams.Add("activityPlanId", this.Configuration.ApiClient.ParameterToString(activityPlanId));
+            if (occurrenceId != null) localVarPathParams.Add("occurrenceId", this.Configuration.ApiClient.ParameterToString(occurrenceId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementBusinessunitActivityplanOccurrence: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementBusinessunitActivityplanOccurrence: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementBusinessunitActivityplanOccurrence: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<ActivityPlanOccurrenceResponse>(localVarStatusCode,
+                localVarHeaders,
+                (ActivityPlanOccurrenceResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(ActivityPlanOccurrenceResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get a specific occurrence for the activity plan 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <returns>Task of ActivityPlanOccurrenceResponse</returns>
+        
+        public async System.Threading.Tasks.Task<ActivityPlanOccurrenceResponse> GetWorkforcemanagementBusinessunitActivityplanOccurrenceAsync (string businessUnitId, string activityPlanId, string occurrenceId)
+        {
+             ApiResponse<ActivityPlanOccurrenceResponse> localVarResponse = await GetWorkforcemanagementBusinessunitActivityplanOccurrenceAsyncWithHttpInfo(businessUnitId, activityPlanId, occurrenceId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get a specific occurrence for the activity plan 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <returns>Task of ApiResponse (ActivityPlanOccurrenceResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<ActivityPlanOccurrenceResponse>> GetWorkforcemanagementBusinessunitActivityplanOccurrenceAsyncWithHttpInfo (string businessUnitId, string activityPlanId, string occurrenceId)
+        { 
+            // verify the required parameter 'businessUnitId' is set
+            if (businessUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'businessUnitId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrence");
+            
+            // verify the required parameter 'activityPlanId' is set
+            if (activityPlanId == null)
+                throw new ApiException(400, "Missing required parameter 'activityPlanId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrence");
+            
+            // verify the required parameter 'occurrenceId' is set
+            if (occurrenceId == null)
+                throw new ApiException(400, "Missing required parameter 'occurrenceId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrence");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (businessUnitId != null) localVarPathParams.Add("businessUnitId", this.Configuration.ApiClient.ParameterToString(businessUnitId));
+            if (activityPlanId != null) localVarPathParams.Add("activityPlanId", this.Configuration.ApiClient.ParameterToString(activityPlanId));
+            if (occurrenceId != null) localVarPathParams.Add("occurrenceId", this.Configuration.ApiClient.ParameterToString(occurrenceId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementBusinessunitActivityplanOccurrence: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementBusinessunitActivityplanOccurrence: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementBusinessunitActivityplanOccurrence: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<ActivityPlanOccurrenceResponse>(localVarStatusCode,
+                localVarHeaders,
+                (ActivityPlanOccurrenceResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(ActivityPlanOccurrenceResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Gets an occurrence deletion job 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <param name="jobId">The ID of the activity plan occurrence deletion job</param>
+        /// <returns>ActivityPlanJobResponse</returns>
+        
+        public ActivityPlanJobResponse GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob (string businessUnitId, string activityPlanId, string occurrenceId, string jobId)
+        {
+             ApiResponse<ActivityPlanJobResponse> localVarResponse = GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobWithHttpInfo(businessUnitId, activityPlanId, occurrenceId, jobId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Gets an occurrence deletion job 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <param name="jobId">The ID of the activity plan occurrence deletion job</param>
+        /// <returns>ApiResponse of ActivityPlanJobResponse</returns>
+        
+        public ApiResponse< ActivityPlanJobResponse > GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobWithHttpInfo (string businessUnitId, string activityPlanId, string occurrenceId, string jobId)
+        { 
+            // verify the required parameter 'businessUnitId' is set
+            if (businessUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'businessUnitId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob");
+            // verify the required parameter 'activityPlanId' is set
+            if (activityPlanId == null)
+                throw new ApiException(400, "Missing required parameter 'activityPlanId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob");
+            // verify the required parameter 'occurrenceId' is set
+            if (occurrenceId == null)
+                throw new ApiException(400, "Missing required parameter 'occurrenceId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob");
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob");
+
+            var localVarPath = "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/deletions/jobs/{jobId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (businessUnitId != null) localVarPathParams.Add("businessUnitId", this.Configuration.ApiClient.ParameterToString(businessUnitId));
+            if (activityPlanId != null) localVarPathParams.Add("activityPlanId", this.Configuration.ApiClient.ParameterToString(activityPlanId));
+            if (occurrenceId != null) localVarPathParams.Add("occurrenceId", this.Configuration.ApiClient.ParameterToString(occurrenceId));
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<ActivityPlanJobResponse>(localVarStatusCode,
+                localVarHeaders,
+                (ActivityPlanJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(ActivityPlanJobResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Gets an occurrence deletion job 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <param name="jobId">The ID of the activity plan occurrence deletion job</param>
+        /// <returns>Task of ActivityPlanJobResponse</returns>
+        
+        public async System.Threading.Tasks.Task<ActivityPlanJobResponse> GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobAsync (string businessUnitId, string activityPlanId, string occurrenceId, string jobId)
+        {
+             ApiResponse<ActivityPlanJobResponse> localVarResponse = await GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobAsyncWithHttpInfo(businessUnitId, activityPlanId, occurrenceId, jobId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Gets an occurrence deletion job 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <param name="jobId">The ID of the activity plan occurrence deletion job</param>
+        /// <returns>Task of ApiResponse (ActivityPlanJobResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<ActivityPlanJobResponse>> GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobAsyncWithHttpInfo (string businessUnitId, string activityPlanId, string occurrenceId, string jobId)
+        { 
+            // verify the required parameter 'businessUnitId' is set
+            if (businessUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'businessUnitId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob");
+            
+            // verify the required parameter 'activityPlanId' is set
+            if (activityPlanId == null)
+                throw new ApiException(400, "Missing required parameter 'activityPlanId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob");
+            
+            // verify the required parameter 'occurrenceId' is set
+            if (occurrenceId == null)
+                throw new ApiException(400, "Missing required parameter 'occurrenceId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob");
+            
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/deletions/jobs/{jobId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (businessUnitId != null) localVarPathParams.Add("businessUnitId", this.Configuration.ApiClient.ParameterToString(businessUnitId));
+            if (activityPlanId != null) localVarPathParams.Add("activityPlanId", this.Configuration.ApiClient.ParameterToString(activityPlanId));
+            if (occurrenceId != null) localVarPathParams.Add("occurrenceId", this.Configuration.ApiClient.ParameterToString(occurrenceId));
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJob: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<ActivityPlanJobResponse>(localVarStatusCode,
+                localVarHeaders,
+                (ActivityPlanJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(ActivityPlanJobResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Gets a session users deletion job 
         /// 
         /// </summary>
@@ -31285,6 +33212,224 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<ActivityPlanJobResponse>(localVarStatusCode,
                 localVarHeaders,
                 (ActivityPlanJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(ActivityPlanJobResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Get all occurrences for an activity plan 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <returns>ActivityPlanOccurrenceListing</returns>
+        
+        public ActivityPlanOccurrenceListing GetWorkforcemanagementBusinessunitActivityplanOccurrences (string businessUnitId, string activityPlanId)
+        {
+             ApiResponse<ActivityPlanOccurrenceListing> localVarResponse = GetWorkforcemanagementBusinessunitActivityplanOccurrencesWithHttpInfo(businessUnitId, activityPlanId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get all occurrences for an activity plan 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <returns>ApiResponse of ActivityPlanOccurrenceListing</returns>
+        
+        public ApiResponse< ActivityPlanOccurrenceListing > GetWorkforcemanagementBusinessunitActivityplanOccurrencesWithHttpInfo (string businessUnitId, string activityPlanId)
+        { 
+            // verify the required parameter 'businessUnitId' is set
+            if (businessUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'businessUnitId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrences");
+            // verify the required parameter 'activityPlanId' is set
+            if (activityPlanId == null)
+                throw new ApiException(400, "Missing required parameter 'activityPlanId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrences");
+
+            var localVarPath = "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (businessUnitId != null) localVarPathParams.Add("businessUnitId", this.Configuration.ApiClient.ParameterToString(businessUnitId));
+            if (activityPlanId != null) localVarPathParams.Add("activityPlanId", this.Configuration.ApiClient.ParameterToString(activityPlanId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementBusinessunitActivityplanOccurrences: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementBusinessunitActivityplanOccurrences: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementBusinessunitActivityplanOccurrences: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<ActivityPlanOccurrenceListing>(localVarStatusCode,
+                localVarHeaders,
+                (ActivityPlanOccurrenceListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(ActivityPlanOccurrenceListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get all occurrences for an activity plan 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <returns>Task of ActivityPlanOccurrenceListing</returns>
+        
+        public async System.Threading.Tasks.Task<ActivityPlanOccurrenceListing> GetWorkforcemanagementBusinessunitActivityplanOccurrencesAsync (string businessUnitId, string activityPlanId)
+        {
+             ApiResponse<ActivityPlanOccurrenceListing> localVarResponse = await GetWorkforcemanagementBusinessunitActivityplanOccurrencesAsyncWithHttpInfo(businessUnitId, activityPlanId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get all occurrences for an activity plan 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <returns>Task of ApiResponse (ActivityPlanOccurrenceListing)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<ActivityPlanOccurrenceListing>> GetWorkforcemanagementBusinessunitActivityplanOccurrencesAsyncWithHttpInfo (string businessUnitId, string activityPlanId)
+        { 
+            // verify the required parameter 'businessUnitId' is set
+            if (businessUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'businessUnitId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrences");
+            
+            // verify the required parameter 'activityPlanId' is set
+            if (activityPlanId == null)
+                throw new ApiException(400, "Missing required parameter 'activityPlanId' when calling WorkforceManagementApi->GetWorkforcemanagementBusinessunitActivityplanOccurrences");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (businessUnitId != null) localVarPathParams.Add("businessUnitId", this.Configuration.ApiClient.ParameterToString(businessUnitId));
+            if (activityPlanId != null) localVarPathParams.Add("activityPlanId", this.Configuration.ApiClient.ParameterToString(activityPlanId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementBusinessunitActivityplanOccurrences: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementBusinessunitActivityplanOccurrences: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementBusinessunitActivityplanOccurrences: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<ActivityPlanOccurrenceListing>(localVarStatusCode,
+                localVarHeaders,
+                (ActivityPlanOccurrenceListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(ActivityPlanOccurrenceListing)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -51806,6 +53951,211 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Get admin self-scheduling settings for a management unit 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit</param>
+        /// <returns>SelfScheduleManagementUnitSettings</returns>
+        
+        public SelfScheduleManagementUnitSettings GetWorkforcemanagementManagementunitSelfscheduleSettings (string managementUnitId)
+        {
+             ApiResponse<SelfScheduleManagementUnitSettings> localVarResponse = GetWorkforcemanagementManagementunitSelfscheduleSettingsWithHttpInfo(managementUnitId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get admin self-scheduling settings for a management unit 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit</param>
+        /// <returns>ApiResponse of SelfScheduleManagementUnitSettings</returns>
+        
+        public ApiResponse< SelfScheduleManagementUnitSettings > GetWorkforcemanagementManagementunitSelfscheduleSettingsWithHttpInfo (string managementUnitId)
+        { 
+            // verify the required parameter 'managementUnitId' is set
+            if (managementUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'managementUnitId' when calling WorkforceManagementApi->GetWorkforcemanagementManagementunitSelfscheduleSettings");
+
+            var localVarPath = "/api/v2/workforcemanagement/managementunits/{managementUnitId}/selfschedule/settings";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (managementUnitId != null) localVarPathParams.Add("managementUnitId", this.Configuration.ApiClient.ParameterToString(managementUnitId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementManagementunitSelfscheduleSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementManagementunitSelfscheduleSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementManagementunitSelfscheduleSettings: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleManagementUnitSettings>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleManagementUnitSettings) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleManagementUnitSettings)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get admin self-scheduling settings for a management unit 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit</param>
+        /// <returns>Task of SelfScheduleManagementUnitSettings</returns>
+        
+        public async System.Threading.Tasks.Task<SelfScheduleManagementUnitSettings> GetWorkforcemanagementManagementunitSelfscheduleSettingsAsync (string managementUnitId)
+        {
+             ApiResponse<SelfScheduleManagementUnitSettings> localVarResponse = await GetWorkforcemanagementManagementunitSelfscheduleSettingsAsyncWithHttpInfo(managementUnitId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get admin self-scheduling settings for a management unit 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit</param>
+        /// <returns>Task of ApiResponse (SelfScheduleManagementUnitSettings)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<SelfScheduleManagementUnitSettings>> GetWorkforcemanagementManagementunitSelfscheduleSettingsAsyncWithHttpInfo (string managementUnitId)
+        { 
+            // verify the required parameter 'managementUnitId' is set
+            if (managementUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'managementUnitId' when calling WorkforceManagementApi->GetWorkforcemanagementManagementunitSelfscheduleSettings");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/managementunits/{managementUnitId}/selfschedule/settings";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (managementUnitId != null) localVarPathParams.Add("managementUnitId", this.Configuration.ApiClient.ParameterToString(managementUnitId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementManagementunitSelfscheduleSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementManagementunitSelfscheduleSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementManagementunitSelfscheduleSettings: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleManagementUnitSettings>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleManagementUnitSettings) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleManagementUnitSettings)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Gets a summary of all shift trades in the matched state 
         /// Deprecated. Use new route instead (/businessunits/{businessUnitId}/shifttrading/weeks/summary/jobs)
         /// </summary>
@@ -55322,11 +57672,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="managementUnitId">The ID of the management unit, or &#39;mine&#39; for the management unit of the logged-in user.</param>
         /// <param name="expand">Include to access additional data on the work plans (optional)</param>
         /// <param name="exclude">Exclude specific data on the work plans from the response (optional)</param>
+        /// <param name="forceDownloadService">Force the result of this operation to be sent via download service. For testing/app development purposes (optional)</param>
         /// <returns>WorkPlanListResponse</returns>
         
-        public WorkPlanListResponse GetWorkforcemanagementManagementunitWorkplans (string managementUnitId, List<string> expand = null, List<string> exclude = null)
+        public WorkPlanListResponse GetWorkforcemanagementManagementunitWorkplans (string managementUnitId, List<string> expand = null, List<string> exclude = null, bool? forceDownloadService = null)
         {
-             ApiResponse<WorkPlanListResponse> localVarResponse = GetWorkforcemanagementManagementunitWorkplansWithHttpInfo(managementUnitId, expand, exclude);
+             ApiResponse<WorkPlanListResponse> localVarResponse = GetWorkforcemanagementManagementunitWorkplansWithHttpInfo(managementUnitId, expand, exclude, forceDownloadService);
              return localVarResponse.Data;
         }
 
@@ -55338,9 +57689,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="managementUnitId">The ID of the management unit, or &#39;mine&#39; for the management unit of the logged-in user.</param>
         /// <param name="expand">Include to access additional data on the work plans (optional)</param>
         /// <param name="exclude">Exclude specific data on the work plans from the response (optional)</param>
+        /// <param name="forceDownloadService">Force the result of this operation to be sent via download service. For testing/app development purposes (optional)</param>
         /// <returns>ApiResponse of WorkPlanListResponse</returns>
         
-        public ApiResponse< WorkPlanListResponse > GetWorkforcemanagementManagementunitWorkplansWithHttpInfo (string managementUnitId, List<string> expand = null, List<string> exclude = null)
+        public ApiResponse< WorkPlanListResponse > GetWorkforcemanagementManagementunitWorkplansWithHttpInfo (string managementUnitId, List<string> expand = null, List<string> exclude = null, bool? forceDownloadService = null)
         { 
             // verify the required parameter 'managementUnitId' is set
             if (managementUnitId == null)
@@ -55382,6 +57734,7 @@ namespace PureCloudPlatform.Client.V2.Api
             // Query params
             if (expand != null) expand.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expand", this.Configuration.ApiClient.ParameterToString(obj))); });
             if (exclude != null) exclude.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("exclude", this.Configuration.ApiClient.ParameterToString(obj))); });
+            if (forceDownloadService != null) localVarQueryParams.Add(new Tuple<string, string>("forceDownloadService", this.Configuration.ApiClient.ParameterToString(forceDownloadService)));
 
             // Header params
 
@@ -55429,11 +57782,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="managementUnitId">The ID of the management unit, or &#39;mine&#39; for the management unit of the logged-in user.</param>
         /// <param name="expand">Include to access additional data on the work plans (optional)</param>
         /// <param name="exclude">Exclude specific data on the work plans from the response (optional)</param>
+        /// <param name="forceDownloadService">Force the result of this operation to be sent via download service. For testing/app development purposes (optional)</param>
         /// <returns>Task of WorkPlanListResponse</returns>
         
-        public async System.Threading.Tasks.Task<WorkPlanListResponse> GetWorkforcemanagementManagementunitWorkplansAsync (string managementUnitId, List<string> expand = null, List<string> exclude = null)
+        public async System.Threading.Tasks.Task<WorkPlanListResponse> GetWorkforcemanagementManagementunitWorkplansAsync (string managementUnitId, List<string> expand = null, List<string> exclude = null, bool? forceDownloadService = null)
         {
-             ApiResponse<WorkPlanListResponse> localVarResponse = await GetWorkforcemanagementManagementunitWorkplansAsyncWithHttpInfo(managementUnitId, expand, exclude);
+             ApiResponse<WorkPlanListResponse> localVarResponse = await GetWorkforcemanagementManagementunitWorkplansAsyncWithHttpInfo(managementUnitId, expand, exclude, forceDownloadService);
              return localVarResponse.Data;
 
         }
@@ -55446,9 +57800,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="managementUnitId">The ID of the management unit, or &#39;mine&#39; for the management unit of the logged-in user.</param>
         /// <param name="expand">Include to access additional data on the work plans (optional)</param>
         /// <param name="exclude">Exclude specific data on the work plans from the response (optional)</param>
+        /// <param name="forceDownloadService">Force the result of this operation to be sent via download service. For testing/app development purposes (optional)</param>
         /// <returns>Task of ApiResponse (WorkPlanListResponse)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<WorkPlanListResponse>> GetWorkforcemanagementManagementunitWorkplansAsyncWithHttpInfo (string managementUnitId, List<string> expand = null, List<string> exclude = null)
+        public async System.Threading.Tasks.Task<ApiResponse<WorkPlanListResponse>> GetWorkforcemanagementManagementunitWorkplansAsyncWithHttpInfo (string managementUnitId, List<string> expand = null, List<string> exclude = null, bool? forceDownloadService = null)
         { 
             // verify the required parameter 'managementUnitId' is set
             if (managementUnitId == null)
@@ -55491,6 +57846,7 @@ namespace PureCloudPlatform.Client.V2.Api
             // Query params
             if (expand != null) expand.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expand", this.Configuration.ApiClient.ParameterToString(obj))); });
             if (exclude != null) exclude.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("exclude", this.Configuration.ApiClient.ParameterToString(obj))); });
+            if (forceDownloadService != null) localVarQueryParams.Add(new Tuple<string, string>("forceDownloadService", this.Configuration.ApiClient.ParameterToString(forceDownloadService)));
 
             // Header params
 
@@ -57140,6 +59496,1005 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<BusinessUnitSchedulingPreferencesSettingsResponse>(localVarStatusCode,
                 localVarHeaders,
                 (BusinessUnitSchedulingPreferencesSettingsResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(BusinessUnitSchedulingPreferencesSettingsResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Lookup a single agent activity move based on its identifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="activityMoveId">The ID of the activity move</param>
+        /// <returns>SelfScheduleActivityMoveListItem</returns>
+        
+        public SelfScheduleActivityMoveListItem GetWorkforcemanagementSelfscheduleActivitymove (string activityMoveId)
+        {
+             ApiResponse<SelfScheduleActivityMoveListItem> localVarResponse = GetWorkforcemanagementSelfscheduleActivitymoveWithHttpInfo(activityMoveId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Lookup a single agent activity move based on its identifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="activityMoveId">The ID of the activity move</param>
+        /// <returns>ApiResponse of SelfScheduleActivityMoveListItem</returns>
+        
+        public ApiResponse< SelfScheduleActivityMoveListItem > GetWorkforcemanagementSelfscheduleActivitymoveWithHttpInfo (string activityMoveId)
+        { 
+            // verify the required parameter 'activityMoveId' is set
+            if (activityMoveId == null)
+                throw new ApiException(400, "Missing required parameter 'activityMoveId' when calling WorkforceManagementApi->GetWorkforcemanagementSelfscheduleActivitymove");
+
+            var localVarPath = "/api/v2/workforcemanagement/selfschedule/activitymoves/{activityMoveId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (activityMoveId != null) localVarPathParams.Add("activityMoveId", this.Configuration.ApiClient.ParameterToString(activityMoveId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleActivitymove: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementSelfscheduleActivitymove: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleActivitymove: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleActivityMoveListItem>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleActivityMoveListItem) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleActivityMoveListItem)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Lookup a single agent activity move based on its identifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="activityMoveId">The ID of the activity move</param>
+        /// <returns>Task of SelfScheduleActivityMoveListItem</returns>
+        
+        public async System.Threading.Tasks.Task<SelfScheduleActivityMoveListItem> GetWorkforcemanagementSelfscheduleActivitymoveAsync (string activityMoveId)
+        {
+             ApiResponse<SelfScheduleActivityMoveListItem> localVarResponse = await GetWorkforcemanagementSelfscheduleActivitymoveAsyncWithHttpInfo(activityMoveId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Lookup a single agent activity move based on its identifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="activityMoveId">The ID of the activity move</param>
+        /// <returns>Task of ApiResponse (SelfScheduleActivityMoveListItem)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<SelfScheduleActivityMoveListItem>> GetWorkforcemanagementSelfscheduleActivitymoveAsyncWithHttpInfo (string activityMoveId)
+        { 
+            // verify the required parameter 'activityMoveId' is set
+            if (activityMoveId == null)
+                throw new ApiException(400, "Missing required parameter 'activityMoveId' when calling WorkforceManagementApi->GetWorkforcemanagementSelfscheduleActivitymove");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/selfschedule/activitymoves/{activityMoveId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (activityMoveId != null) localVarPathParams.Add("activityMoveId", this.Configuration.ApiClient.ParameterToString(activityMoveId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleActivitymove: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementSelfscheduleActivitymove: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleActivitymove: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleActivityMoveListItem>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleActivityMoveListItem) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleActivityMoveListItem)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// View result of create self-schedule activity move operation. Only the user who started the operation can query the status 
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The ID of the job</param>
+        /// <returns>SelfScheduleJob</returns>
+        
+        public SelfScheduleJob GetWorkforcemanagementSelfscheduleJob (string jobId)
+        {
+             ApiResponse<SelfScheduleJob> localVarResponse = GetWorkforcemanagementSelfscheduleJobWithHttpInfo(jobId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// View result of create self-schedule activity move operation. Only the user who started the operation can query the status 
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The ID of the job</param>
+        /// <returns>ApiResponse of SelfScheduleJob</returns>
+        
+        public ApiResponse< SelfScheduleJob > GetWorkforcemanagementSelfscheduleJobWithHttpInfo (string jobId)
+        { 
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling WorkforceManagementApi->GetWorkforcemanagementSelfscheduleJob");
+
+            var localVarPath = "/api/v2/workforcemanagement/selfschedule/jobs/{jobId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementSelfscheduleJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleJob: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleJob>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleJob) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleJob)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// View result of create self-schedule activity move operation. Only the user who started the operation can query the status 
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The ID of the job</param>
+        /// <returns>Task of SelfScheduleJob</returns>
+        
+        public async System.Threading.Tasks.Task<SelfScheduleJob> GetWorkforcemanagementSelfscheduleJobAsync (string jobId)
+        {
+             ApiResponse<SelfScheduleJob> localVarResponse = await GetWorkforcemanagementSelfscheduleJobAsyncWithHttpInfo(jobId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// View result of create self-schedule activity move operation. Only the user who started the operation can query the status 
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The ID of the job</param>
+        /// <returns>Task of ApiResponse (SelfScheduleJob)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<SelfScheduleJob>> GetWorkforcemanagementSelfscheduleJobAsyncWithHttpInfo (string jobId)
+        { 
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling WorkforceManagementApi->GetWorkforcemanagementSelfscheduleJob");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/selfschedule/jobs/{jobId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementSelfscheduleJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleJob: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleJob>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleJob) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleJob)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// View result of self-schedule search for best time for offer operation. Only the user who started the operation can query the status 
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The ID of the offer job</param>
+        /// <returns>SelfScheduleOffersJob</returns>
+        
+        public SelfScheduleOffersJob GetWorkforcemanagementSelfscheduleOffersJob (string jobId)
+        {
+             ApiResponse<SelfScheduleOffersJob> localVarResponse = GetWorkforcemanagementSelfscheduleOffersJobWithHttpInfo(jobId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// View result of self-schedule search for best time for offer operation. Only the user who started the operation can query the status 
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The ID of the offer job</param>
+        /// <returns>ApiResponse of SelfScheduleOffersJob</returns>
+        
+        public ApiResponse< SelfScheduleOffersJob > GetWorkforcemanagementSelfscheduleOffersJobWithHttpInfo (string jobId)
+        { 
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling WorkforceManagementApi->GetWorkforcemanagementSelfscheduleOffersJob");
+
+            var localVarPath = "/api/v2/workforcemanagement/selfschedule/offers/jobs/{jobId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleOffersJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementSelfscheduleOffersJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleOffersJob: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleOffersJob>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleOffersJob) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleOffersJob)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// View result of self-schedule search for best time for offer operation. Only the user who started the operation can query the status 
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The ID of the offer job</param>
+        /// <returns>Task of SelfScheduleOffersJob</returns>
+        
+        public async System.Threading.Tasks.Task<SelfScheduleOffersJob> GetWorkforcemanagementSelfscheduleOffersJobAsync (string jobId)
+        {
+             ApiResponse<SelfScheduleOffersJob> localVarResponse = await GetWorkforcemanagementSelfscheduleOffersJobAsyncWithHttpInfo(jobId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// View result of self-schedule search for best time for offer operation. Only the user who started the operation can query the status 
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The ID of the offer job</param>
+        /// <returns>Task of ApiResponse (SelfScheduleOffersJob)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<SelfScheduleOffersJob>> GetWorkforcemanagementSelfscheduleOffersJobAsyncWithHttpInfo (string jobId)
+        { 
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling WorkforceManagementApi->GetWorkforcemanagementSelfscheduleOffersJob");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/selfschedule/offers/jobs/{jobId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleOffersJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementSelfscheduleOffersJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleOffersJob: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleOffersJob>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleOffersJob) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleOffersJob)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Query self-schedule activity moves for agent 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>SelfScheduleQuery</returns>
+        
+        public SelfScheduleQuery GetWorkforcemanagementSelfscheduleQuery ()
+        {
+             ApiResponse<SelfScheduleQuery> localVarResponse = GetWorkforcemanagementSelfscheduleQueryWithHttpInfo();
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Query self-schedule activity moves for agent 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of SelfScheduleQuery</returns>
+        
+        public ApiResponse< SelfScheduleQuery > GetWorkforcemanagementSelfscheduleQueryWithHttpInfo ()
+        { 
+
+            var localVarPath = "/api/v2/workforcemanagement/selfschedule/query";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleQuery: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementSelfscheduleQuery: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleQuery: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleQuery>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleQuery) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleQuery)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Query self-schedule activity moves for agent 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of SelfScheduleQuery</returns>
+        
+        public async System.Threading.Tasks.Task<SelfScheduleQuery> GetWorkforcemanagementSelfscheduleQueryAsync ()
+        {
+             ApiResponse<SelfScheduleQuery> localVarResponse = await GetWorkforcemanagementSelfscheduleQueryAsyncWithHttpInfo();
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Query self-schedule activity moves for agent 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of ApiResponse (SelfScheduleQuery)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<SelfScheduleQuery>> GetWorkforcemanagementSelfscheduleQueryAsyncWithHttpInfo ()
+        { 
+
+            var localVarPath = "/api/v2/workforcemanagement/selfschedule/query";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleQuery: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementSelfscheduleQuery: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleQuery: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleQuery>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleQuery) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleQuery)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Agent gets the self-schedule management unit settings. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>SelfScheduleAgentManagementUnitSettings</returns>
+        
+        public SelfScheduleAgentManagementUnitSettings GetWorkforcemanagementSelfscheduleSettings ()
+        {
+             ApiResponse<SelfScheduleAgentManagementUnitSettings> localVarResponse = GetWorkforcemanagementSelfscheduleSettingsWithHttpInfo();
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Agent gets the self-schedule management unit settings. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of SelfScheduleAgentManagementUnitSettings</returns>
+        
+        public ApiResponse< SelfScheduleAgentManagementUnitSettings > GetWorkforcemanagementSelfscheduleSettingsWithHttpInfo ()
+        { 
+
+            var localVarPath = "/api/v2/workforcemanagement/selfschedule/settings";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementSelfscheduleSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleSettings: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleAgentManagementUnitSettings>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleAgentManagementUnitSettings) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleAgentManagementUnitSettings)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Agent gets the self-schedule management unit settings. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of SelfScheduleAgentManagementUnitSettings</returns>
+        
+        public async System.Threading.Tasks.Task<SelfScheduleAgentManagementUnitSettings> GetWorkforcemanagementSelfscheduleSettingsAsync ()
+        {
+             ApiResponse<SelfScheduleAgentManagementUnitSettings> localVarResponse = await GetWorkforcemanagementSelfscheduleSettingsAsyncWithHttpInfo();
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Agent gets the self-schedule management unit settings. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of ApiResponse (SelfScheduleAgentManagementUnitSettings)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<SelfScheduleAgentManagementUnitSettings>> GetWorkforcemanagementSelfscheduleSettingsAsyncWithHttpInfo ()
+        { 
+
+            var localVarPath = "/api/v2/workforcemanagement/selfschedule/settings";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementSelfscheduleSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementSelfscheduleSettings: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleAgentManagementUnitSettings>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleAgentManagementUnitSettings) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleAgentManagementUnitSettings)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -59613,6 +62968,211 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<TimeOffRequestList>(localVarStatusCode,
                 localVarHeaders,
                 (TimeOffRequestList) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(TimeOffRequestList)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status 
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <returns>EvaluateTimeOffResponse</returns>
+        
+        public EvaluateTimeOffResponse GetWorkforcemanagementTimeoffrequestsEvaluateJob (string jobId)
+        {
+             ApiResponse<EvaluateTimeOffResponse> localVarResponse = GetWorkforcemanagementTimeoffrequestsEvaluateJobWithHttpInfo(jobId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status 
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <returns>ApiResponse of EvaluateTimeOffResponse</returns>
+        
+        public ApiResponse< EvaluateTimeOffResponse > GetWorkforcemanagementTimeoffrequestsEvaluateJobWithHttpInfo (string jobId)
+        { 
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling WorkforceManagementApi->GetWorkforcemanagementTimeoffrequestsEvaluateJob");
+
+            var localVarPath = "/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementTimeoffrequestsEvaluateJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementTimeoffrequestsEvaluateJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementTimeoffrequestsEvaluateJob: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EvaluateTimeOffResponse>(localVarStatusCode,
+                localVarHeaders,
+                (EvaluateTimeOffResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EvaluateTimeOffResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status 
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <returns>Task of EvaluateTimeOffResponse</returns>
+        
+        public async System.Threading.Tasks.Task<EvaluateTimeOffResponse> GetWorkforcemanagementTimeoffrequestsEvaluateJobAsync (string jobId)
+        {
+             ApiResponse<EvaluateTimeOffResponse> localVarResponse = await GetWorkforcemanagementTimeoffrequestsEvaluateJobAsyncWithHttpInfo(jobId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Query the status of time-off request evaluation job operation. Only the user who started the operation can query the status 
+        /// Job details are only retained if the initial request returned a 202 ACCEPTED response
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <returns>Task of ApiResponse (EvaluateTimeOffResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<EvaluateTimeOffResponse>> GetWorkforcemanagementTimeoffrequestsEvaluateJobAsyncWithHttpInfo (string jobId)
+        { 
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling WorkforceManagementApi->GetWorkforcemanagementTimeoffrequestsEvaluateJob");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementTimeoffrequestsEvaluateJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetWorkforcemanagementTimeoffrequestsEvaluateJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetWorkforcemanagementTimeoffrequestsEvaluateJob: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EvaluateTimeOffResponse>(localVarStatusCode,
+                localVarHeaders,
+                (EvaluateTimeOffResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EvaluateTimeOffResponse)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -68855,6 +72415,234 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Update admin self-scheduling settings for a management unit 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit</param>
+        /// <param name="body">body</param>
+        /// <returns>SelfScheduleManagementUnitSettings</returns>
+        
+        public SelfScheduleManagementUnitSettings PatchWorkforcemanagementManagementunitSelfscheduleSettings (string managementUnitId, SelfScheduleManagementUnitSettingsRequest body)
+        {
+             ApiResponse<SelfScheduleManagementUnitSettings> localVarResponse = PatchWorkforcemanagementManagementunitSelfscheduleSettingsWithHttpInfo(managementUnitId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update admin self-scheduling settings for a management unit 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit</param>
+        /// <param name="body">body</param>
+        /// <returns>ApiResponse of SelfScheduleManagementUnitSettings</returns>
+        
+        public ApiResponse< SelfScheduleManagementUnitSettings > PatchWorkforcemanagementManagementunitSelfscheduleSettingsWithHttpInfo (string managementUnitId, SelfScheduleManagementUnitSettingsRequest body)
+        { 
+            // verify the required parameter 'managementUnitId' is set
+            if (managementUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'managementUnitId' when calling WorkforceManagementApi->PatchWorkforcemanagementManagementunitSelfscheduleSettings");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PatchWorkforcemanagementManagementunitSelfscheduleSettings");
+
+            var localVarPath = "/api/v2/workforcemanagement/managementunits/{managementUnitId}/selfschedule/settings";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (managementUnitId != null) localVarPathParams.Add("managementUnitId", this.Configuration.ApiClient.ParameterToString(managementUnitId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchWorkforcemanagementManagementunitSelfscheduleSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchWorkforcemanagementManagementunitSelfscheduleSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchWorkforcemanagementManagementunitSelfscheduleSettings: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleManagementUnitSettings>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleManagementUnitSettings) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleManagementUnitSettings)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Update admin self-scheduling settings for a management unit 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of SelfScheduleManagementUnitSettings</returns>
+        
+        public async System.Threading.Tasks.Task<SelfScheduleManagementUnitSettings> PatchWorkforcemanagementManagementunitSelfscheduleSettingsAsync (string managementUnitId, SelfScheduleManagementUnitSettingsRequest body)
+        {
+             ApiResponse<SelfScheduleManagementUnitSettings> localVarResponse = await PatchWorkforcemanagementManagementunitSelfscheduleSettingsAsyncWithHttpInfo(managementUnitId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Update admin self-scheduling settings for a management unit 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of ApiResponse (SelfScheduleManagementUnitSettings)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<SelfScheduleManagementUnitSettings>> PatchWorkforcemanagementManagementunitSelfscheduleSettingsAsyncWithHttpInfo (string managementUnitId, SelfScheduleManagementUnitSettingsRequest body)
+        { 
+            // verify the required parameter 'managementUnitId' is set
+            if (managementUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'managementUnitId' when calling WorkforceManagementApi->PatchWorkforcemanagementManagementunitSelfscheduleSettings");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PatchWorkforcemanagementManagementunitSelfscheduleSettings");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/managementunits/{managementUnitId}/selfschedule/settings";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (managementUnitId != null) localVarPathParams.Add("managementUnitId", this.Configuration.ApiClient.ParameterToString(managementUnitId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchWorkforcemanagementManagementunitSelfscheduleSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchWorkforcemanagementManagementunitSelfscheduleSettings: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchWorkforcemanagementManagementunitSelfscheduleSettings: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleManagementUnitSettings>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleManagementUnitSettings) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleManagementUnitSettings)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Updates a time off limit object. 
         /// Updates time off limit object properties, but not daily values. Deprecated: Updating defaultLimitMinutes is no longer supported
         /// </summary>
@@ -71262,6 +75050,234 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Update status of time-off request evaluation job operation 
+        /// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <param name="body">The request body</param>
+        /// <returns>EvaluateTimeOffJobResponse</returns>
+        
+        public EvaluateTimeOffJobResponse PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus (string jobId, UpdateEvaluateTimeOffJobStatus body)
+        {
+             ApiResponse<EvaluateTimeOffJobResponse> localVarResponse = PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusWithHttpInfo(jobId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update status of time-off request evaluation job operation 
+        /// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <param name="body">The request body</param>
+        /// <returns>ApiResponse of EvaluateTimeOffJobResponse</returns>
+        
+        public ApiResponse< EvaluateTimeOffJobResponse > PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusWithHttpInfo (string jobId, UpdateEvaluateTimeOffJobStatus body)
+        { 
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling WorkforceManagementApi->PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus");
+
+            var localVarPath = "/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}/status";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EvaluateTimeOffJobResponse>(localVarStatusCode,
+                localVarHeaders,
+                (EvaluateTimeOffJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EvaluateTimeOffJobResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Update status of time-off request evaluation job operation 
+        /// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <param name="body">The request body</param>
+        /// <returns>Task of EvaluateTimeOffJobResponse</returns>
+        
+        public async System.Threading.Tasks.Task<EvaluateTimeOffJobResponse> PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusAsync (string jobId, UpdateEvaluateTimeOffJobStatus body)
+        {
+             ApiResponse<EvaluateTimeOffJobResponse> localVarResponse = await PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusAsyncWithHttpInfo(jobId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Update status of time-off request evaluation job operation 
+        /// This endpoint acknowledges the cancellation request, but does not wait for the job to stop. A successful response only indicates that the cancellation has been requested. The job may continue running until it reaches a cancellation point and terminates
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job id.</param>
+        /// <param name="body">The request body</param>
+        /// <returns>Task of ApiResponse (EvaluateTimeOffJobResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<EvaluateTimeOffJobResponse>> PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatusAsyncWithHttpInfo (string jobId, UpdateEvaluateTimeOffJobStatus body)
+        { 
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling WorkforceManagementApi->PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/timeoffrequests/evaluate/jobs/{jobId}/status";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchWorkforcemanagementTimeoffrequestsEvaluateJobStatus: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EvaluateTimeOffJobResponse>(localVarStatusCode,
+                localVarHeaders,
+                (EvaluateTimeOffJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EvaluateTimeOffJobResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Update agent unavailable times 
         /// 
         /// </summary>
@@ -73246,6 +77262,234 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<WfmHistoricalAdherenceBulkResponse>(localVarStatusCode,
                 localVarHeaders,
                 (WfmHistoricalAdherenceBulkResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(WfmHistoricalAdherenceBulkResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Submit an adherence adjustment on behalf of the requested agent 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId">The ID of the agent</param>
+        /// <param name="body">body</param>
+        /// <returns>AdherenceAdjustment</returns>
+        
+        public AdherenceAdjustment PostWorkforcemanagementAgentAdherenceAdjustments (string agentId, AddAdherenceAdjustmentAdminRequest body)
+        {
+             ApiResponse<AdherenceAdjustment> localVarResponse = PostWorkforcemanagementAgentAdherenceAdjustmentsWithHttpInfo(agentId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Submit an adherence adjustment on behalf of the requested agent 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId">The ID of the agent</param>
+        /// <param name="body">body</param>
+        /// <returns>ApiResponse of AdherenceAdjustment</returns>
+        
+        public ApiResponse< AdherenceAdjustment > PostWorkforcemanagementAgentAdherenceAdjustmentsWithHttpInfo (string agentId, AddAdherenceAdjustmentAdminRequest body)
+        { 
+            // verify the required parameter 'agentId' is set
+            if (agentId == null)
+                throw new ApiException(400, "Missing required parameter 'agentId' when calling WorkforceManagementApi->PostWorkforcemanagementAgentAdherenceAdjustments");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PostWorkforcemanagementAgentAdherenceAdjustments");
+
+            var localVarPath = "/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (agentId != null) localVarPathParams.Add("agentId", this.Configuration.ApiClient.ParameterToString(agentId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementAgentAdherenceAdjustments: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostWorkforcemanagementAgentAdherenceAdjustments: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementAgentAdherenceAdjustments: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AdherenceAdjustment>(localVarStatusCode,
+                localVarHeaders,
+                (AdherenceAdjustment) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AdherenceAdjustment)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Submit an adherence adjustment on behalf of the requested agent 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId">The ID of the agent</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of AdherenceAdjustment</returns>
+        
+        public async System.Threading.Tasks.Task<AdherenceAdjustment> PostWorkforcemanagementAgentAdherenceAdjustmentsAsync (string agentId, AddAdherenceAdjustmentAdminRequest body)
+        {
+             ApiResponse<AdherenceAdjustment> localVarResponse = await PostWorkforcemanagementAgentAdherenceAdjustmentsAsyncWithHttpInfo(agentId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Submit an adherence adjustment on behalf of the requested agent 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="agentId">The ID of the agent</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of ApiResponse (AdherenceAdjustment)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<AdherenceAdjustment>> PostWorkforcemanagementAgentAdherenceAdjustmentsAsyncWithHttpInfo (string agentId, AddAdherenceAdjustmentAdminRequest body)
+        { 
+            // verify the required parameter 'agentId' is set
+            if (agentId == null)
+                throw new ApiException(400, "Missing required parameter 'agentId' when calling WorkforceManagementApi->PostWorkforcemanagementAgentAdherenceAdjustments");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PostWorkforcemanagementAgentAdherenceAdjustments");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (agentId != null) localVarPathParams.Add("agentId", this.Configuration.ApiClient.ParameterToString(agentId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementAgentAdherenceAdjustments: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostWorkforcemanagementAgentAdherenceAdjustments: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementAgentAdherenceAdjustments: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AdherenceAdjustment>(localVarStatusCode,
+                localVarHeaders,
+                (AdherenceAdjustment) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AdherenceAdjustment)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -76175,11 +80419,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">body</param>
+        /// <param name="expand">Include to access additional data on the agent schedules (optional)</param>
         /// <returns>BuCurrentAgentScheduleSearchResponse</returns>
         
-        public BuCurrentAgentScheduleSearchResponse PostWorkforcemanagementAgentschedulesMine (BuGetCurrentAgentScheduleRequest body)
+        public BuCurrentAgentScheduleSearchResponse PostWorkforcemanagementAgentschedulesMine (BuGetCurrentAgentScheduleRequest body, List<string> expand = null)
         {
-             ApiResponse<BuCurrentAgentScheduleSearchResponse> localVarResponse = PostWorkforcemanagementAgentschedulesMineWithHttpInfo(body);
+             ApiResponse<BuCurrentAgentScheduleSearchResponse> localVarResponse = PostWorkforcemanagementAgentschedulesMineWithHttpInfo(body, expand);
              return localVarResponse.Data;
         }
 
@@ -76189,9 +80434,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">body</param>
+        /// <param name="expand">Include to access additional data on the agent schedules (optional)</param>
         /// <returns>ApiResponse of BuCurrentAgentScheduleSearchResponse</returns>
         
-        public ApiResponse< BuCurrentAgentScheduleSearchResponse > PostWorkforcemanagementAgentschedulesMineWithHttpInfo (BuGetCurrentAgentScheduleRequest body)
+        public ApiResponse< BuCurrentAgentScheduleSearchResponse > PostWorkforcemanagementAgentschedulesMineWithHttpInfo (BuGetCurrentAgentScheduleRequest body, List<string> expand = null)
         { 
             // verify the required parameter 'body' is set
             if (body == null)
@@ -76231,6 +80477,7 @@ namespace PureCloudPlatform.Client.V2.Api
             // Path params
 
             // Query params
+            if (expand != null) expand.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expand", this.Configuration.ApiClient.ParameterToString(obj))); });
 
             // Header params
 
@@ -76281,11 +80528,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">body</param>
+        /// <param name="expand">Include to access additional data on the agent schedules (optional)</param>
         /// <returns>Task of BuCurrentAgentScheduleSearchResponse</returns>
         
-        public async System.Threading.Tasks.Task<BuCurrentAgentScheduleSearchResponse> PostWorkforcemanagementAgentschedulesMineAsync (BuGetCurrentAgentScheduleRequest body)
+        public async System.Threading.Tasks.Task<BuCurrentAgentScheduleSearchResponse> PostWorkforcemanagementAgentschedulesMineAsync (BuGetCurrentAgentScheduleRequest body, List<string> expand = null)
         {
-             ApiResponse<BuCurrentAgentScheduleSearchResponse> localVarResponse = await PostWorkforcemanagementAgentschedulesMineAsyncWithHttpInfo(body);
+             ApiResponse<BuCurrentAgentScheduleSearchResponse> localVarResponse = await PostWorkforcemanagementAgentschedulesMineAsyncWithHttpInfo(body, expand);
              return localVarResponse.Data;
 
         }
@@ -76296,9 +80544,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">body</param>
+        /// <param name="expand">Include to access additional data on the agent schedules (optional)</param>
         /// <returns>Task of ApiResponse (BuCurrentAgentScheduleSearchResponse)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<BuCurrentAgentScheduleSearchResponse>> PostWorkforcemanagementAgentschedulesMineAsyncWithHttpInfo (BuGetCurrentAgentScheduleRequest body)
+        public async System.Threading.Tasks.Task<ApiResponse<BuCurrentAgentScheduleSearchResponse>> PostWorkforcemanagementAgentschedulesMineAsyncWithHttpInfo (BuGetCurrentAgentScheduleRequest body, List<string> expand = null)
         { 
             // verify the required parameter 'body' is set
             if (body == null)
@@ -76339,6 +80588,7 @@ namespace PureCloudPlatform.Client.V2.Api
             // Path params
 
             // Query params
+            if (expand != null) expand.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expand", this.Configuration.ApiClient.ParameterToString(obj))); });
 
             // Header params
 
@@ -77465,6 +81715,237 @@ namespace PureCloudPlatform.Client.V2.Api
                 throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
             else if (localVarStatusCode == 0)
                 throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementBusinessunitActivityplanDeletionsJobs: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<ActivityPlanJobResponse>(localVarStatusCode,
+                localVarHeaders,
+                (ActivityPlanJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(ActivityPlanJobResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Delete an occurrence for the activity plan 
+        /// Triggers a job to delete an occurrence of the activity plan. The activity plan cannot be updated until the job completes
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <returns>ActivityPlanJobResponse</returns>
+        
+        public ActivityPlanJobResponse PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs (string businessUnitId, string activityPlanId, string occurrenceId)
+        {
+             ApiResponse<ActivityPlanJobResponse> localVarResponse = PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobsWithHttpInfo(businessUnitId, activityPlanId, occurrenceId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete an occurrence for the activity plan 
+        /// Triggers a job to delete an occurrence of the activity plan. The activity plan cannot be updated until the job completes
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <returns>ApiResponse of ActivityPlanJobResponse</returns>
+        
+        public ApiResponse< ActivityPlanJobResponse > PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobsWithHttpInfo (string businessUnitId, string activityPlanId, string occurrenceId)
+        { 
+            // verify the required parameter 'businessUnitId' is set
+            if (businessUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'businessUnitId' when calling WorkforceManagementApi->PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs");
+            // verify the required parameter 'activityPlanId' is set
+            if (activityPlanId == null)
+                throw new ApiException(400, "Missing required parameter 'activityPlanId' when calling WorkforceManagementApi->PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs");
+            // verify the required parameter 'occurrenceId' is set
+            if (occurrenceId == null)
+                throw new ApiException(400, "Missing required parameter 'occurrenceId' when calling WorkforceManagementApi->PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs");
+
+            var localVarPath = "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/deletions/jobs";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (businessUnitId != null) localVarPathParams.Add("businessUnitId", this.Configuration.ApiClient.ParameterToString(businessUnitId));
+            if (activityPlanId != null) localVarPathParams.Add("activityPlanId", this.Configuration.ApiClient.ParameterToString(activityPlanId));
+            if (occurrenceId != null) localVarPathParams.Add("occurrenceId", this.Configuration.ApiClient.ParameterToString(occurrenceId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<ActivityPlanJobResponse>(localVarStatusCode,
+                localVarHeaders,
+                (ActivityPlanJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(ActivityPlanJobResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Delete an occurrence for the activity plan 
+        /// Triggers a job to delete an occurrence of the activity plan. The activity plan cannot be updated until the job completes
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <returns>Task of ActivityPlanJobResponse</returns>
+        
+        public async System.Threading.Tasks.Task<ActivityPlanJobResponse> PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobsAsync (string businessUnitId, string activityPlanId, string occurrenceId)
+        {
+             ApiResponse<ActivityPlanJobResponse> localVarResponse = await PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobsAsyncWithHttpInfo(businessUnitId, activityPlanId, occurrenceId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Delete an occurrence for the activity plan 
+        /// Triggers a job to delete an occurrence of the activity plan. The activity plan cannot be updated until the job completes
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="activityPlanId">The ID of the activity plan</param>
+        /// <param name="occurrenceId">The ID of the activity plan occurrence</param>
+        /// <returns>Task of ApiResponse (ActivityPlanJobResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<ActivityPlanJobResponse>> PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobsAsyncWithHttpInfo (string businessUnitId, string activityPlanId, string occurrenceId)
+        { 
+            // verify the required parameter 'businessUnitId' is set
+            if (businessUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'businessUnitId' when calling WorkforceManagementApi->PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs");
+            
+            // verify the required parameter 'activityPlanId' is set
+            if (activityPlanId == null)
+                throw new ApiException(400, "Missing required parameter 'activityPlanId' when calling WorkforceManagementApi->PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs");
+            
+            // verify the required parameter 'occurrenceId' is set
+            if (occurrenceId == null)
+                throw new ApiException(400, "Missing required parameter 'occurrenceId' when calling WorkforceManagementApi->PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/businessunits/{businessUnitId}/activityplans/{activityPlanId}/occurrences/{occurrenceId}/deletions/jobs";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (businessUnitId != null) localVarPathParams.Add("businessUnitId", this.Configuration.ApiClient.ParameterToString(businessUnitId));
+            if (activityPlanId != null) localVarPathParams.Add("activityPlanId", this.Configuration.ApiClient.ParameterToString(activityPlanId));
+            if (occurrenceId != null) localVarPathParams.Add("occurrenceId", this.Configuration.ApiClient.ParameterToString(occurrenceId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementBusinessunitActivityplanOccurrenceDeletionsJobs: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
 
             return new ApiResponse<ActivityPlanJobResponse>(localVarStatusCode,
                 localVarHeaders,
@@ -81947,6 +86428,234 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<Object>(localVarStatusCode,
                 localVarHeaders,
                 null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Creates signed upload URLs for importing hourly and daily forecasts for a capacity plan 
+        /// Returns two upload URLs, one for the hourly forecast and one for the daily forecast. Once both uploads are complete, call POST /capacityplans (new capacity plan) or PATCH /capacityplans/{capacityPlanId} (existing capacity plan) or POST /capacityplans/{capacityPlanId}/copy (copy capacity plan) with both upload keys in importedForecast
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="body">body</param>
+        /// <returns>CapacityPlanForecastImportUploadResponse</returns>
+        
+        public CapacityPlanForecastImportUploadResponse PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls (string businessUnitId, CapacityPlanForecastImportUploadRequest body)
+        {
+             ApiResponse<CapacityPlanForecastImportUploadResponse> localVarResponse = PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurlsWithHttpInfo(businessUnitId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Creates signed upload URLs for importing hourly and daily forecasts for a capacity plan 
+        /// Returns two upload URLs, one for the hourly forecast and one for the daily forecast. Once both uploads are complete, call POST /capacityplans (new capacity plan) or PATCH /capacityplans/{capacityPlanId} (existing capacity plan) or POST /capacityplans/{capacityPlanId}/copy (copy capacity plan) with both upload keys in importedForecast
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="body">body</param>
+        /// <returns>ApiResponse of CapacityPlanForecastImportUploadResponse</returns>
+        
+        public ApiResponse< CapacityPlanForecastImportUploadResponse > PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurlsWithHttpInfo (string businessUnitId, CapacityPlanForecastImportUploadRequest body)
+        { 
+            // verify the required parameter 'businessUnitId' is set
+            if (businessUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'businessUnitId' when calling WorkforceManagementApi->PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls");
+
+            var localVarPath = "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/forecast/uploadurls";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (businessUnitId != null) localVarPathParams.Add("businessUnitId", this.Configuration.ApiClient.ParameterToString(businessUnitId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CapacityPlanForecastImportUploadResponse>(localVarStatusCode,
+                localVarHeaders,
+                (CapacityPlanForecastImportUploadResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CapacityPlanForecastImportUploadResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Creates signed upload URLs for importing hourly and daily forecasts for a capacity plan 
+        /// Returns two upload URLs, one for the hourly forecast and one for the daily forecast. Once both uploads are complete, call POST /capacityplans (new capacity plan) or PATCH /capacityplans/{capacityPlanId} (existing capacity plan) or POST /capacityplans/{capacityPlanId}/copy (copy capacity plan) with both upload keys in importedForecast
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of CapacityPlanForecastImportUploadResponse</returns>
+        
+        public async System.Threading.Tasks.Task<CapacityPlanForecastImportUploadResponse> PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurlsAsync (string businessUnitId, CapacityPlanForecastImportUploadRequest body)
+        {
+             ApiResponse<CapacityPlanForecastImportUploadResponse> localVarResponse = await PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurlsAsyncWithHttpInfo(businessUnitId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Creates signed upload URLs for importing hourly and daily forecasts for a capacity plan 
+        /// Returns two upload URLs, one for the hourly forecast and one for the daily forecast. Once both uploads are complete, call POST /capacityplans (new capacity plan) or PATCH /capacityplans/{capacityPlanId} (existing capacity plan) or POST /capacityplans/{capacityPlanId}/copy (copy capacity plan) with both upload keys in importedForecast
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="businessUnitId">The ID of the business unit</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of ApiResponse (CapacityPlanForecastImportUploadResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<CapacityPlanForecastImportUploadResponse>> PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurlsAsyncWithHttpInfo (string businessUnitId, CapacityPlanForecastImportUploadRequest body)
+        { 
+            // verify the required parameter 'businessUnitId' is set
+            if (businessUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'businessUnitId' when calling WorkforceManagementApi->PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/businessunits/{businessUnitId}/capacityplans/forecast/uploadurls";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (businessUnitId != null) localVarPathParams.Add("businessUnitId", this.Configuration.ApiClient.ParameterToString(businessUnitId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementBusinessunitCapacityplansForecastUploadurls: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CapacityPlanForecastImportUploadResponse>(localVarStatusCode,
+                localVarHeaders,
+                (CapacityPlanForecastImportUploadResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CapacityPlanForecastImportUploadResponse)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -98357,6 +103066,234 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Evaluate a list of time-off requests for auto-approval 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit.</param>
+        /// <param name="body">body</param>
+        /// <returns>EvaluateTimeOffJobResponse</returns>
+        
+        public EvaluateTimeOffJobResponse PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs (string managementUnitId, EvaluateTimeOffRequest body)
+        {
+             ApiResponse<EvaluateTimeOffJobResponse> localVarResponse = PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsWithHttpInfo(managementUnitId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Evaluate a list of time-off requests for auto-approval 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit.</param>
+        /// <param name="body">body</param>
+        /// <returns>ApiResponse of EvaluateTimeOffJobResponse</returns>
+        
+        public ApiResponse< EvaluateTimeOffJobResponse > PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsWithHttpInfo (string managementUnitId, EvaluateTimeOffRequest body)
+        { 
+            // verify the required parameter 'managementUnitId' is set
+            if (managementUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'managementUnitId' when calling WorkforceManagementApi->PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs");
+
+            var localVarPath = "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/evaluate/jobs";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (managementUnitId != null) localVarPathParams.Add("managementUnitId", this.Configuration.ApiClient.ParameterToString(managementUnitId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EvaluateTimeOffJobResponse>(localVarStatusCode,
+                localVarHeaders,
+                (EvaluateTimeOffJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EvaluateTimeOffJobResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Evaluate a list of time-off requests for auto-approval 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit.</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of EvaluateTimeOffJobResponse</returns>
+        
+        public async System.Threading.Tasks.Task<EvaluateTimeOffJobResponse> PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsAsync (string managementUnitId, EvaluateTimeOffRequest body)
+        {
+             ApiResponse<EvaluateTimeOffJobResponse> localVarResponse = await PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsAsyncWithHttpInfo(managementUnitId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Evaluate a list of time-off requests for auto-approval 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="managementUnitId">The ID of the management unit.</param>
+        /// <param name="body">body</param>
+        /// <returns>Task of ApiResponse (EvaluateTimeOffJobResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<EvaluateTimeOffJobResponse>> PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobsAsyncWithHttpInfo (string managementUnitId, EvaluateTimeOffRequest body)
+        { 
+            // verify the required parameter 'managementUnitId' is set
+            if (managementUnitId == null)
+                throw new ApiException(400, "Missing required parameter 'managementUnitId' when calling WorkforceManagementApi->PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/managementunits/{managementUnitId}/timeoffrequests/evaluate/jobs";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (managementUnitId != null) localVarPathParams.Add("managementUnitId", this.Configuration.ApiClient.ParameterToString(managementUnitId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementManagementunitTimeoffrequestsEvaluateJobs: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<EvaluateTimeOffJobResponse>(localVarStatusCode,
+                localVarHeaders,
+                (EvaluateTimeOffJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(EvaluateTimeOffJobResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Retrieves integration statuses for a list of time off requests 
         /// 
         /// </summary>
@@ -102796,6 +107733,436 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<AgentSchedulingPreferenceListing>(localVarStatusCode,
                 localVarHeaders,
                 (AgentSchedulingPreferenceListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AgentSchedulingPreferenceListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Agent starts an async job to edit a shift request by updating the start time of one or more activities. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The request body</param>
+        /// <returns>SelfScheduleJob</returns>
+        
+        public SelfScheduleJob PostWorkforcemanagementSelfscheduleJobs (SelfScheduleJobRequest body)
+        {
+             ApiResponse<SelfScheduleJob> localVarResponse = PostWorkforcemanagementSelfscheduleJobsWithHttpInfo(body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Agent starts an async job to edit a shift request by updating the start time of one or more activities. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The request body</param>
+        /// <returns>ApiResponse of SelfScheduleJob</returns>
+        
+        public ApiResponse< SelfScheduleJob > PostWorkforcemanagementSelfscheduleJobsWithHttpInfo (SelfScheduleJobRequest body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PostWorkforcemanagementSelfscheduleJobs");
+
+            var localVarPath = "/api/v2/workforcemanagement/selfschedule/jobs";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementSelfscheduleJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostWorkforcemanagementSelfscheduleJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementSelfscheduleJobs: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleJob>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleJob) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleJob)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Agent starts an async job to edit a shift request by updating the start time of one or more activities. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The request body</param>
+        /// <returns>Task of SelfScheduleJob</returns>
+        
+        public async System.Threading.Tasks.Task<SelfScheduleJob> PostWorkforcemanagementSelfscheduleJobsAsync (SelfScheduleJobRequest body)
+        {
+             ApiResponse<SelfScheduleJob> localVarResponse = await PostWorkforcemanagementSelfscheduleJobsAsyncWithHttpInfo(body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Agent starts an async job to edit a shift request by updating the start time of one or more activities. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The request body</param>
+        /// <returns>Task of ApiResponse (SelfScheduleJob)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<SelfScheduleJob>> PostWorkforcemanagementSelfscheduleJobsAsyncWithHttpInfo (SelfScheduleJobRequest body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PostWorkforcemanagementSelfscheduleJobs");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/selfschedule/jobs";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementSelfscheduleJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostWorkforcemanagementSelfscheduleJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementSelfscheduleJobs: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleJob>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleJob) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleJob)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Agent starts async job to search for best time for offers 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The request body</param>
+        /// <returns>SelfScheduleOffersJob</returns>
+        
+        public SelfScheduleOffersJob PostWorkforcemanagementSelfscheduleOffersJobs (SelfScheduleOffersJobRequest body)
+        {
+             ApiResponse<SelfScheduleOffersJob> localVarResponse = PostWorkforcemanagementSelfscheduleOffersJobsWithHttpInfo(body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Agent starts async job to search for best time for offers 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The request body</param>
+        /// <returns>ApiResponse of SelfScheduleOffersJob</returns>
+        
+        public ApiResponse< SelfScheduleOffersJob > PostWorkforcemanagementSelfscheduleOffersJobsWithHttpInfo (SelfScheduleOffersJobRequest body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PostWorkforcemanagementSelfscheduleOffersJobs");
+
+            var localVarPath = "/api/v2/workforcemanagement/selfschedule/offers/jobs";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementSelfscheduleOffersJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostWorkforcemanagementSelfscheduleOffersJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementSelfscheduleOffersJobs: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleOffersJob>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleOffersJob) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleOffersJob)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Agent starts async job to search for best time for offers 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The request body</param>
+        /// <returns>Task of SelfScheduleOffersJob</returns>
+        
+        public async System.Threading.Tasks.Task<SelfScheduleOffersJob> PostWorkforcemanagementSelfscheduleOffersJobsAsync (SelfScheduleOffersJobRequest body)
+        {
+             ApiResponse<SelfScheduleOffersJob> localVarResponse = await PostWorkforcemanagementSelfscheduleOffersJobsAsyncWithHttpInfo(body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Agent starts async job to search for best time for offers 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The request body</param>
+        /// <returns>Task of ApiResponse (SelfScheduleOffersJob)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<SelfScheduleOffersJob>> PostWorkforcemanagementSelfscheduleOffersJobsAsyncWithHttpInfo (SelfScheduleOffersJobRequest body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling WorkforceManagementApi->PostWorkforcemanagementSelfscheduleOffersJobs");
+            
+
+            var localVarPath = "/api/v2/workforcemanagement/selfschedule/offers/jobs";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementSelfscheduleOffersJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostWorkforcemanagementSelfscheduleOffersJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostWorkforcemanagementSelfscheduleOffersJobs: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<SelfScheduleOffersJob>(localVarStatusCode,
+                localVarHeaders,
+                (SelfScheduleOffersJob) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfScheduleOffersJob)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }

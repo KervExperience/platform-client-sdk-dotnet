@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.WrapupDetailEventTopicWrapupEvent
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -29,7 +30,11 @@
 | **ConversationExternalContactIds** | **List&lt;string&gt;** |  | [optional] |
 | **ConversationExternalOrganizationIds** | **List&lt;string&gt;** |  | [optional] |
 | **UtilizationLabel** | **string** |  | [optional] |
+| **OutboundCampaignId** | **string** |  | [optional] |
+| **OutboundContactListId** | **string** |  | [optional] |
+| **OutboundContactId** | **string** |  | [optional] |
+| **OutboundDivisionId** | **string** |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

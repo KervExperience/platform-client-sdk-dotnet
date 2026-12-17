@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -267,7 +268,7 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="Quantity">Quantity of the item..</param>
         /// <param name="UnitOfMeasure">Unit of Measure..</param>
         /// <param name="Amount">Amount..</param>
-        public BillingInvoiceItem(BillingProduct Product = null, string Description = null, String DateTransacted = null, String DateStart = null, String DateEnd = null, NamedEntity Organization = null, int? Quantity = null, UnitOfMeasureEnum? UnitOfMeasure = null, double? Amount = null)
+        public BillingInvoiceItem(BillingProduct Product = null, string Description = null, String DateTransacted = null, String DateStart = null, String DateEnd = null, NamedEntity Organization = null, double? Quantity = null, UnitOfMeasureEnum? UnitOfMeasure = null, double? Amount = null)
         {
             this.Product = Product;
             this.Description = Description;
@@ -351,7 +352,7 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         /// <value>Quantity of the item.</value>
         [DataMember(Name="quantity", EmitDefaultValue=false)]
-        public int? Quantity { get; set; }
+        public double? Quantity { get; set; }
 
 
 

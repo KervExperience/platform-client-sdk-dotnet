@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -155,6 +156,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "BOT")]
             Bot,
+            
+            /// <summary>
+            /// Enum Businessprocess for "BUSINESSPROCESS"
+            /// </summary>
+            [EnumMember(Value = "BUSINESSPROCESS")]
+            Businessprocess,
             
             /// <summary>
             /// Enum Commonmodule for "COMMONMODULE"

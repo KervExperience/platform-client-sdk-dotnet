@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.QueueConversationCallbackEventTopicCallbackMediaParticipant
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -55,7 +56,8 @@
 | **TimeoutSeconds** | **long?** |  | [optional] |
 | **CallbackScheduledTime** | **DateTime?** |  | [optional] |
 | **AutomatedCallbackConfigId** | **string** |  | [optional] |
+| **PublicIpAddress** | **string** |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

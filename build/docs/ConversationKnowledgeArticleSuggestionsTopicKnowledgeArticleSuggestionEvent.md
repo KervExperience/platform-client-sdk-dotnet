@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.ConversationKnowledgeArticleSuggestionsTopicKnowledgeArticleSuggestionEvent
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -16,7 +17,8 @@
 | **Feedback** | [**ConversationKnowledgeArticleSuggestionsTopicSuggestionFeedback**](ConversationKnowledgeArticleSuggestionsTopicSuggestionFeedback) |  | [optional] |
 | **KnowledgeArticle** | [**ConversationKnowledgeArticleSuggestionsTopicSuggestedArticle**](ConversationKnowledgeArticleSuggestionsTopicSuggestedArticle) |  | [optional] |
 | **ActiveIntent** | [**ConversationKnowledgeArticleSuggestionsTopicSuggestedIntent**](ConversationKnowledgeArticleSuggestionsTopicSuggestedIntent) |  | [optional] |
+| **ActiveSentiment** | [**ConversationKnowledgeArticleSuggestionsTopicActiveSentiment**](ConversationKnowledgeArticleSuggestionsTopicActiveSentiment) |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

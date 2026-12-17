@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.CampaignRuleEntityListing
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -11,12 +12,12 @@
 | **PageNumber** | **int?** |  | [optional] |
 | **Total** | **long?** |  | [optional] |
 | **FirstUri** | **string** |  | [optional] |
+| **SelfUri** | **string** |  | [optional] |
 | **NextUri** | **string** |  | [optional] |
 | **PreviousUri** | **string** |  | [optional] |
 | **LastUri** | **string** |  | [optional] |
-| **SelfUri** | **string** |  | [optional] |
 | **PageCount** | **int?** |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

@@ -46,8 +46,12 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetQualityPublishedforms**](#GetQualityPublishedforms) | **Get** /api/v2/quality/publishedforms | Get the published evaluation forms. |
 | [**GetQualityPublishedformsEvaluation**](#GetQualityPublishedformsEvaluation) | **Get** /api/v2/quality/publishedforms/evaluations/{formId} | Get the most recent published version of an evaluation form. |
 | [**GetQualityPublishedformsEvaluations**](#GetQualityPublishedformsEvaluations) | **Get** /api/v2/quality/publishedforms/evaluations | Get the published evaluation forms. |
+| [**GetQualityPublishedformsEvaluationsDivisionview**](#GetQualityPublishedformsEvaluationsDivisionview) | **Get** /api/v2/quality/publishedforms/evaluations/divisionviews/{evaluationFormId} | Get the most recent published version of an evaluation form across any division. |
+| [**GetQualityPublishedformsEvaluationsDivisionviews**](#GetQualityPublishedformsEvaluationsDivisionviews) | **Get** /api/v2/quality/publishedforms/evaluations/divisionviews | Get the published evaluation forms across any division. |
 | [**GetQualityPublishedformsSurvey**](#GetQualityPublishedformsSurvey) | **Get** /api/v2/quality/publishedforms/surveys/{formId} | Get the most recent published version of a survey form. |
 | [**GetQualityPublishedformsSurveys**](#GetQualityPublishedformsSurveys) | **Get** /api/v2/quality/publishedforms/surveys | Get the published survey forms. |
+| [**GetQualityPublishedformsSurveysDivisionview**](#GetQualityPublishedformsSurveysDivisionview) | **Get** /api/v2/quality/publishedforms/surveys/divisionviews/{surveyFormId} | Get the most recent published version of an enabled survey form across any division. |
+| [**GetQualityPublishedformsSurveysDivisionviews**](#GetQualityPublishedformsSurveysDivisionviews) | **Get** /api/v2/quality/publishedforms/surveys/divisionviews | Get the published and enabled survey forms across any division. |
 | [**GetQualitySurvey**](#GetQualitySurvey) | **Get** /api/v2/quality/surveys/{surveyId} | Get a survey for a conversation |
 | [**GetQualitySurveysScorable**](#GetQualitySurveysScorable) | **Get** /api/v2/quality/surveys/scorable | Get a survey as an end-customer, for the purposes of scoring it. |
 | [**PatchQualityFormsSurvey**](#PatchQualityFormsSurvey) | **Patch** /api/v2/quality/forms/surveys/{formId} | Disable a particular version of a survey form and invalidates any invitations that have already been sent to customers using this version of the form. |
@@ -1658,7 +1662,7 @@ namespace Example
 
 ## GetQualityForms
 
-> [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing) GetQualityForms (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null)
+> [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing) GetQualityForms (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null)
 
 :::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
 This resource has been deprecated
@@ -1700,11 +1704,12 @@ namespace Example
             var expand = expand_example;  // string | If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions (optional) 
             var name = name_example;  // string | Name (optional) 
             var sortOrder = sortOrder_example;  // string | Order to sort results, either asc or desc (optional) 
+            var evaluationFormType = evaluationFormType_example;  // string | Return only forms of this type. (optional) 
 
             try
             { 
                 // Get the list of evaluation forms. If you set \"expand=publishHistory\", then you will be able to get published versions for each corresponding evaluation form.
-                EvaluationFormResponseEntityListing result = apiInstance.GetQualityForms(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder);
+                EvaluationFormResponseEntityListing result = apiInstance.GetQualityForms(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -1729,6 +1734,7 @@ namespace Example
 | **expand** | **string**| If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions | [optional] <br />**Values**: publishHistory |
 | **name** | **string**| Name | [optional]  |
 | **sortOrder** | **string**| Order to sort results, either asc or desc | [optional]  |
+| **evaluationFormType** | **string**| Return only forms of this type. | [optional] <br />**Values**: Traditional, Automated |
 
 ### Return type
 
@@ -1867,7 +1873,7 @@ namespace Example
 
 ## GetQualityFormsEvaluations
 
-> [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing) GetQualityFormsEvaluations (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null)
+> [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing) GetQualityFormsEvaluations (int? pageSize = null, int? pageNumber = null, string sortBy = null, string nextPage = null, string previousPage = null, string expand = null, string name = null, string sortOrder = null, string evaluationFormType = null)
 
 
 Get the list of evaluation forms
@@ -1908,11 +1914,12 @@ namespace Example
             var expand = expand_example;  // string | If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions (optional) 
             var name = name_example;  // string | Name (optional) 
             var sortOrder = sortOrder_example;  // string | Order to sort results, either asc or desc (optional) 
+            var evaluationFormType = evaluationFormType_example;  // string | Return only forms of this type. (optional) 
 
             try
             { 
                 // Get the list of evaluation forms
-                EvaluationFormResponseEntityListing result = apiInstance.GetQualityFormsEvaluations(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder);
+                EvaluationFormResponseEntityListing result = apiInstance.GetQualityFormsEvaluations(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -1937,6 +1944,7 @@ namespace Example
 | **expand** | **string**| If &#39;expand&#x3D;publishHistory&#39;, then each unpublished evaluation form includes a listing of its published versions | [optional] <br />**Values**: publishHistory |
 | **name** | **string**| Name | [optional]  |
 | **sortOrder** | **string**| Order to sort results, either asc or desc | [optional]  |
+| **evaluationFormType** | **string**| Return only forms of this type. | [optional] <br />**Values**: Traditional, Automated |
 
 ### Return type
 
@@ -2592,7 +2600,7 @@ namespace Example
 
 ## GetQualityPublishedforms
 
-> [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing) GetQualityPublishedforms (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null)
+> [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing) GetQualityPublishedforms (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null)
 
 :::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
 This resource has been deprecated
@@ -2630,11 +2638,12 @@ namespace Example
             var pageNumber = 56;  // int? | Page number (optional)  (default to 1)
             var name = name_example;  // string | Name (optional) 
             var onlyLatestPerContext = true;  // bool? | onlyLatestPerContext (optional)  (default to false)
+            var evaluationFormType = evaluationFormType_example;  // string | Return only forms of this type. (optional) 
 
             try
             { 
                 // Get the published evaluation forms.
-                EvaluationFormResponseEntityListing result = apiInstance.GetQualityPublishedforms(pageSize, pageNumber, name, onlyLatestPerContext);
+                EvaluationFormResponseEntityListing result = apiInstance.GetQualityPublishedforms(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -2655,6 +2664,7 @@ namespace Example
 | **pageNumber** | **int?**| Page number | [optional] [default to 1] |
 | **name** | **string**| Name | [optional]  |
 | **onlyLatestPerContext** | **bool?**| onlyLatestPerContext | [optional] [default to false] |
+| **evaluationFormType** | **string**| Return only forms of this type. | [optional] <br />**Values**: Traditional, Automated |
 
 ### Return type
 
@@ -2725,7 +2735,7 @@ namespace Example
 
 ## GetQualityPublishedformsEvaluations
 
-> [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing) GetQualityPublishedformsEvaluations (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null)
+> [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing) GetQualityPublishedformsEvaluations (int? pageSize = null, int? pageNumber = null, string name = null, bool? onlyLatestPerContext = null, string evaluationFormType = null)
 
 
 Get the published evaluation forms.
@@ -2760,11 +2770,12 @@ namespace Example
             var pageNumber = 56;  // int? | Page number (optional)  (default to 1)
             var name = name_example;  // string | Name (optional) 
             var onlyLatestPerContext = true;  // bool? | onlyLatestPerContext (optional)  (default to false)
+            var evaluationFormType = evaluationFormType_example;  // string | Return only forms of this type. (optional) 
 
             try
             { 
                 // Get the published evaluation forms.
-                EvaluationFormResponseEntityListing result = apiInstance.GetQualityPublishedformsEvaluations(pageSize, pageNumber, name, onlyLatestPerContext);
+                EvaluationFormResponseEntityListing result = apiInstance.GetQualityPublishedformsEvaluations(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -2785,10 +2796,145 @@ namespace Example
 | **pageNumber** | **int?**| Page number | [optional] [default to 1] |
 | **name** | **string**| Name | [optional]  |
 | **onlyLatestPerContext** | **bool?**| onlyLatestPerContext | [optional] [default to false] |
+| **evaluationFormType** | **string**| Return only forms of this type. | [optional] <br />**Values**: Traditional, Automated |
 
 ### Return type
 
 [**EvaluationFormResponseEntityListing**](EvaluationFormResponseEntityListing)
+
+
+## GetQualityPublishedformsEvaluationsDivisionview
+
+> [**EvaluationFormDivisionView**](EvaluationFormDivisionView) GetQualityPublishedformsEvaluationsDivisionview (string evaluationFormId)
+
+
+Get the most recent published version of an evaluation form across any division.
+
+Requires ALL permissions: 
+
+* quality:evaluationForm:search
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetQualityPublishedformsEvaluationsDivisionviewExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new QualityApi();
+            var evaluationFormId = evaluationFormId_example;  // string | Evaluation Form ID
+
+            try
+            { 
+                // Get the most recent published version of an evaluation form across any division.
+                EvaluationFormDivisionView result = apiInstance.GetQualityPublishedformsEvaluationsDivisionview(evaluationFormId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling QualityApi.GetQualityPublishedformsEvaluationsDivisionview: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **evaluationFormId** | **string**| Evaluation Form ID |  |
+
+### Return type
+
+[**EvaluationFormDivisionView**](EvaluationFormDivisionView)
+
+
+## GetQualityPublishedformsEvaluationsDivisionviews
+
+> [**EvaluationFormDivisionViewListing**](EvaluationFormDivisionViewListing) GetQualityPublishedformsEvaluationsDivisionviews (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string evaluationFormType = null, string divisionId = null)
+
+
+Get the published evaluation forms across any division.
+
+Requires ALL permissions: 
+
+* quality:evaluationForm:search
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetQualityPublishedformsEvaluationsDivisionviewsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new QualityApi();
+            var id = new List<string>(); // List<string> | A comma-delimited list of valid, published evaluation form ids
+            var pageSize = 56;  // int? | Page size (optional)  (default to 25)
+            var pageNumber = 56;  // int? | Page number (optional)  (default to 1)
+            var name = name_example;  // string | Name (optional) 
+            var evaluationFormType = evaluationFormType_example;  // string | Return only forms of this type. (optional) 
+            var divisionId = divisionId_example;  // string | divisionId (optional) 
+
+            try
+            { 
+                // Get the published evaluation forms across any division.
+                EvaluationFormDivisionViewListing result = apiInstance.GetQualityPublishedformsEvaluationsDivisionviews(id, pageSize, pageNumber, name, evaluationFormType, divisionId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling QualityApi.GetQualityPublishedformsEvaluationsDivisionviews: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**List<string>**](string)| A comma-delimited list of valid, published evaluation form ids |  |
+| **pageSize** | **int?**| Page size | [optional] [default to 25] |
+| **pageNumber** | **int?**| Page number | [optional] [default to 1] |
+| **name** | **string**| Name | [optional]  |
+| **evaluationFormType** | **string**| Return only forms of this type. | [optional] <br />**Values**: Traditional, Automated |
+| **divisionId** | **string**| divisionId | [optional]  |
+
+### Return type
+
+[**EvaluationFormDivisionViewListing**](EvaluationFormDivisionViewListing)
 
 
 ## GetQualityPublishedformsSurvey
@@ -2919,6 +3065,138 @@ namespace Example
 ### Return type
 
 [**SurveyFormEntityListing**](SurveyFormEntityListing)
+
+
+## GetQualityPublishedformsSurveysDivisionview
+
+> [**SurveyFormDivisionView**](SurveyFormDivisionView) GetQualityPublishedformsSurveysDivisionview (string surveyFormId)
+
+
+Get the most recent published version of an enabled survey form across any division.
+
+Requires ALL permissions: 
+
+* quality:surveyForm:search
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetQualityPublishedformsSurveysDivisionviewExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new QualityApi();
+            var surveyFormId = surveyFormId_example;  // string | Survey Form ID
+
+            try
+            { 
+                // Get the most recent published version of an enabled survey form across any division.
+                SurveyFormDivisionView result = apiInstance.GetQualityPublishedformsSurveysDivisionview(surveyFormId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling QualityApi.GetQualityPublishedformsSurveysDivisionview: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **surveyFormId** | **string**| Survey Form ID |  |
+
+### Return type
+
+[**SurveyFormDivisionView**](SurveyFormDivisionView)
+
+
+## GetQualityPublishedformsSurveysDivisionviews
+
+> [**SurveyFormDivisionViewListing**](SurveyFormDivisionViewListing) GetQualityPublishedformsSurveysDivisionviews (List<string> id, int? pageSize = null, int? pageNumber = null, string name = null, string divisionId = null)
+
+
+Get the published and enabled survey forms across any division.
+
+Requires ALL permissions: 
+
+* quality:surveyForm:search
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetQualityPublishedformsSurveysDivisionviewsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new QualityApi();
+            var id = new List<string>(); // List<string> | A comma-delimited list of valid, published evaluation form ids
+            var pageSize = 56;  // int? | Page size (optional)  (default to 25)
+            var pageNumber = 56;  // int? | Page number (optional)  (default to 1)
+            var name = name_example;  // string | Name (optional) 
+            var divisionId = divisionId_example;  // string | divisionId (optional) 
+
+            try
+            { 
+                // Get the published and enabled survey forms across any division.
+                SurveyFormDivisionViewListing result = apiInstance.GetQualityPublishedformsSurveysDivisionviews(id, pageSize, pageNumber, name, divisionId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling QualityApi.GetQualityPublishedformsSurveysDivisionviews: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**List<string>**](string)| A comma-delimited list of valid, published evaluation form ids |  |
+| **pageSize** | **int?**| Page size | [optional] [default to 25] |
+| **pageNumber** | **int?**| Page number | [optional] [default to 1] |
+| **name** | **string**| Name | [optional]  |
+| **divisionId** | **string**| divisionId | [optional]  |
+
+### Return type
+
+[**SurveyFormDivisionViewListing**](SurveyFormDivisionViewListing)
 
 
 ## GetQualitySurvey
@@ -4815,4 +5093,4 @@ namespace Example
 [**ScorableSurvey**](ScorableSurvey)
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

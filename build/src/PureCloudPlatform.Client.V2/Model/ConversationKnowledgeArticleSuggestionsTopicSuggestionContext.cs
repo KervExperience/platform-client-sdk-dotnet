@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -57,10 +58,47 @@ namespace PureCloudPlatform.Client.V2.Model
             Email
         }
         /// <summary>
+        /// Gets or Sets ParticipantType
+        /// </summary>
+        [JsonConverter(typeof(UpgradeSdkEnumConverter))]
+        public enum ParticipantTypeEnum
+        {
+            /// <summary>
+            /// Your SDK version is out of date and an unknown enum value was encountered. 
+            /// Please upgrade the SDK using the command "Upgrade-Package PureCloudApiSdk" 
+            /// in the Package Manager Console
+            /// </summary>
+            [EnumMember(Value = "OUTDATED_SDK_VERSION")]
+            OutdatedSdkVersion,
+            
+            /// <summary>
+            /// Enum Unknown for "UNKNOWN"
+            /// </summary>
+            [EnumMember(Value = "UNKNOWN")]
+            Unknown,
+            
+            /// <summary>
+            /// Enum Agent for "AGENT"
+            /// </summary>
+            [EnumMember(Value = "AGENT")]
+            Agent,
+            
+            /// <summary>
+            /// Enum Customer for "CUSTOMER"
+            /// </summary>
+            [EnumMember(Value = "CUSTOMER")]
+            Customer
+        }
+        /// <summary>
         /// Gets or Sets MediaType
         /// </summary>
         [DataMember(Name="mediaType", EmitDefaultValue=false)]
         public MediaTypeEnum? MediaType { get; set; }
+        /// <summary>
+        /// Gets or Sets ParticipantType
+        /// </summary>
+        [DataMember(Name="participantType", EmitDefaultValue=false)]
+        public ParticipantTypeEnum? ParticipantType { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ConversationKnowledgeArticleSuggestionsTopicSuggestionContext" /> class.
         /// </summary>
@@ -69,23 +107,27 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="UserId">UserId.</param>
         /// <param name="ExternalContactId">ExternalContactId.</param>
         /// <param name="AssistantId">AssistantId.</param>
+        /// <param name="VariationId">VariationId.</param>
         /// <param name="UtteranceId">UtteranceId.</param>
         /// <param name="MessageId">MessageId.</param>
         /// <param name="QueryStatement">QueryStatement.</param>
         /// <param name="Language">Language.</param>
         /// <param name="QueryReformulationContext">QueryReformulationContext.</param>
-        public ConversationKnowledgeArticleSuggestionsTopicSuggestionContext(Guid? QueueId = null, MediaTypeEnum? MediaType = null, Guid? UserId = null, Guid? ExternalContactId = null, Guid? AssistantId = null, Guid? UtteranceId = null, string MessageId = null, string QueryStatement = null, string Language = null, ConversationKnowledgeArticleSuggestionsTopicQueryReformulationContext QueryReformulationContext = null)
+        /// <param name="ParticipantType">ParticipantType.</param>
+        public ConversationKnowledgeArticleSuggestionsTopicSuggestionContext(Guid? QueueId = null, MediaTypeEnum? MediaType = null, Guid? UserId = null, Guid? ExternalContactId = null, Guid? AssistantId = null, Guid? VariationId = null, Guid? UtteranceId = null, string MessageId = null, string QueryStatement = null, string Language = null, ConversationKnowledgeArticleSuggestionsTopicQueryReformulationContext QueryReformulationContext = null, ParticipantTypeEnum? ParticipantType = null)
         {
             this.QueueId = QueueId;
             this.MediaType = MediaType;
             this.UserId = UserId;
             this.ExternalContactId = ExternalContactId;
             this.AssistantId = AssistantId;
+            this.VariationId = VariationId;
             this.UtteranceId = UtteranceId;
             this.MessageId = MessageId;
             this.QueryStatement = QueryStatement;
             this.Language = Language;
             this.QueryReformulationContext = QueryReformulationContext;
+            this.ParticipantType = ParticipantType;
             
         }
         
@@ -122,6 +164,14 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         [DataMember(Name="assistantId", EmitDefaultValue=false)]
         public Guid? AssistantId { get; set; }
+
+
+
+        /// <summary>
+        /// Gets or Sets VariationId
+        /// </summary>
+        [DataMember(Name="variationId", EmitDefaultValue=false)]
+        public Guid? VariationId { get; set; }
 
 
 
@@ -164,6 +214,8 @@ namespace PureCloudPlatform.Client.V2.Model
         public ConversationKnowledgeArticleSuggestionsTopicQueryReformulationContext QueryReformulationContext { get; set; }
 
 
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -178,11 +230,13 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  UserId: ").Append(UserId).Append("\n");
             sb.Append("  ExternalContactId: ").Append(ExternalContactId).Append("\n");
             sb.Append("  AssistantId: ").Append(AssistantId).Append("\n");
+            sb.Append("  VariationId: ").Append(VariationId).Append("\n");
             sb.Append("  UtteranceId: ").Append(UtteranceId).Append("\n");
             sb.Append("  MessageId: ").Append(MessageId).Append("\n");
             sb.Append("  QueryStatement: ").Append(QueryStatement).Append("\n");
             sb.Append("  Language: ").Append(Language).Append("\n");
             sb.Append("  QueryReformulationContext: ").Append(QueryReformulationContext).Append("\n");
+            sb.Append("  ParticipantType: ").Append(ParticipantType).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -249,6 +303,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.AssistantId.Equals(other.AssistantId)
                 ) &&
                 (
+                    this.VariationId == other.VariationId ||
+                    this.VariationId != null &&
+                    this.VariationId.Equals(other.VariationId)
+                ) &&
+                (
                     this.UtteranceId == other.UtteranceId ||
                     this.UtteranceId != null &&
                     this.UtteranceId.Equals(other.UtteranceId)
@@ -272,6 +331,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.QueryReformulationContext == other.QueryReformulationContext ||
                     this.QueryReformulationContext != null &&
                     this.QueryReformulationContext.Equals(other.QueryReformulationContext)
+                ) &&
+                (
+                    this.ParticipantType == other.ParticipantType ||
+                    this.ParticipantType != null &&
+                    this.ParticipantType.Equals(other.ParticipantType)
                 );
         }
 
@@ -301,6 +365,9 @@ namespace PureCloudPlatform.Client.V2.Model
                 if (this.AssistantId != null)
                     hash = hash * 59 + this.AssistantId.GetHashCode();
 
+                if (this.VariationId != null)
+                    hash = hash * 59 + this.VariationId.GetHashCode();
+
                 if (this.UtteranceId != null)
                     hash = hash * 59 + this.UtteranceId.GetHashCode();
 
@@ -315,6 +382,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.QueryReformulationContext != null)
                     hash = hash * 59 + this.QueryReformulationContext.GetHashCode();
+
+                if (this.ParticipantType != null)
+                    hash = hash * 59 + this.ParticipantType.GetHashCode();
 
                 return hash;
             }

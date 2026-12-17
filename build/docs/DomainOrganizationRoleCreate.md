@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.DomainOrganizationRoleCreate
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -18,10 +19,10 @@
 | **BaseLicense** | **string** | Set baseLicense only while updating license using PUT /license endpoint | [optional] |
 | **AddonLicenses** | **List&lt;string&gt;** | Set addonLicenses only while updating license using PUT /license endpoint | [optional] |
 | **DateLicenseLastUpdated** | **DateTime?** | The time that this role licenses were most recently updated using the PUT /license endpoint. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z | [optional] |
-| **Base** | **bool?** |  | [optional] |
 | **Default** | **bool?** |  | [optional] |
+| **Base** | **bool?** |  | [optional] |
 | **SelfUri** | **string** | The URI for this object | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

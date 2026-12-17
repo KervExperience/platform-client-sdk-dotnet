@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.ModifiableRuleProperties
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -14,8 +15,11 @@
 | **SendExitingAlarmNotifications** | **bool?** | Indicates if the alert will send a notification when it is closed. | [optional] |
 | **WaitBetweenNotificationMs** | **long?** | The amount of time in milliseconds to wait between notification. | [optional] |
 | **Conditions** | [**CommonRuleConditions**](CommonRuleConditions) | The set of metric conditions that would trigger an alert. | [optional] |
+| **Muted** | **bool?** | Flag that indicates if the rule is muted. | [optional] |
+| **DateStartMute** | **DateTime?** | Timestamp of when the mute status of the rule should start. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z | [optional] |
+| **DateEndMute** | **DateTime?** | Timestamp of when the mute status of the rule should end. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z | [optional] |
 | **SelfUri** | **string** | The URI for this object | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

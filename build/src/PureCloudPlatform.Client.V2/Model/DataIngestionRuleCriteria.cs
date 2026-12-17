@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -61,7 +62,19 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Googlebusinessprofile for "GoogleBusinessProfile"
             /// </summary>
             [EnumMember(Value = "GoogleBusinessProfile")]
-            Googlebusinessprofile
+            Googlebusinessprofile,
+            
+            /// <summary>
+            /// Enum Linkedin for "LinkedIn"
+            /// </summary>
+            [EnumMember(Value = "LinkedIn")]
+            Linkedin,
+            
+            /// <summary>
+            /// Enum Youtube for "YouTube"
+            /// </summary>
+            [EnumMember(Value = "YouTube")]
+            Youtube
         }
         /// <summary>
         /// The effective platform for the data ingestion rule.

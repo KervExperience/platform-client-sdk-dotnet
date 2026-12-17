@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.TwitterDataIngestionRuleVersionResponse
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -15,10 +16,10 @@
 | **DateModified** | **DateTime?** | Timestamp indicating when the data ingestion rule was last updated. Date time is represented as an ISO-8601 string. For example: yyyy-MM-ddTHH:mm:ss[.mmm]Z | [optional] |
 | **Platform** | **string** | The platform of the data ingestion rule. | [optional] |
 | **IngestionRuleInfo** | [**MessageInfo**](MessageInfo) | The Info about ingestion rule. | [optional] |
-| **Countries** | **List&lt;string&gt;** | ISO 3166-1 alpha-2 country codes where Data Ingestion Rules should apply. Defaults to worldwide. | [optional] |
 | **SearchTerms** | **string** | Search terms for X (formally Twitter). | [optional] |
+| **Countries** | **List&lt;string&gt;** | ISO 3166-1 alpha-2 country codes where Data Ingestion Rules should apply. Defaults to worldwide. | [optional] |
 | **SelfUri** | **string** | The URI for this object | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -19,9 +20,9 @@ namespace PureCloudPlatform.Client.V2.Model
     public partial class BillingContractPeriodDetail :  IEquatable<BillingContractPeriodDetail>
     {
         /// <summary>
-        /// The type of address.
+        /// The status of the billing period. Valid values: Open, Closed.
         /// </summary>
-        /// <value>The type of address.</value>
+        /// <value>The status of the billing period. Valid values: Open, Closed.</value>
         [JsonConverter(typeof(UpgradeSdkEnumConverter))]
         public enum StatusEnum
         {
@@ -46,26 +47,24 @@ namespace PureCloudPlatform.Client.V2.Model
             Closed
         }
         /// <summary>
-        /// The type of address.
+        /// The status of the billing period. Valid values: Open, Closed.
         /// </summary>
-        /// <value>The type of address.</value>
+        /// <value>The status of the billing period. Valid values: Open, Closed.</value>
         [DataMember(Name="status", EmitDefaultValue=false)]
         public StatusEnum? Status { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="BillingContractPeriodDetail" /> class.
         /// </summary>
         /// <param name="DateStart">The date when the Billing Period starts. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.</param>
-        /// <param name="DateEnd">The date when the Billing Period starts. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.</param>
-        /// <param name="Status">The type of address..</param>
+        /// <param name="DateEnd">The date when the billing period ends. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd..</param>
+        /// <param name="Status">The status of the billing period. Valid values: Open, Closed..</param>
         /// <param name="Charges">Represents usage metrics including prepaid, actual, and overage quantities along with associated charges..</param>
-        /// <param name="Wallets">Represents usage metrics including prepaid, actual, and overage quantities along with associated charges..</param>
-        public BillingContractPeriodDetail(String DateStart = null, String DateEnd = null, StatusEnum? Status = null, List<BillingCharge> Charges = null, List<BillingWallet> Wallets = null)
+        public BillingContractPeriodDetail(String DateStart = null, String DateEnd = null, StatusEnum? Status = null, List<BillingCharge> Charges = null)
         {
             this.DateStart = DateStart;
             this.DateEnd = DateEnd;
             this.Status = Status;
             this.Charges = Charges;
-            this.Wallets = Wallets;
             
         }
         
@@ -90,9 +89,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// The date when the Billing Period starts. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd
+        /// The date when the billing period ends. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.
         /// </summary>
-        /// <value>The date when the Billing Period starts. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd</value>
+        /// <value>The date when the billing period ends. Dates are represented as an ISO-8601 string. For example: yyyy-MM-dd.</value>
         [DataMember(Name="dateEnd", EmitDefaultValue=false)]
         public String DateEnd { get; set; }
 
@@ -106,15 +105,6 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <value>Represents usage metrics including prepaid, actual, and overage quantities along with associated charges.</value>
         [DataMember(Name="charges", EmitDefaultValue=false)]
         public List<BillingCharge> Charges { get; set; }
-
-
-
-        /// <summary>
-        /// Represents usage metrics including prepaid, actual, and overage quantities along with associated charges.
-        /// </summary>
-        /// <value>Represents usage metrics including prepaid, actual, and overage quantities along with associated charges.</value>
-        [DataMember(Name="wallets", EmitDefaultValue=false)]
-        public List<BillingWallet> Wallets { get; set; }
 
 
         /// <summary>
@@ -131,7 +121,6 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  DateEnd: ").Append(DateEnd).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  Charges: ").Append(Charges).Append("\n");
-            sb.Append("  Wallets: ").Append(Wallets).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -196,11 +185,6 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.Charges == other.Charges ||
                     this.Charges != null &&
                     this.Charges.SequenceEqual(other.Charges)
-                ) &&
-                (
-                    this.Wallets == other.Wallets ||
-                    this.Wallets != null &&
-                    this.Wallets.SequenceEqual(other.Wallets)
                 );
         }
 
@@ -229,9 +213,6 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.Charges != null)
                     hash = hash * 59 + this.Charges.GetHashCode();
-
-                if (this.Wallets != null)
-                    hash = hash * 59 + this.Wallets.GetHashCode();
 
                 return hash;
             }

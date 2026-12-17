@@ -16,6 +16,30 @@ namespace PureCloudPlatform.Client.V2.Api
         #region Synchronous Operations
 
         /// <summary>
+        /// Delete the default search criteria for an itemType.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <returns></returns>
+        
+        void DeleteAuthorizationCustomattributesItemtype (string itemType);
+
+        /// <summary>
+        /// Delete the default search criteria for an itemType.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        
+        ApiResponse<Object> DeleteAuthorizationCustomattributesItemtypeWithHttpInfo (string itemType);
+
+        /// <summary>
         /// Delete a division.
         /// </summary>
         /// <remarks>
@@ -118,6 +142,30 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of Object(void)</returns>
         
         ApiResponse<Object> DeleteAuthorizationSubjectDivisionRoleWithHttpInfo (string subjectId, string divisionId, string roleId);
+
+        /// <summary>
+        /// Get the default search criteria for an itemType.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <returns>AuthzDefaultSearchResponse</returns>
+        
+        AuthzDefaultSearchResponse GetAuthorizationCustomattributesItemtype (string itemType);
+
+        /// <summary>
+        /// Get the default search criteria for an itemType.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <returns>ApiResponse of AuthzDefaultSearchResponse</returns>
+        
+        ApiResponse<AuthzDefaultSearchResponse> GetAuthorizationCustomattributesItemtypeWithHttpInfo (string itemType);
 
         /// <summary>
         /// Returns an authorization division.
@@ -844,9 +892,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subjectId">Subject ID (user or group)</param>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>AuthzSubject</returns>
         
-        AuthzSubject GetAuthorizationSubject (string subjectId, bool? includeDuplicates = null);
+        AuthzSubject GetAuthorizationSubject (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null);
 
         /// <summary>
         /// Returns a listing of roles and permissions for a user.
@@ -857,9 +906,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subjectId">Subject ID (user or group)</param>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>ApiResponse of AuthzSubject</returns>
         
-        ApiResponse<AuthzSubject> GetAuthorizationSubjectWithHttpInfo (string subjectId, bool? includeDuplicates = null);
+        ApiResponse<AuthzSubject> GetAuthorizationSubjectWithHttpInfo (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null);
 
         /// <summary>
         /// Returns a listing of roles and permissions for the currently authenticated user.
@@ -869,9 +919,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>AuthzSubject</returns>
         
-        AuthzSubject GetAuthorizationSubjectsMe (bool? includeDuplicates = null);
+        AuthzSubject GetAuthorizationSubjectsMe (bool? includeDuplicates = null, bool? includeFullRoles = null);
 
         /// <summary>
         /// Returns a listing of roles and permissions for the currently authenticated user.
@@ -881,9 +932,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>ApiResponse of AuthzSubject</returns>
         
-        ApiResponse<AuthzSubject> GetAuthorizationSubjectsMeWithHttpInfo (bool? includeDuplicates = null);
+        ApiResponse<AuthzSubject> GetAuthorizationSubjectsMeWithHttpInfo (bool? includeDuplicates = null, bool? includeFullRoles = null);
 
         /// <summary>
         /// Get the count of roles granted to a list of subjects
@@ -982,6 +1034,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of AuthorizationSettings</returns>
         
         ApiResponse<AuthorizationSettings> PatchAuthorizationSettingsWithHttpInfo (AuthorizationSettings body);
+
+        /// <summary>
+        /// Add a new default search criteria for an itemType.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <param name="body">The custom attribute meta data object</param>
+        /// <returns>AuthzDefaultSearchResponse</returns>
+        
+        AuthzDefaultSearchResponse PostAuthorizationCustomattributesItemtype (string itemType, AuthzDefaultSearchRequest body);
+
+        /// <summary>
+        /// Add a new default search criteria for an itemType.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <param name="body">The custom attribute meta data object</param>
+        /// <returns>ApiResponse of AuthzDefaultSearchResponse</returns>
+        
+        ApiResponse<AuthzDefaultSearchResponse> PostAuthorizationCustomattributesItemtypeWithHttpInfo (string itemType, AuthzDefaultSearchRequest body);
 
         /// <summary>
         /// Assign a list of objects to a division
@@ -1358,6 +1436,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<Object> PostAuthorizationSubjectDivisionRoleWithHttpInfo (string subjectId, string divisionId, string roleId, string subjectType = null);
 
         /// <summary>
+        /// Gets all divisions for a particular user in an org.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="subjectId">Subject ID (user or group)</param>
+        /// <param name="body">DivisionPermissionQuery</param>
+        /// <returns>DomainUserDivisionsResultListing</returns>
+        
+        DomainUserDivisionsResultListing PostAuthorizationSubjectDivisionsQuery (string subjectId, List<string> body);
+
+        /// <summary>
+        /// Gets all divisions for a particular user in an org.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="subjectId">Subject ID (user or group)</param>
+        /// <param name="body">DivisionPermissionQuery</param>
+        /// <returns>ApiResponse of DomainUserDivisionsResultListing</returns>
+        
+        ApiResponse<DomainUserDivisionsResultListing> PostAuthorizationSubjectDivisionsQueryWithHttpInfo (string subjectId, List<string> body);
+
+        /// <summary>
         /// Update a division.
         /// </summary>
         /// <remarks>
@@ -1596,6 +1700,30 @@ namespace PureCloudPlatform.Client.V2.Api
         #region Asynchronous Operations
 
         /// <summary>
+        /// Delete the default search criteria for an itemType.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <returns>Task of void</returns>
+        
+        System.Threading.Tasks.Task DeleteAuthorizationCustomattributesItemtypeAsync (string itemType);
+
+        /// <summary>
+        /// Delete the default search criteria for an itemType.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <returns>Task of ApiResponse</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteAuthorizationCustomattributesItemtypeAsyncWithHttpInfo (string itemType);
+
+        /// <summary>
         /// Delete a division.
         /// </summary>
         /// <remarks>
@@ -1698,6 +1826,30 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse</returns>
         
         System.Threading.Tasks.Task<ApiResponse<Object>> DeleteAuthorizationSubjectDivisionRoleAsyncWithHttpInfo (string subjectId, string divisionId, string roleId);
+
+        /// <summary>
+        /// Get the default search criteria for an itemType.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <returns>Task of AuthzDefaultSearchResponse</returns>
+        
+        System.Threading.Tasks.Task<AuthzDefaultSearchResponse> GetAuthorizationCustomattributesItemtypeAsync (string itemType);
+
+        /// <summary>
+        /// Get the default search criteria for an itemType.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <returns>Task of ApiResponse (AuthzDefaultSearchResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<AuthzDefaultSearchResponse>> GetAuthorizationCustomattributesItemtypeAsyncWithHttpInfo (string itemType);
 
         /// <summary>
         /// Returns an authorization division.
@@ -2424,9 +2576,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subjectId">Subject ID (user or group)</param>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>Task of AuthzSubject</returns>
         
-        System.Threading.Tasks.Task<AuthzSubject> GetAuthorizationSubjectAsync (string subjectId, bool? includeDuplicates = null);
+        System.Threading.Tasks.Task<AuthzSubject> GetAuthorizationSubjectAsync (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null);
 
         /// <summary>
         /// Returns a listing of roles and permissions for a user.
@@ -2437,9 +2590,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subjectId">Subject ID (user or group)</param>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>Task of ApiResponse (AuthzSubject)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<AuthzSubject>> GetAuthorizationSubjectAsyncWithHttpInfo (string subjectId, bool? includeDuplicates = null);
+        System.Threading.Tasks.Task<ApiResponse<AuthzSubject>> GetAuthorizationSubjectAsyncWithHttpInfo (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null);
 
         /// <summary>
         /// Returns a listing of roles and permissions for the currently authenticated user.
@@ -2449,9 +2603,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>Task of AuthzSubject</returns>
         
-        System.Threading.Tasks.Task<AuthzSubject> GetAuthorizationSubjectsMeAsync (bool? includeDuplicates = null);
+        System.Threading.Tasks.Task<AuthzSubject> GetAuthorizationSubjectsMeAsync (bool? includeDuplicates = null, bool? includeFullRoles = null);
 
         /// <summary>
         /// Returns a listing of roles and permissions for the currently authenticated user.
@@ -2461,9 +2616,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>Task of ApiResponse (AuthzSubject)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<AuthzSubject>> GetAuthorizationSubjectsMeAsyncWithHttpInfo (bool? includeDuplicates = null);
+        System.Threading.Tasks.Task<ApiResponse<AuthzSubject>> GetAuthorizationSubjectsMeAsyncWithHttpInfo (bool? includeDuplicates = null, bool? includeFullRoles = null);
 
         /// <summary>
         /// Get the count of roles granted to a list of subjects
@@ -2562,6 +2718,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (AuthorizationSettings)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<AuthorizationSettings>> PatchAuthorizationSettingsAsyncWithHttpInfo (AuthorizationSettings body);
+
+        /// <summary>
+        /// Add a new default search criteria for an itemType.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <param name="body">The custom attribute meta data object</param>
+        /// <returns>Task of AuthzDefaultSearchResponse</returns>
+        
+        System.Threading.Tasks.Task<AuthzDefaultSearchResponse> PostAuthorizationCustomattributesItemtypeAsync (string itemType, AuthzDefaultSearchRequest body);
+
+        /// <summary>
+        /// Add a new default search criteria for an itemType.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <param name="body">The custom attribute meta data object</param>
+        /// <returns>Task of ApiResponse (AuthzDefaultSearchResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<AuthzDefaultSearchResponse>> PostAuthorizationCustomattributesItemtypeAsyncWithHttpInfo (string itemType, AuthzDefaultSearchRequest body);
 
         /// <summary>
         /// Assign a list of objects to a division
@@ -2938,6 +3120,32 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<Object>> PostAuthorizationSubjectDivisionRoleAsyncWithHttpInfo (string subjectId, string divisionId, string roleId, string subjectType = null);
 
         /// <summary>
+        /// Gets all divisions for a particular user in an org.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="subjectId">Subject ID (user or group)</param>
+        /// <param name="body">DivisionPermissionQuery</param>
+        /// <returns>Task of DomainUserDivisionsResultListing</returns>
+        
+        System.Threading.Tasks.Task<DomainUserDivisionsResultListing> PostAuthorizationSubjectDivisionsQueryAsync (string subjectId, List<string> body);
+
+        /// <summary>
+        /// Gets all divisions for a particular user in an org.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="subjectId">Subject ID (user or group)</param>
+        /// <param name="body">DivisionPermissionQuery</param>
+        /// <returns>Task of ApiResponse (DomainUserDivisionsResultListing)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<DomainUserDivisionsResultListing>> PostAuthorizationSubjectDivisionsQueryAsyncWithHttpInfo (string subjectId, List<string> body);
+
+        /// <summary>
         /// Update a division.
         /// </summary>
         /// <remarks>
@@ -3261,6 +3469,209 @@ namespace PureCloudPlatform.Client.V2.Api
         {
             this.Configuration.AddDefaultHeader(key, value);
         }
+
+
+        /// <summary>
+        /// Delete the default search criteria for an itemType. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <returns></returns>
+        
+        public void DeleteAuthorizationCustomattributesItemtype (string itemType)
+        {
+             DeleteAuthorizationCustomattributesItemtypeWithHttpInfo(itemType);
+        }
+
+        /// <summary>
+        /// Delete the default search criteria for an itemType. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        
+        public ApiResponse<Object> DeleteAuthorizationCustomattributesItemtypeWithHttpInfo (string itemType)
+        { 
+            // verify the required parameter 'itemType' is set
+            if (itemType == null)
+                throw new ApiException(400, "Missing required parameter 'itemType' when calling AuthorizationApi->DeleteAuthorizationCustomattributesItemtype");
+
+            var localVarPath = "/api/v2/authorization/customattributes/itemtypes/{itemType}";
+            var localVarHttpMethod = "Delete";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (itemType != null) localVarPathParams.Add("itemType", this.Configuration.ApiClient.ParameterToString(itemType));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteAuthorizationCustomattributesItemtype: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteAuthorizationCustomattributesItemtype: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteAuthorizationCustomattributesItemtype: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Delete the default search criteria for an itemType. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <returns>Task of void</returns>
+        
+        public async System.Threading.Tasks.Task DeleteAuthorizationCustomattributesItemtypeAsync (string itemType)
+        {
+             await DeleteAuthorizationCustomattributesItemtypeAsyncWithHttpInfo(itemType);
+
+        }
+
+        /// <summary>
+        /// Delete the default search criteria for an itemType. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <returns>Task of ApiResponse</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Object>> DeleteAuthorizationCustomattributesItemtypeAsyncWithHttpInfo (string itemType)
+        { 
+            // verify the required parameter 'itemType' is set
+            if (itemType == null)
+                throw new ApiException(400, "Missing required parameter 'itemType' when calling AuthorizationApi->DeleteAuthorizationCustomattributesItemtype");
+            
+
+            var localVarPath = "/api/v2/authorization/customattributes/itemtypes/{itemType}";
+            var localVarHttpMethod = "Delete";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (itemType != null) localVarPathParams.Add("itemType", this.Configuration.ApiClient.ParameterToString(itemType));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteAuthorizationCustomattributesItemtype: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteAuthorizationCustomattributesItemtype: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteAuthorizationCustomattributesItemtype: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
 
 
         /// <summary>
@@ -4114,6 +4525,211 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<Object>(localVarStatusCode,
                 localVarHeaders,
                 null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Get the default search criteria for an itemType. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <returns>AuthzDefaultSearchResponse</returns>
+        
+        public AuthzDefaultSearchResponse GetAuthorizationCustomattributesItemtype (string itemType)
+        {
+             ApiResponse<AuthzDefaultSearchResponse> localVarResponse = GetAuthorizationCustomattributesItemtypeWithHttpInfo(itemType);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get the default search criteria for an itemType. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <returns>ApiResponse of AuthzDefaultSearchResponse</returns>
+        
+        public ApiResponse< AuthzDefaultSearchResponse > GetAuthorizationCustomattributesItemtypeWithHttpInfo (string itemType)
+        { 
+            // verify the required parameter 'itemType' is set
+            if (itemType == null)
+                throw new ApiException(400, "Missing required parameter 'itemType' when calling AuthorizationApi->GetAuthorizationCustomattributesItemtype");
+
+            var localVarPath = "/api/v2/authorization/customattributes/itemtypes/{itemType}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (itemType != null) localVarPathParams.Add("itemType", this.Configuration.ApiClient.ParameterToString(itemType));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetAuthorizationCustomattributesItemtype: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetAuthorizationCustomattributesItemtype: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetAuthorizationCustomattributesItemtype: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AuthzDefaultSearchResponse>(localVarStatusCode,
+                localVarHeaders,
+                (AuthzDefaultSearchResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AuthzDefaultSearchResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get the default search criteria for an itemType. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <returns>Task of AuthzDefaultSearchResponse</returns>
+        
+        public async System.Threading.Tasks.Task<AuthzDefaultSearchResponse> GetAuthorizationCustomattributesItemtypeAsync (string itemType)
+        {
+             ApiResponse<AuthzDefaultSearchResponse> localVarResponse = await GetAuthorizationCustomattributesItemtypeAsyncWithHttpInfo(itemType);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get the default search criteria for an itemType. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <returns>Task of ApiResponse (AuthzDefaultSearchResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<AuthzDefaultSearchResponse>> GetAuthorizationCustomattributesItemtypeAsyncWithHttpInfo (string itemType)
+        { 
+            // verify the required parameter 'itemType' is set
+            if (itemType == null)
+                throw new ApiException(400, "Missing required parameter 'itemType' when calling AuthorizationApi->GetAuthorizationCustomattributesItemtype");
+            
+
+            var localVarPath = "/api/v2/authorization/customattributes/itemtypes/{itemType}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (itemType != null) localVarPathParams.Add("itemType", this.Configuration.ApiClient.ParameterToString(itemType));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetAuthorizationCustomattributesItemtype: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetAuthorizationCustomattributesItemtype: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetAuthorizationCustomattributesItemtype: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AuthzDefaultSearchResponse>(localVarStatusCode,
+                localVarHeaders,
+                (AuthzDefaultSearchResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AuthzDefaultSearchResponse)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -9670,11 +10286,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subjectId">Subject ID (user or group)</param>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>AuthzSubject</returns>
         
-        public AuthzSubject GetAuthorizationSubject (string subjectId, bool? includeDuplicates = null)
+        public AuthzSubject GetAuthorizationSubject (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null)
         {
-             ApiResponse<AuthzSubject> localVarResponse = GetAuthorizationSubjectWithHttpInfo(subjectId, includeDuplicates);
+             ApiResponse<AuthzSubject> localVarResponse = GetAuthorizationSubjectWithHttpInfo(subjectId, includeDuplicates, includeFullRoles);
              return localVarResponse.Data;
         }
 
@@ -9685,9 +10302,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subjectId">Subject ID (user or group)</param>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>ApiResponse of AuthzSubject</returns>
         
-        public ApiResponse< AuthzSubject > GetAuthorizationSubjectWithHttpInfo (string subjectId, bool? includeDuplicates = null)
+        public ApiResponse< AuthzSubject > GetAuthorizationSubjectWithHttpInfo (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null)
         { 
             // verify the required parameter 'subjectId' is set
             if (subjectId == null)
@@ -9728,6 +10346,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
             // Query params
             if (includeDuplicates != null) localVarQueryParams.Add(new Tuple<string, string>("includeDuplicates", this.Configuration.ApiClient.ParameterToString(includeDuplicates)));
+            if (includeFullRoles != null) localVarQueryParams.Add(new Tuple<string, string>("includeFullRoles", this.Configuration.ApiClient.ParameterToString(includeFullRoles)));
 
             // Header params
 
@@ -9774,11 +10393,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subjectId">Subject ID (user or group)</param>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>Task of AuthzSubject</returns>
         
-        public async System.Threading.Tasks.Task<AuthzSubject> GetAuthorizationSubjectAsync (string subjectId, bool? includeDuplicates = null)
+        public async System.Threading.Tasks.Task<AuthzSubject> GetAuthorizationSubjectAsync (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null)
         {
-             ApiResponse<AuthzSubject> localVarResponse = await GetAuthorizationSubjectAsyncWithHttpInfo(subjectId, includeDuplicates);
+             ApiResponse<AuthzSubject> localVarResponse = await GetAuthorizationSubjectAsyncWithHttpInfo(subjectId, includeDuplicates, includeFullRoles);
              return localVarResponse.Data;
 
         }
@@ -9790,9 +10410,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subjectId">Subject ID (user or group)</param>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>Task of ApiResponse (AuthzSubject)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<AuthzSubject>> GetAuthorizationSubjectAsyncWithHttpInfo (string subjectId, bool? includeDuplicates = null)
+        public async System.Threading.Tasks.Task<ApiResponse<AuthzSubject>> GetAuthorizationSubjectAsyncWithHttpInfo (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null)
         { 
             // verify the required parameter 'subjectId' is set
             if (subjectId == null)
@@ -9834,6 +10455,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
             // Query params
             if (includeDuplicates != null) localVarQueryParams.Add(new Tuple<string, string>("includeDuplicates", this.Configuration.ApiClient.ParameterToString(includeDuplicates)));
+            if (includeFullRoles != null) localVarQueryParams.Add(new Tuple<string, string>("includeFullRoles", this.Configuration.ApiClient.ParameterToString(includeFullRoles)));
 
             // Header params
 
@@ -9880,11 +10502,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>AuthzSubject</returns>
         
-        public AuthzSubject GetAuthorizationSubjectsMe (bool? includeDuplicates = null)
+        public AuthzSubject GetAuthorizationSubjectsMe (bool? includeDuplicates = null, bool? includeFullRoles = null)
         {
-             ApiResponse<AuthzSubject> localVarResponse = GetAuthorizationSubjectsMeWithHttpInfo(includeDuplicates);
+             ApiResponse<AuthzSubject> localVarResponse = GetAuthorizationSubjectsMeWithHttpInfo(includeDuplicates, includeFullRoles);
              return localVarResponse.Data;
         }
 
@@ -9894,9 +10517,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>ApiResponse of AuthzSubject</returns>
         
-        public ApiResponse< AuthzSubject > GetAuthorizationSubjectsMeWithHttpInfo (bool? includeDuplicates = null)
+        public ApiResponse< AuthzSubject > GetAuthorizationSubjectsMeWithHttpInfo (bool? includeDuplicates = null, bool? includeFullRoles = null)
         { 
 
             var localVarPath = "/api/v2/authorization/subjects/me";
@@ -9933,6 +10557,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
             // Query params
             if (includeDuplicates != null) localVarQueryParams.Add(new Tuple<string, string>("includeDuplicates", this.Configuration.ApiClient.ParameterToString(includeDuplicates)));
+            if (includeFullRoles != null) localVarQueryParams.Add(new Tuple<string, string>("includeFullRoles", this.Configuration.ApiClient.ParameterToString(includeFullRoles)));
 
             // Header params
 
@@ -9978,11 +10603,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>Task of AuthzSubject</returns>
         
-        public async System.Threading.Tasks.Task<AuthzSubject> GetAuthorizationSubjectsMeAsync (bool? includeDuplicates = null)
+        public async System.Threading.Tasks.Task<AuthzSubject> GetAuthorizationSubjectsMeAsync (bool? includeDuplicates = null, bool? includeFullRoles = null)
         {
-             ApiResponse<AuthzSubject> localVarResponse = await GetAuthorizationSubjectsMeAsyncWithHttpInfo(includeDuplicates);
+             ApiResponse<AuthzSubject> localVarResponse = await GetAuthorizationSubjectsMeAsyncWithHttpInfo(includeDuplicates, includeFullRoles);
              return localVarResponse.Data;
 
         }
@@ -9993,9 +10619,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>Task of ApiResponse (AuthzSubject)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<AuthzSubject>> GetAuthorizationSubjectsMeAsyncWithHttpInfo (bool? includeDuplicates = null)
+        public async System.Threading.Tasks.Task<ApiResponse<AuthzSubject>> GetAuthorizationSubjectsMeAsyncWithHttpInfo (bool? includeDuplicates = null, bool? includeFullRoles = null)
         { 
 
             var localVarPath = "/api/v2/authorization/subjects/me";
@@ -10032,6 +10659,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
             // Query params
             if (includeDuplicates != null) localVarQueryParams.Add(new Tuple<string, string>("includeDuplicates", this.Configuration.ApiClient.ParameterToString(includeDuplicates)));
+            if (includeFullRoles != null) localVarQueryParams.Add(new Tuple<string, string>("includeFullRoles", this.Configuration.ApiClient.ParameterToString(includeFullRoles)));
 
             // Header params
 
@@ -10912,6 +11540,234 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<AuthorizationSettings>(localVarStatusCode,
                 localVarHeaders,
                 (AuthorizationSettings) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AuthorizationSettings)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Add a new default search criteria for an itemType. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <param name="body">The custom attribute meta data object</param>
+        /// <returns>AuthzDefaultSearchResponse</returns>
+        
+        public AuthzDefaultSearchResponse PostAuthorizationCustomattributesItemtype (string itemType, AuthzDefaultSearchRequest body)
+        {
+             ApiResponse<AuthzDefaultSearchResponse> localVarResponse = PostAuthorizationCustomattributesItemtypeWithHttpInfo(itemType, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Add a new default search criteria for an itemType. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <param name="body">The custom attribute meta data object</param>
+        /// <returns>ApiResponse of AuthzDefaultSearchResponse</returns>
+        
+        public ApiResponse< AuthzDefaultSearchResponse > PostAuthorizationCustomattributesItemtypeWithHttpInfo (string itemType, AuthzDefaultSearchRequest body)
+        { 
+            // verify the required parameter 'itemType' is set
+            if (itemType == null)
+                throw new ApiException(400, "Missing required parameter 'itemType' when calling AuthorizationApi->PostAuthorizationCustomattributesItemtype");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AuthorizationApi->PostAuthorizationCustomattributesItemtype");
+
+            var localVarPath = "/api/v2/authorization/customattributes/itemtypes/{itemType}";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (itemType != null) localVarPathParams.Add("itemType", this.Configuration.ApiClient.ParameterToString(itemType));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostAuthorizationCustomattributesItemtype: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostAuthorizationCustomattributesItemtype: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostAuthorizationCustomattributesItemtype: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AuthzDefaultSearchResponse>(localVarStatusCode,
+                localVarHeaders,
+                (AuthzDefaultSearchResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AuthzDefaultSearchResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Add a new default search criteria for an itemType. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <param name="body">The custom attribute meta data object</param>
+        /// <returns>Task of AuthzDefaultSearchResponse</returns>
+        
+        public async System.Threading.Tasks.Task<AuthzDefaultSearchResponse> PostAuthorizationCustomattributesItemtypeAsync (string itemType, AuthzDefaultSearchRequest body)
+        {
+             ApiResponse<AuthzDefaultSearchResponse> localVarResponse = await PostAuthorizationCustomattributesItemtypeAsyncWithHttpInfo(itemType, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Add a new default search criteria for an itemType. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="itemType">Item Type</param>
+        /// <param name="body">The custom attribute meta data object</param>
+        /// <returns>Task of ApiResponse (AuthzDefaultSearchResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<AuthzDefaultSearchResponse>> PostAuthorizationCustomattributesItemtypeAsyncWithHttpInfo (string itemType, AuthzDefaultSearchRequest body)
+        { 
+            // verify the required parameter 'itemType' is set
+            if (itemType == null)
+                throw new ApiException(400, "Missing required parameter 'itemType' when calling AuthorizationApi->PostAuthorizationCustomattributesItemtype");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AuthorizationApi->PostAuthorizationCustomattributesItemtype");
+            
+
+            var localVarPath = "/api/v2/authorization/customattributes/itemtypes/{itemType}";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (itemType != null) localVarPathParams.Add("itemType", this.Configuration.ApiClient.ParameterToString(itemType));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostAuthorizationCustomattributesItemtype: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostAuthorizationCustomattributesItemtype: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostAuthorizationCustomattributesItemtype: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<AuthzDefaultSearchResponse>(localVarStatusCode,
+                localVarHeaders,
+                (AuthzDefaultSearchResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AuthzDefaultSearchResponse)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -14095,6 +14951,234 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<Object>(localVarStatusCode,
                 localVarHeaders,
                 null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Gets all divisions for a particular user in an org. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="subjectId">Subject ID (user or group)</param>
+        /// <param name="body">DivisionPermissionQuery</param>
+        /// <returns>DomainUserDivisionsResultListing</returns>
+        
+        public DomainUserDivisionsResultListing PostAuthorizationSubjectDivisionsQuery (string subjectId, List<string> body)
+        {
+             ApiResponse<DomainUserDivisionsResultListing> localVarResponse = PostAuthorizationSubjectDivisionsQueryWithHttpInfo(subjectId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Gets all divisions for a particular user in an org. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="subjectId">Subject ID (user or group)</param>
+        /// <param name="body">DivisionPermissionQuery</param>
+        /// <returns>ApiResponse of DomainUserDivisionsResultListing</returns>
+        
+        public ApiResponse< DomainUserDivisionsResultListing > PostAuthorizationSubjectDivisionsQueryWithHttpInfo (string subjectId, List<string> body)
+        { 
+            // verify the required parameter 'subjectId' is set
+            if (subjectId == null)
+                throw new ApiException(400, "Missing required parameter 'subjectId' when calling AuthorizationApi->PostAuthorizationSubjectDivisionsQuery");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AuthorizationApi->PostAuthorizationSubjectDivisionsQuery");
+
+            var localVarPath = "/api/v2/authorization/subjects/{subjectId}/divisions/query";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (subjectId != null) localVarPathParams.Add("subjectId", this.Configuration.ApiClient.ParameterToString(subjectId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostAuthorizationSubjectDivisionsQuery: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostAuthorizationSubjectDivisionsQuery: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostAuthorizationSubjectDivisionsQuery: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<DomainUserDivisionsResultListing>(localVarStatusCode,
+                localVarHeaders,
+                (DomainUserDivisionsResultListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(DomainUserDivisionsResultListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Gets all divisions for a particular user in an org. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="subjectId">Subject ID (user or group)</param>
+        /// <param name="body">DivisionPermissionQuery</param>
+        /// <returns>Task of DomainUserDivisionsResultListing</returns>
+        
+        public async System.Threading.Tasks.Task<DomainUserDivisionsResultListing> PostAuthorizationSubjectDivisionsQueryAsync (string subjectId, List<string> body)
+        {
+             ApiResponse<DomainUserDivisionsResultListing> localVarResponse = await PostAuthorizationSubjectDivisionsQueryAsyncWithHttpInfo(subjectId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Gets all divisions for a particular user in an org. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="subjectId">Subject ID (user or group)</param>
+        /// <param name="body">DivisionPermissionQuery</param>
+        /// <returns>Task of ApiResponse (DomainUserDivisionsResultListing)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<DomainUserDivisionsResultListing>> PostAuthorizationSubjectDivisionsQueryAsyncWithHttpInfo (string subjectId, List<string> body)
+        { 
+            // verify the required parameter 'subjectId' is set
+            if (subjectId == null)
+                throw new ApiException(400, "Missing required parameter 'subjectId' when calling AuthorizationApi->PostAuthorizationSubjectDivisionsQuery");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling AuthorizationApi->PostAuthorizationSubjectDivisionsQuery");
+            
+
+            var localVarPath = "/api/v2/authorization/subjects/{subjectId}/divisions/query";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (subjectId != null) localVarPathParams.Add("subjectId", this.Configuration.ApiClient.ParameterToString(subjectId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostAuthorizationSubjectDivisionsQuery: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostAuthorizationSubjectDivisionsQuery: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostAuthorizationSubjectDivisionsQuery: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<DomainUserDivisionsResultListing>(localVarStatusCode,
+                localVarHeaders,
+                (DomainUserDivisionsResultListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(DomainUserDivisionsResultListing)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }

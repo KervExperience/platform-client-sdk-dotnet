@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.MessageData
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -14,9 +15,7 @@
 | **ToAddress** | **string** | The recipient of the text message. | [optional] |
 | **Direction** | **string** | The direction of the message. | [optional] |
 | **MessengerType** | **string** | Type of text messenger. | [optional] |
-| **TextBody** | **string** | The body of the text message. (Deprecated - Instead use normalizedMessage.text) | |
 | **Status** | **string** | The status of the message. | |
-| **Media** | [**List&lt;MessageMedia&gt;**](MessageMedia) | The media details associated to a message. (Deprecated - Instead use normalizedMessage.content[index].attachment) | [optional] |
 | **NormalizedMessage** | [**ConversationNormalizedMessage**](ConversationNormalizedMessage) | The message into normalized format | [optional] |
 | **NormalizedReceipts** | [**List&lt;ConversationNormalizedMessage&gt;**](ConversationNormalizedMessage) | The delivery event associated with this message in normalized format, if the message direction was outbound | [optional] |
 | **CreatedBy** | [**User**](User) | User who sent this message. | [optional] |
@@ -25,4 +24,4 @@
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

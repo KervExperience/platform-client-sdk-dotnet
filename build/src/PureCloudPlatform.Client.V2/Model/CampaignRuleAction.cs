@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -115,7 +116,13 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Changecampaigntemplate for "changeCampaignTemplate"
             /// </summary>
             [EnumMember(Value = "changeCampaignTemplate")]
-            Changecampaigntemplate
+            Changecampaigntemplate,
+            
+            /// <summary>
+            /// Enum Setcampaignreservation for "setCampaignReservation"
+            /// </summary>
+            [EnumMember(Value = "setCampaignReservation")]
+            Setcampaignreservation
         }
         /// <summary>
         /// The action to take on the campaignRuleActionEntities.

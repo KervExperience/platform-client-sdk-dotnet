@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -202,7 +203,13 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Apple for "APPLE"
             /// </summary>
             [EnumMember(Value = "APPLE")]
-            Apple
+            Apple,
+            
+            /// <summary>
+            /// Enum Linkedin for "LINKEDIN"
+            /// </summary>
+            [EnumMember(Value = "LINKEDIN")]
+            Linkedin
         }
         /// <summary>
         /// Gets or Sets MediaType

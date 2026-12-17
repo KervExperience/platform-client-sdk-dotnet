@@ -2,17 +2,18 @@
 
 ## ININ.PureCloudApi.Model.SupportCenterGlobalStyle
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
 |------------ | ------------- | ------------- | -------------|
-| **BackgroundColor** | **string** | Global background color, in hexadecimal format, eg #ffffff | |
-| **PrimaryColor** | **string** | Global primary color, in hexadecimal format, eg #ffffff | |
-| **PrimaryColorDark** | **string** | Global dark primary color, in hexadecimal format, eg #ffffff | |
-| **PrimaryColorLight** | **string** | Global light primary color, in hexadecimal format, eg #ffffff | |
-| **TextColor** | **string** | Global text color, in hexadecimal format, eg #ffffff | |
-| **FontFamily** | **string** | Global font family | |
+| **BackgroundColor** | **string** | Global background color, in hexadecimal format, eg #ffffff. Required when globalStyle is provided | [optional] |
+| **PrimaryColor** | **string** | Global primary color, in hexadecimal format, eg #ffffff. Required when globalStyle is provided | [optional] |
+| **PrimaryColorDark** | **string** | Global dark primary color, in hexadecimal format, eg #ffffff. Required when globalStyle is provided | [optional] |
+| **PrimaryColorLight** | **string** | Global light primary color, in hexadecimal format, eg #ffffff. Required when globalStyle is provided | [optional] |
+| **TextColor** | **string** | Global text color, in hexadecimal format, eg #ffffff. Required when globalStyle is provided | [optional] |
+| **FontFamily** | **string** | Global font family. Required when globalStyle is provided | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

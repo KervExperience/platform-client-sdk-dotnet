@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -122,7 +123,19 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Intent for "Intent"
             /// </summary>
             [EnumMember(Value = "Intent")]
-            Intent
+            Intent,
+            
+            /// <summary>
+            /// Enum Sentiment for "Sentiment"
+            /// </summary>
+            [EnumMember(Value = "Sentiment")]
+            Sentiment,
+            
+            /// <summary>
+            /// Enum Consultjoin for "ConsultJoin"
+            /// </summary>
+            [EnumMember(Value = "ConsultJoin")]
+            Consultjoin
         }
         /// <summary>
         /// Gets or Sets EngagementType
@@ -196,7 +209,8 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="Feedback">Feedback.</param>
         /// <param name="KnowledgeSearch">KnowledgeSearch.</param>
         /// <param name="ActiveIntent">ActiveIntent.</param>
-        public ConversationKnowledgeSearchSuggestionsTopicKnowledgeSearchSuggestionEvent(DateTime? EventTime = null, Guid? ConversationId = null, Guid? SuggestionId = null, StateEnum? State = null, TriggerTypeEnum? TriggerType = null, EngagementTypeEnum? EngagementType = null, ConversationKnowledgeSearchSuggestionsTopicSuggestionContext Context = null, ConversationKnowledgeSearchSuggestionsTopicSuggestionFeedback Feedback = null, ConversationKnowledgeSearchSuggestionsTopicSuggestedSearchResult KnowledgeSearch = null, ConversationKnowledgeSearchSuggestionsTopicSuggestedIntent ActiveIntent = null)
+        /// <param name="ActiveSentiment">ActiveSentiment.</param>
+        public ConversationKnowledgeSearchSuggestionsTopicKnowledgeSearchSuggestionEvent(DateTime? EventTime = null, Guid? ConversationId = null, Guid? SuggestionId = null, StateEnum? State = null, TriggerTypeEnum? TriggerType = null, EngagementTypeEnum? EngagementType = null, ConversationKnowledgeSearchSuggestionsTopicSuggestionContext Context = null, ConversationKnowledgeSearchSuggestionsTopicSuggestionFeedback Feedback = null, ConversationKnowledgeSearchSuggestionsTopicSuggestedSearchResult KnowledgeSearch = null, ConversationKnowledgeSearchSuggestionsTopicSuggestedIntent ActiveIntent = null, ConversationKnowledgeSearchSuggestionsTopicActiveSentiment ActiveSentiment = null)
         {
             this.EventTime = EventTime;
             this.ConversationId = ConversationId;
@@ -208,6 +222,7 @@ namespace PureCloudPlatform.Client.V2.Model
             this.Feedback = Feedback;
             this.KnowledgeSearch = KnowledgeSearch;
             this.ActiveIntent = ActiveIntent;
+            this.ActiveSentiment = ActiveSentiment;
             
         }
         
@@ -274,6 +289,14 @@ namespace PureCloudPlatform.Client.V2.Model
         public ConversationKnowledgeSearchSuggestionsTopicSuggestedIntent ActiveIntent { get; set; }
 
 
+
+        /// <summary>
+        /// Gets or Sets ActiveSentiment
+        /// </summary>
+        [DataMember(Name="activeSentiment", EmitDefaultValue=false)]
+        public ConversationKnowledgeSearchSuggestionsTopicActiveSentiment ActiveSentiment { get; set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -293,6 +316,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  Feedback: ").Append(Feedback).Append("\n");
             sb.Append("  KnowledgeSearch: ").Append(KnowledgeSearch).Append("\n");
             sb.Append("  ActiveIntent: ").Append(ActiveIntent).Append("\n");
+            sb.Append("  ActiveSentiment: ").Append(ActiveSentiment).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -382,6 +406,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.ActiveIntent == other.ActiveIntent ||
                     this.ActiveIntent != null &&
                     this.ActiveIntent.Equals(other.ActiveIntent)
+                ) &&
+                (
+                    this.ActiveSentiment == other.ActiveSentiment ||
+                    this.ActiveSentiment != null &&
+                    this.ActiveSentiment.Equals(other.ActiveSentiment)
                 );
         }
 
@@ -425,6 +454,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.ActiveIntent != null)
                     hash = hash * 59 + this.ActiveIntent.GetHashCode();
+
+                if (this.ActiveSentiment != null)
+                    hash = hash * 59 + this.ActiveSentiment.GetHashCode();
 
                 return hash;
             }

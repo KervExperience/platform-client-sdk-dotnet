@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -37,7 +38,64 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Statusid for "statusId"
             /// </summary>
             [EnumMember(Value = "statusId")]
-            Statusid
+            Statusid,
+            
+            /// <summary>
+            /// Enum Priority for "priority"
+            /// </summary>
+            [EnumMember(Value = "priority")]
+            Priority,
+            
+            /// <summary>
+            /// Enum Assignmentstate for "assignmentState"
+            /// </summary>
+            [EnumMember(Value = "assignmentState")]
+            Assignmentstate
+        }
+        /// <summary>
+        /// How the attribute's new value is compared against newValue. Only supported for the priority attribute.
+        /// </summary>
+        /// <value>How the attribute's new value is compared against newValue. Only supported for the priority attribute.</value>
+        [JsonConverter(typeof(UpgradeSdkEnumConverter))]
+        public enum OperatorEnum
+        {
+            /// <summary>
+            /// Your SDK version is out of date and an unknown enum value was encountered. 
+            /// Please upgrade the SDK using the command "Upgrade-Package PureCloudApiSdk" 
+            /// in the Package Manager Console
+            /// </summary>
+            [EnumMember(Value = "OUTDATED_SDK_VERSION")]
+            OutdatedSdkVersion,
+            
+            /// <summary>
+            /// Enum Eq for "EQ"
+            /// </summary>
+            [EnumMember(Value = "EQ")]
+            Eq,
+            
+            /// <summary>
+            /// Enum Gt for "GT"
+            /// </summary>
+            [EnumMember(Value = "GT")]
+            Gt,
+            
+            /// <summary>
+            /// Enum Lt for "LT"
+            /// </summary>
+            [EnumMember(Value = "LT")]
+            Lt,
+            
+            /// <summary>
+            /// Enum Gte for "GTE"
+            /// </summary>
+            [EnumMember(Value = "GTE")]
+            Gte,
+            
+            /// <summary>
+            /// Enum Lte for "LTE"
+            /// </summary>
+            [EnumMember(Value = "LTE")]
+            Lte
         }
         /// <summary>
         /// The name of the workitem attribute whose change will be evaluated as part of the rule.
@@ -45,6 +103,12 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <value>The name of the workitem attribute whose change will be evaluated as part of the rule.</value>
         [DataMember(Name="attribute", EmitDefaultValue=false)]
         public AttributeEnum? Attribute { get; set; }
+        /// <summary>
+        /// How the attribute's new value is compared against newValue. Only supported for the priority attribute.
+        /// </summary>
+        /// <value>How the attribute's new value is compared against newValue. Only supported for the priority attribute.</value>
+        [DataMember(Name="operator", EmitDefaultValue=false)]
+        public OperatorEnum? Operator { get; set; }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="WorkitemOnAttributeChangeConditionUpdate" /> class.
@@ -55,13 +119,15 @@ namespace PureCloudPlatform.Client.V2.Model
         /// Initializes a new instance of the <see cref="WorkitemOnAttributeChangeConditionUpdate" /> class.
         /// </summary>
         /// <param name="Attribute">The name of the workitem attribute whose change will be evaluated as part of the rule. (required).</param>
-        /// <param name="NewValue">The new value of the attribute. If the attribute is updated to this value this part of the condition will be met. (required).</param>
-        /// <param name="OldValue">The old value of the attribute. If the attribute was updated from this value this part of the condition will be met..</param>
-        public WorkitemOnAttributeChangeConditionUpdate(AttributeEnum? Attribute = null, string NewValue = null, string OldValue = null)
+        /// <param name="NewValue">The value the attribute&#39;s new value is compared against. Compared for equality unless an operator is supplied. Null matches the attribute having been cleared, on clearable attributes..</param>
+        /// <param name="OldValue">The value the attribute is transitioning from. Not permitted for the priority attribute. Omitted or null matches any previous value..</param>
+        /// <param name="Operator">How the attribute&#39;s new value is compared against newValue. Only supported for the priority attribute..</param>
+        public WorkitemOnAttributeChangeConditionUpdate(AttributeEnum? Attribute = null, string NewValue = null, string OldValue = null, OperatorEnum? Operator = null)
         {
             this.Attribute = Attribute;
             this.NewValue = NewValue;
             this.OldValue = OldValue;
+            this.Operator = Operator;
             
         }
         
@@ -70,20 +136,22 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// The new value of the attribute. If the attribute is updated to this value this part of the condition will be met.
+        /// The value the attribute&#39;s new value is compared against. Compared for equality unless an operator is supplied. Null matches the attribute having been cleared, on clearable attributes.
         /// </summary>
-        /// <value>The new value of the attribute. If the attribute is updated to this value this part of the condition will be met.</value>
+        /// <value>The value the attribute&#39;s new value is compared against. Compared for equality unless an operator is supplied. Null matches the attribute having been cleared, on clearable attributes.</value>
         [DataMember(Name="newValue", EmitDefaultValue=false)]
         public string NewValue { get; set; }
 
 
 
         /// <summary>
-        /// The old value of the attribute. If the attribute was updated from this value this part of the condition will be met.
+        /// The value the attribute is transitioning from. Not permitted for the priority attribute. Omitted or null matches any previous value.
         /// </summary>
-        /// <value>The old value of the attribute. If the attribute was updated from this value this part of the condition will be met.</value>
+        /// <value>The value the attribute is transitioning from. Not permitted for the priority attribute. Omitted or null matches any previous value.</value>
         [DataMember(Name="oldValue", EmitDefaultValue=false)]
         public string OldValue { get; set; }
+
+
 
 
         /// <summary>
@@ -98,6 +166,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  Attribute: ").Append(Attribute).Append("\n");
             sb.Append("  NewValue: ").Append(NewValue).Append("\n");
             sb.Append("  OldValue: ").Append(OldValue).Append("\n");
+            sb.Append("  Operator: ").Append(Operator).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -152,6 +221,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.OldValue == other.OldValue ||
                     this.OldValue != null &&
                     this.OldValue.Equals(other.OldValue)
+                ) &&
+                (
+                    this.Operator == other.Operator ||
+                    this.Operator != null &&
+                    this.Operator.Equals(other.Operator)
                 );
         }
 
@@ -174,6 +248,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.OldValue != null)
                     hash = hash * 59 + this.OldValue.GetHashCode();
+
+                if (this.Operator != null)
+                    hash = hash * 59 + this.Operator.GetHashCode();
 
                 return hash;
             }

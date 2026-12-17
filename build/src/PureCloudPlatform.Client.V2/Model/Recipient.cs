@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -79,7 +80,13 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Apple for "apple"
             /// </summary>
             [EnumMember(Value = "apple")]
-            Apple
+            Apple,
+            
+            /// <summary>
+            /// Enum Linkedin for "linkedin"
+            /// </summary>
+            [EnumMember(Value = "linkedin")]
+            Linkedin
         }
         /// <summary>
         /// The messenger type for this recipient

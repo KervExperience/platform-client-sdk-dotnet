@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -32,13 +33,17 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="Version">The version for this turn. (required).</param>
         /// <param name="InputVariables">The input variables for this turn..</param>
         /// <param name="KnowledgeSettings">The knowledge settings for this turn..</param>
-        public GuideSessionTurnRequest(GuideSessionInputEvent InputEvent = null, string LanguageCode = null, string Version = null, List<GuideSessionVariable> InputVariables = null, KnowledgeSettings KnowledgeSettings = null)
+        /// <param name="Context">The context for this turn, including conversation custom attributes and messages..</param>
+        /// <param name="ConversationId">The ID of the conversation this turn belongs to..</param>
+        public GuideSessionTurnRequest(GuideSessionInputEvent InputEvent = null, string LanguageCode = null, string Version = null, List<GuideSessionVariable> InputVariables = null, KnowledgeSettings KnowledgeSettings = null, GuideSessionTurnRequestContext Context = null, string ConversationId = null)
         {
             this.InputEvent = InputEvent;
             this.LanguageCode = LanguageCode;
             this.Version = Version;
             this.InputVariables = InputVariables;
             this.KnowledgeSettings = KnowledgeSettings;
+            this.Context = Context;
+            this.ConversationId = ConversationId;
             
         }
         
@@ -88,6 +93,24 @@ namespace PureCloudPlatform.Client.V2.Model
         public KnowledgeSettings KnowledgeSettings { get; set; }
 
 
+
+        /// <summary>
+        /// The context for this turn, including conversation custom attributes and messages.
+        /// </summary>
+        /// <value>The context for this turn, including conversation custom attributes and messages.</value>
+        [DataMember(Name="context", EmitDefaultValue=false)]
+        public GuideSessionTurnRequestContext Context { get; set; }
+
+
+
+        /// <summary>
+        /// The ID of the conversation this turn belongs to.
+        /// </summary>
+        /// <value>The ID of the conversation this turn belongs to.</value>
+        [DataMember(Name="conversationId", EmitDefaultValue=false)]
+        public string ConversationId { get; set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -102,6 +125,8 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  Version: ").Append(Version).Append("\n");
             sb.Append("  InputVariables: ").Append(InputVariables).Append("\n");
             sb.Append("  KnowledgeSettings: ").Append(KnowledgeSettings).Append("\n");
+            sb.Append("  Context: ").Append(Context).Append("\n");
+            sb.Append("  ConversationId: ").Append(ConversationId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -166,6 +191,16 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.KnowledgeSettings == other.KnowledgeSettings ||
                     this.KnowledgeSettings != null &&
                     this.KnowledgeSettings.Equals(other.KnowledgeSettings)
+                ) &&
+                (
+                    this.Context == other.Context ||
+                    this.Context != null &&
+                    this.Context.Equals(other.Context)
+                ) &&
+                (
+                    this.ConversationId == other.ConversationId ||
+                    this.ConversationId != null &&
+                    this.ConversationId.Equals(other.ConversationId)
                 );
         }
 
@@ -194,6 +229,12 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.KnowledgeSettings != null)
                     hash = hash * 59 + this.KnowledgeSettings.GetHashCode();
+
+                if (this.Context != null)
+                    hash = hash * 59 + this.Context.GetHashCode();
+
+                if (this.ConversationId != null)
+                    hash = hash * 59 + this.ConversationId.GetHashCode();
 
                 return hash;
             }

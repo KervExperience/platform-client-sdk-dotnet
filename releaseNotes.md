@@ -1,430 +1,196 @@
-Platform API version: 10596
+Platform API version: 11087
 
 
 
 
-# Major Changes (6 changes)
-
-**/api/v2/integrations/clientapps/unifiedcommunications** (1 change)
-
-* Path /api/v2/integrations/clientapps/unifiedcommunications was removed
-
-**POST /api/v2/businessrules/decisiontables/{tableId}/versions** (1 change)
-
-* Parameter body was added
-
-**UCIntegration** (1 change)
-
-* Model UCIntegration was removed
-
-**UCIntegrationListing** (1 change)
-
-* Model UCIntegrationListing was removed
-
-**Case** (2 changes)
-
-* Property owner was changed from UserReference to CaseUserReference
-* Property modifiedBy was changed from UserReference to CaseUserReference
+# Major Changes (0 changes)
 
 
-# Minor Changes (146 changes)
+# Minor Changes (60 changes)
 
-**/api/v2/externalcontacts/notes/exports/{exportId}** (2 changes)
-
-* Path was added
-* Operation GET was added
-
-**/api/v2/externalcontacts/notes/exports** (3 changes)
-
-* Path was added
-* Operation GET was added
-* Operation POST was added
-
-**/api/v2/externalcontacts/organizations/exports/{exportId}** (2 changes)
-
-* Path was added
-* Operation GET was added
-
-**/api/v2/externalcontacts/organizations/exports** (3 changes)
-
-* Path was added
-* Operation GET was added
-* Operation POST was added
-
-**/api/v2/externalcontacts/relationships/exports/{exportId}** (2 changes)
-
-* Path was added
-* Operation GET was added
-
-**/api/v2/externalcontacts/relationships/exports** (3 changes)
-
-* Path was added
-* Operation GET was added
-* Operation POST was added
-
-**/api/v2/conversations/emails/{conversationId}/messages/draft/attachments/uploads** (2 changes)
+**/api/v2/responsemanagement/libraries/divisionviews/query** (2 changes)
 
 * Path was added
 * Operation POST was added
 
-**/api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId}/deletions/{fileId}** (3 changes)
-
-* Path was added
-* Operation GET was added
-* Operation DELETE was added
-
-**/api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId}/deletions** (3 changes)
-
-* Path was added
-* Operation GET was added
-* Operation POST was added
-
-**/api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId}/uploads/{fileId}** (3 changes)
-
-* Path was added
-* Operation GET was added
-* Operation DELETE was added
-
-**/api/v2/knowledge/sources/{sourceId}/synchronizations/{synchronizationId}/uploads** (1 change)
-
-* Operation get was added. Summary: Get file upload entries associated with the synchronization
-
-**/api/v2/conversations/{conversationId}/accessattributes** (3 changes)
+**/api/v2/telephony/calleridgroups/{callerIdGroupId}** (4 changes)
 
 * Path was added
 * Operation GET was added
 * Operation PUT was added
+* Operation DELETE was added
 
-**Limit** (2 changes)
+**/api/v2/telephony/calleridgroups** (3 changes)
 
-* Enum value mcp.analytics.aggregates was added to property namespace
-* Enum value workforce.management.adherence was added to property namespace
+* Path was added
+* Operation GET was added
+* Operation POST was added
 
-**AgentCopilotAggregationSort** (1 change)
+**/api/v2/telephony/calleridgroups/search** (2 changes)
 
-* Enum value nDistinctConversations was added to property name
+* Path was added
+* Operation POST was added
 
-**ConversationAggregationQuery** (1 change)
+**/api/v2/telephony/calleridgroups/effective/me** (2 changes)
 
-* Enum value tCallbackVirtualWait was added to property metrics
+* Path was added
+* Operation GET was added
 
-**ConversationAggregationSort** (1 change)
+**/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/{adjustmentId}** (1 change)
 
-* Enum value tCallbackVirtualWait was added to property name
+* Operation delete was added. Summary: Delete an adherence adjustment for the requested agent
 
-**ConversationAggregationView** (1 change)
+**/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments** (2 changes)
 
-* Enum value tCallbackVirtualWait was added to property target
+* Path was added
+* Operation POST was added
 
-**ConversationAsyncAggregationQuery** (1 change)
+**/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/bulk** (1 change)
 
-* Enum value tCallbackVirtualWait was added to property metrics
+* Operation delete was added. Summary: Delete adherence adjustments in bulk for a business unit
 
-**ConversationDetailQueryPredicate** (4 changes)
+**AnalyticsSurvey** (1 change)
 
-* Enum value tCallbackAbandon was added to property metric
-* Enum value tCallbackConnect was added to property metric
-* Enum value tCallbackNotReached was added to property metric
-* Enum value tCallbackVirtualWait was added to property metric
+* Enum value Message was added to property surveyType
 
-**ReportingTurnAction** (1 change)
+**ViewFilter** (2 changes)
 
-* Enum value AgenticAskForIntentAction was added to property actionType
+* Enum value webchat was added to property journeyActionMapTypes
+* Enum value Message was added to property surveyTypes
 
-**ViewFilter** (1 change)
+**SelectedColumns** (1 change)
 
-* Optional property socialPostTypes was added
+* Optional property columnWidth was added
 
-**DecisionTableSnapshot** (1 change)
+**EventMessage** (5 changes)
 
-* Model was added
+* Enum value CAMPAIGN_WHATSAPP_DYNAMIC_MEDIA_REQUIRED was added to property code
+* Enum value CAMPAIGN_WHATSAPP_DYNAMIC_MEDIA_NOT_ALLOWED was added to property code
+* Enum value CAMPAIGN_WHATSAPP_INVALID_DYNAMIC_MEDIA_URL was added to property code
+* Enum value CAMPAIGN_WHATSAPP_INVALID_MEDIA was added to property code
+* Enum value OUTBOUND_BLENDING_QUEUE_LIMIT_EXCEEDED was added to property code
 
-**CreateDecisionTableVersionRequest** (1 change)
-
-* Model was added
-
-**CustomerIntentReference** (1 change)
-
-* Optional property name was added
-
-**CaseplanFilter** (1 change)
-
-* Model was added
-
-**CaseplanQueryRequest** (2 changes)
-
-* Optional property filters was added
-* Optional property attributes was added
-
-**CaseExternalContactReference** (2 changes)
-
-* Optional property firstName was added
-* Optional property lastName was added
-
-**CaseUserReference** (1 change)
+**KnowledgeSearchSetting** (1 change)
 
 * Model was added
 
-**Step** (1 change)
+**Survey** (1 change)
 
-* Optional property workitemActivity was added
+* Enum value Message was added to property surveyType
 
-**WorkitemActivityReference** (1 change)
+**CreateSurveyResponse** (1 change)
 
-* Model was added
+* Enum value Message was added to property surveyType
 
-**ContactsExportFieldFilter** (3 changes)
-
-* Enum value ExternalSourceId was added to property field
-* Enum value SchemaId was added to property field
-* Enum value SchemaVersion was added to property field
-
-**ContactsExportFieldListFilter** (3 changes)
-
-* Enum value ExternalSourceId was added to property field
-* Enum value SchemaId was added to property field
-* Enum value SchemaVersion was added to property field
-
-**NotesExport** (1 change)
+**CallerId** (1 change)
 
 * Model was added
 
-**NotesExportComparisonFieldFilter** (1 change)
+**CallerIdGroup** (1 change)
 
 * Model was added
 
-**NotesExportFieldFilter** (1 change)
+**CallerIdGroupEntityListing** (1 change)
 
 * Model was added
 
-**NotesExportFieldListFilter** (1 change)
+**CallerIdGroupsSearchResponse** (1 change)
 
 * Model was added
 
-**NotesExportFilter** (1 change)
+**CallerIdGroupSearchCriteria** (1 change)
 
 * Model was added
 
-**NotesExportQueryConditions** (1 change)
+**CallerIdGroupSearchRequest** (1 change)
 
 * Model was added
 
-**NotesExportListing** (1 change)
+**CallerIdOwnerDomainEntityRef** (1 change)
 
 * Model was added
 
-**OrganizationsExport** (1 change)
+**OwnedCallerId** (1 change)
 
 * Model was added
 
-**OrganizationsExportComparisonFieldFilter** (1 change)
+**OwnedCallerIdPagedEntityListing** (1 change)
 
 * Model was added
 
-**OrganizationsExportFieldFilter** (1 change)
+**UpdateAdherenceAdjustmentAdminRequest** (1 change)
+
+* Optional property submitterNotes was added
+
+**AddAdherenceAdjustmentAdminRequest** (1 change)
 
 * Model was added
 
-**OrganizationsExportFieldListFilter** (1 change)
+**AgentQueryAdherenceAdjustmentsRequest** (1 change)
+
+* Optional property submitterIds was added
+
+**BuQueryAdherenceAdjustmentsRequest** (1 change)
+
+* Optional property submitterIds was added
+
+**BulkOpportunitiesError** (2 changes)
+
+* Enum value MealBreakBaselineChanged was added to property errorCode
+* Enum value ScheduleChangeRulesBlocked was added to property errorCode
+
+**AgentOpportunityEnrollmentResult** (4 changes)
+
+* Enum value MealBreakBaselineChanged was added to property systemMessageCode
+* Enum value ScheduleChangeRulesBlocked was added to property systemMessageCode
+* Optional property shiftActivityRuleEvaluation was added
+* Optional property scheduleChangeConstraintEvaluation was added
+
+**OpportunityScheduleChangeConstraintEvaluation** (1 change)
 
 * Model was added
 
-**OrganizationsExportFilter** (1 change)
+**OpportunityShiftActivityRuleEvaluation** (1 change)
 
 * Model was added
 
-**OrganizationsExportQueryConditions** (1 change)
+**QueryOpportunityEnrollmentResult** (4 changes)
 
-* Model was added
+* Enum value MealBreakBaselineChanged was added to property systemMessageCode
+* Enum value ScheduleChangeRulesBlocked was added to property systemMessageCode
+* Optional property shiftActivityRuleEvaluation was added
+* Optional property scheduleChangeConstraintEvaluation was added
 
-**OrganizationsExportListing** (1 change)
+**OpportunityResult** (2 changes)
 
-* Model was added
+* Enum value MealBreakBaselineChanged was added to property systemMessageCode
+* Enum value ScheduleChangeRulesBlocked was added to property systemMessageCode
 
-**RelationshipsExport** (1 change)
+**OpportunityResultWithAgentIds** (2 changes)
 
-* Model was added
+* Enum value MealBreakBaselineChanged was added to property systemMessageCode
+* Enum value ScheduleChangeRulesBlocked was added to property systemMessageCode
 
-**RelationshipsExportComparisonFieldFilter** (1 change)
+**CreateJoinVideoResponse** (2 changes)
 
-* Model was added
+* Optional property dateJoinCodeExpires was added
+* Optional property joinCodeExpiresInMs was added
 
-**RelationshipsExportFieldFilter** (1 change)
 
-* Model was added
+# Point Changes (4 changes)
 
-**RelationshipsExportFieldListFilter** (1 change)
+**GET /api/v2/externalcontacts/contacts/exports** (1 change)
 
-* Model was added
+* Description was changed for parameter divisionIds
 
-**RelationshipsExportFilter** (1 change)
+**GET /api/v2/externalcontacts/notes/exports** (1 change)
 
-* Model was added
+* Description was changed for parameter divisionIds
 
-**RelationshipsExportQueryConditions** (1 change)
+**GET /api/v2/externalcontacts/organizations/exports** (1 change)
 
-* Model was added
+* Description was changed for parameter divisionIds
 
-**RelationshipsExportListing** (1 change)
+**GET /api/v2/externalcontacts/relationships/exports** (1 change)
 
-* Model was added
-
-**Evaluation** (6 changes)
-
-* Optional property disputeCount was added
-* Optional property version was added
-* Optional property versionHistory was added
-* Optional property declinedReview was added
-* Optional property evaluationContextId was added
-* Optional property retractedEvaluation was added
-
-**UploadAttachmentResponse** (1 change)
-
-* Model was added
-
-**UploadAttachmentRequest** (1 change)
-
-* Model was added
-
-**EventLog** (1 change)
-
-* Enum value RETENTION_POLICY was added to property category
-
-**EventMessage** (16 changes)
-
-* Enum value IMPORT_INVALID_RETENTION_TYPE was added to property code
-* Enum value IMPORT_INVALID_RETENTION_DAYS_MUST_BE_SET was added to property code
-* Enum value IMPORT_INVALID_RETENTION_DAYS_MUST_NOT_BE_SET was added to property code
-* Enum value IMPORT_INVALID_RETENTION_DAYS_MUST_BE_POSITIVE was added to property code
-* Enum value IMPORT_INVALID_RETENTION_DAYS_EXCEEDS_LIMIT was added to property code
-* Enum value IMPORT_INVALID_RETENTION_EXPIRATION_DATE_MUST_BE_SET was added to property code
-* Enum value IMPORT_INVALID_RETENTION_EXPIRATION_DATE_MUST_NOT_BE_SET was added to property code
-* Enum value IMPORT_INVALID_RETENTION_EXPIRATION_DATE_INVALID_FORMAT was added to property code
-* Enum value IMPORT_INVALID_RETENTION_EXPIRATION_DATE_NO_SECONDS was added to property code
-* Enum value IMPORT_INVALID_RETENTION_EXPIRATION_DATE_EXCEEDS_LIMIT was added to property code
-* Enum value IMPORT_INVALID_RETENTION_MISSING_TYPE was added to property code
-* Enum value IMPORT_INVALID_RETENTION_MISSING_PREFERRED_TIMEZONE was added to property code
-* Enum value IMPORT_INVALID_RETENTION_EXPIRATION_IN_PAST was added to property code
-* Enum value FAILED_TO_DELETE_CONTACT_LIST was added to property code
-* Enum value RESOURCE_NOT_FOUND was added to property code
-* Enum value INVALID_CONTACT_UPDATE was added to property code
-
-**JourneyViewChart** (1 change)
-
-* Optional property rank was added
-
-**V3SynchronizationDeletion** (1 change)
-
-* Model was added
-
-**V3SynchronizationFileDeletionRequest** (1 change)
-
-* Model was added
-
-**V3SynchronizationDeletionListing** (1 change)
-
-* Model was added
-
-**V3SynchronizationUpload** (1 change)
-
-* Model was added
-
-**V3SynchronizationUploadListing** (1 change)
-
-* Model was added
-
-**ApprovalNamespace** (2 changes)
-
-* Enum value mcp.analytics.aggregates was added to property namespace
-* Enum value workforce.management.adherence was added to property namespace
-
-**LimitChangeRequestDetails** (2 changes)
-
-* Enum value mcp.analytics.aggregates was added to property namespace
-* Enum value workforce.management.adherence was added to property namespace
-
-**StatusChange** (2 changes)
-
-* Enum value mcp.analytics.aggregates was added to property namespace
-* Enum value workforce.management.adherence was added to property namespace
-
-**EvaluationResponse** (6 changes)
-
-* Optional property disputeCount was added
-* Optional property version was added
-* Optional property versionHistory was added
-* Optional property declinedReview was added
-* Optional property evaluationContextId was added
-* Optional property retractedEvaluation was added
-
-**EvaluationSearchItemResponse** (6 changes)
-
-* Optional property disputeCount was added
-* Optional property version was added
-* Optional property versionHistory was added
-* Optional property declinedReview was added
-* Optional property evaluationContextId was added
-* Optional property retractedEvaluation was added
-
-**RecordingSettings** (1 change)
-
-* Optional property stopRecordingWhenOnlyExternalParticipants was added
-
-**TranscriptSearchCriteria** (1 change)
-
-* Enum value REQUIRED_FIELDS was added to property type
-
-**AudioFormat** (1 change)
-
-* Model was added
-
-**PromptAsset** (1 change)
-
-* Optional property audioFormat was added
-
-**PromptAssetCreate** (1 change)
-
-* Optional property audioFormat was added
-
-**SystemPromptAsset** (1 change)
-
-* Optional property audioFormat was added
-
-**ActivityPlanListItem** (1 change)
-
-* Optional property initialSchedulePeriod was added
-
-**ActivityPlanResponse** (1 change)
-
-* Optional property startTimeIncrementMinutes was added
-
-**CreateActivityPlanRequest** (1 change)
-
-* Optional property startTimeIncrementMinutes was added
-
-**UpdateActivityPlanRequest** (5 changes)
-
-* Optional property activityCodeId was added
-* Optional property type was added
-* Optional property lengthMinutes was added
-* Optional property countsAsPaidTime was added
-* Optional property recurrenceSettings was added
-
-**ConversationAccessAttributesUpdate** (1 change)
-
-* Model was added
-
-**ConversationAccessAttributesResponse** (1 change)
-
-* Model was added
-
-
-# Point Changes (2 changes)
-
-**POST /api/v2/businessrules/decisiontables/{tableId}/versions** (1 change)
-
-* Summary was changed
-
-**POST /api/v2/casemanagement/caseplans/query** (1 change)
-
-* Description was changed
+* Description was changed for parameter divisionIds

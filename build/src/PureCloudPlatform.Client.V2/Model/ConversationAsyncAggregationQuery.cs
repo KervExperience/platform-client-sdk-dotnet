@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -545,6 +546,18 @@ namespace PureCloudPlatform.Client.V2.Model
             OutdatedSdkVersion,
             
             /// <summary>
+            /// Enum Nagentdeclined for "nAgentDeclined"
+            /// </summary>
+            [EnumMember(Value = "nAgentDeclined")]
+            Nagentdeclined,
+            
+            /// <summary>
+            /// Enum Nalertexpired for "nAlertExpired"
+            /// </summary>
+            [EnumMember(Value = "nAlertExpired")]
+            Nalertexpired,
+            
+            /// <summary>
             /// Enum Nblindtransferred for "nBlindTransferred"
             /// </summary>
             [EnumMember(Value = "nBlindTransferred")]
@@ -759,6 +772,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "tActiveCallbackComplete")]
             Tactivecallbackcomplete,
+            
+            /// <summary>
+            /// Enum Tactivevideo for "tActiveVideo"
+            /// </summary>
+            [EnumMember(Value = "tActiveVideo")]
+            Tactivevideo,
             
             /// <summary>
             /// Enum Tacw for "tAcw"

@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.ConversationKnowledgeSearchSuggestionsTopicKnowledgeSearchSuggestionEvent
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -16,7 +17,8 @@
 | **Feedback** | [**ConversationKnowledgeSearchSuggestionsTopicSuggestionFeedback**](ConversationKnowledgeSearchSuggestionsTopicSuggestionFeedback) |  | [optional] |
 | **KnowledgeSearch** | [**ConversationKnowledgeSearchSuggestionsTopicSuggestedSearchResult**](ConversationKnowledgeSearchSuggestionsTopicSuggestedSearchResult) |  | [optional] |
 | **ActiveIntent** | [**ConversationKnowledgeSearchSuggestionsTopicSuggestedIntent**](ConversationKnowledgeSearchSuggestionsTopicSuggestedIntent) |  | [optional] |
+| **ActiveSentiment** | [**ConversationKnowledgeSearchSuggestionsTopicActiveSentiment**](ConversationKnowledgeSearchSuggestionsTopicActiveSentiment) |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

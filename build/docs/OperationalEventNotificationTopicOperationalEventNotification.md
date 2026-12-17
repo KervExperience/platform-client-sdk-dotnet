@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.OperationalEventNotificationTopicOperationalEventNotification
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -19,8 +20,12 @@
 | **EntityToken** | **string** |  | [optional] |
 | **PhoneNumber** | **string** |  | [optional] |
 | **ExternalContactId** | **string** |  | [optional] |
+| **ReferenceId** | **string** |  | [optional] |
+| **ReferenceType** | **string** |  | [optional] |
+| **EntityModifiedDate** | **DateTime?** |  | [optional] |
+| **EntityModifiedBy** | **Guid?** |  | [optional] |
 | **Timestamp** | **long?** |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

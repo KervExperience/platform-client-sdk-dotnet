@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -37,6 +38,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "ACTIVE_CAMPAIGNS_LIMIT_EXCEEDED")]
             ActiveCampaignsLimitExceeded,
+            
+            /// <summary>
+            /// Enum AgentApproachingActiveCampaignsLimit for "AGENT_APPROACHING_ACTIVE_CAMPAIGNS_LIMIT"
+            /// </summary>
+            [EnumMember(Value = "AGENT_APPROACHING_ACTIVE_CAMPAIGNS_LIMIT")]
+            AgentApproachingActiveCampaignsLimit,
             
             /// <summary>
             /// Enum AllCampaignsBlacklisted for "ALL_CAMPAIGNS_BLACKLISTED"
@@ -135,6 +142,30 @@ namespace PureCloudPlatform.Client.V2.Model
             CampaignWhatsappButtonUrlValueLimitExceeded,
             
             /// <summary>
+            /// Enum CampaignWhatsappDynamicMediaRequired for "CAMPAIGN_WHATSAPP_DYNAMIC_MEDIA_REQUIRED"
+            /// </summary>
+            [EnumMember(Value = "CAMPAIGN_WHATSAPP_DYNAMIC_MEDIA_REQUIRED")]
+            CampaignWhatsappDynamicMediaRequired,
+            
+            /// <summary>
+            /// Enum CampaignWhatsappDynamicMediaNotAllowed for "CAMPAIGN_WHATSAPP_DYNAMIC_MEDIA_NOT_ALLOWED"
+            /// </summary>
+            [EnumMember(Value = "CAMPAIGN_WHATSAPP_DYNAMIC_MEDIA_NOT_ALLOWED")]
+            CampaignWhatsappDynamicMediaNotAllowed,
+            
+            /// <summary>
+            /// Enum CampaignWhatsappInvalidDynamicMediaUrl for "CAMPAIGN_WHATSAPP_INVALID_DYNAMIC_MEDIA_URL"
+            /// </summary>
+            [EnumMember(Value = "CAMPAIGN_WHATSAPP_INVALID_DYNAMIC_MEDIA_URL")]
+            CampaignWhatsappInvalidDynamicMediaUrl,
+            
+            /// <summary>
+            /// Enum CampaignWhatsappInvalidMedia for "CAMPAIGN_WHATSAPP_INVALID_MEDIA"
+            /// </summary>
+            [EnumMember(Value = "CAMPAIGN_WHATSAPP_INVALID_MEDIA")]
+            CampaignWhatsappInvalidMedia,
+            
+            /// <summary>
             /// Enum CampaignInvalidated for "CAMPAIGN_INVALIDATED"
             /// </summary>
             [EnumMember(Value = "CAMPAIGN_INVALIDATED")]
@@ -165,6 +196,24 @@ namespace PureCloudPlatform.Client.V2.Model
             CampaignRuleStartError,
             
             /// <summary>
+            /// Enum CampaignRuleQueueActionThrottled for "CAMPAIGN_RULE_QUEUE_ACTION_THROTTLED"
+            /// </summary>
+            [EnumMember(Value = "CAMPAIGN_RULE_QUEUE_ACTION_THROTTLED")]
+            CampaignRuleQueueActionThrottled,
+            
+            /// <summary>
+            /// Enum CampaignRuleQueueNotFound for "CAMPAIGN_RULE_QUEUE_NOT_FOUND"
+            /// </summary>
+            [EnumMember(Value = "CAMPAIGN_RULE_QUEUE_NOT_FOUND")]
+            CampaignRuleQueueNotFound,
+            
+            /// <summary>
+            /// Enum OutboundBlendingQueueLimitExceeded for "OUTBOUND_BLENDING_QUEUE_LIMIT_EXCEEDED"
+            /// </summary>
+            [EnumMember(Value = "OUTBOUND_BLENDING_QUEUE_LIMIT_EXCEEDED")]
+            OutboundBlendingQueueLimitExceeded,
+            
+            /// <summary>
             /// Enum CampaignScriptStageMissing for "CAMPAIGN_SCRIPT_STAGE_MISSING"
             /// </summary>
             [EnumMember(Value = "CAMPAIGN_SCRIPT_STAGE_MISSING")]
@@ -181,6 +230,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "CAMPAIGN_STOPPED")]
             CampaignStopped,
+            
+            /// <summary>
+            /// Enum CampaignStoppedAgentActiveLimitExceeded for "CAMPAIGN_STOPPED_AGENT_ACTIVE_LIMIT_EXCEEDED"
+            /// </summary>
+            [EnumMember(Value = "CAMPAIGN_STOPPED_AGENT_ACTIVE_LIMIT_EXCEEDED")]
+            CampaignStoppedAgentActiveLimitExceeded,
             
             /// <summary>
             /// Enum CampaignThrottled for "CAMPAIGN_THROTTLED"

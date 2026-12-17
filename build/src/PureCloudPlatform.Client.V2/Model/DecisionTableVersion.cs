@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -81,7 +82,8 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="RowsUri">The rows URI for this decision table version..</param>
         /// <param name="Columns">The column definitions of this decision table version..</param>
         /// <param name="Contract">The contract information for this decision table version..</param>
-        public DecisionTableVersion(string Name = null, Division Division = null, int? Version = null, StatusEnum? Status = null, string Description = null, int? RowCount = null, string RowsUri = null, DecisionTableColumns Columns = null, DecisionTableContract Contract = null)
+        /// <param name="Snapshot">Snapshot metadata on this version, if one exists..</param>
+        public DecisionTableVersion(string Name = null, Division Division = null, int? Version = null, StatusEnum? Status = null, string Description = null, int? RowCount = null, string RowsUri = null, DecisionTableColumns Columns = null, DecisionTableContract Contract = null, DecisionTableSnapshot Snapshot = null)
         {
             this.Name = Name;
             this.Division = Division;
@@ -92,6 +94,7 @@ namespace PureCloudPlatform.Client.V2.Model
             this.RowsUri = RowsUri;
             this.Columns = Columns;
             this.Contract = Contract;
+            this.Snapshot = Snapshot;
             
         }
         
@@ -189,6 +192,33 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
+        /// The user who created this decision table version.
+        /// </summary>
+        /// <value>The user who created this decision table version.</value>
+        [DataMember(Name="createdBy", EmitDefaultValue=false)]
+        public AddressableEntityRef CreatedBy { get; private set; }
+
+
+
+        /// <summary>
+        /// The user who published this decision table version.
+        /// </summary>
+        /// <value>The user who published this decision table version.</value>
+        [DataMember(Name="publishedBy", EmitDefaultValue=false)]
+        public AddressableEntityRef PublishedBy { get; private set; }
+
+
+
+        /// <summary>
+        /// Optional note recorded when this version was last published via rollback. Present while Published after rollback; cleared when Superseded. Not set on normal publish.
+        /// </summary>
+        /// <value>Optional note recorded when this version was last published via rollback. Present while Published after rollback; cleared when Superseded. Not set on normal publish.</value>
+        [DataMember(Name="rollbackReason", EmitDefaultValue=false)]
+        public string RollbackReason { get; private set; }
+
+
+
+        /// <summary>
         /// The column definitions of this decision table version.
         /// </summary>
         /// <value>The column definitions of this decision table version.</value>
@@ -203,6 +233,15 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <value>The contract information for this decision table version.</value>
         [DataMember(Name="contract", EmitDefaultValue=false)]
         public DecisionTableContract Contract { get; set; }
+
+
+
+        /// <summary>
+        /// Snapshot metadata on this version, if one exists.
+        /// </summary>
+        /// <value>Snapshot metadata on this version, if one exists.</value>
+        [DataMember(Name="snapshot", EmitDefaultValue=false)]
+        public DecisionTableSnapshot Snapshot { get; set; }
 
 
 
@@ -234,8 +273,12 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  DateCreated: ").Append(DateCreated).Append("\n");
             sb.Append("  DateModified: ").Append(DateModified).Append("\n");
             sb.Append("  DatePublished: ").Append(DatePublished).Append("\n");
+            sb.Append("  CreatedBy: ").Append(CreatedBy).Append("\n");
+            sb.Append("  PublishedBy: ").Append(PublishedBy).Append("\n");
+            sb.Append("  RollbackReason: ").Append(RollbackReason).Append("\n");
             sb.Append("  Columns: ").Append(Columns).Append("\n");
             sb.Append("  Contract: ").Append(Contract).Append("\n");
+            sb.Append("  Snapshot: ").Append(Snapshot).Append("\n");
             sb.Append("  SelfUri: ").Append(SelfUri).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -333,6 +376,21 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.DatePublished.Equals(other.DatePublished)
                 ) &&
                 (
+                    this.CreatedBy == other.CreatedBy ||
+                    this.CreatedBy != null &&
+                    this.CreatedBy.Equals(other.CreatedBy)
+                ) &&
+                (
+                    this.PublishedBy == other.PublishedBy ||
+                    this.PublishedBy != null &&
+                    this.PublishedBy.Equals(other.PublishedBy)
+                ) &&
+                (
+                    this.RollbackReason == other.RollbackReason ||
+                    this.RollbackReason != null &&
+                    this.RollbackReason.Equals(other.RollbackReason)
+                ) &&
+                (
                     this.Columns == other.Columns ||
                     this.Columns != null &&
                     this.Columns.Equals(other.Columns)
@@ -341,6 +399,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.Contract == other.Contract ||
                     this.Contract != null &&
                     this.Contract.Equals(other.Contract)
+                ) &&
+                (
+                    this.Snapshot == other.Snapshot ||
+                    this.Snapshot != null &&
+                    this.Snapshot.Equals(other.Snapshot)
                 ) &&
                 (
                     this.SelfUri == other.SelfUri ||
@@ -393,11 +456,23 @@ namespace PureCloudPlatform.Client.V2.Model
                 if (this.DatePublished != null)
                     hash = hash * 59 + this.DatePublished.GetHashCode();
 
+                if (this.CreatedBy != null)
+                    hash = hash * 59 + this.CreatedBy.GetHashCode();
+
+                if (this.PublishedBy != null)
+                    hash = hash * 59 + this.PublishedBy.GetHashCode();
+
+                if (this.RollbackReason != null)
+                    hash = hash * 59 + this.RollbackReason.GetHashCode();
+
                 if (this.Columns != null)
                     hash = hash * 59 + this.Columns.GetHashCode();
 
                 if (this.Contract != null)
                     hash = hash * 59 + this.Contract.GetHashCode();
+
+                if (this.Snapshot != null)
+                    hash = hash * 59 + this.Snapshot.GetHashCode();
 
                 if (this.SelfUri != null)
                     hash = hash * 59 + this.SelfUri.GetHashCode();

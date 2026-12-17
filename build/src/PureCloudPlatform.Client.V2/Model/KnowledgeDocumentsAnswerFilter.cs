@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -337,7 +338,13 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Elgr for "el-GR"
             /// </summary>
             [EnumMember(Value = "el-GR")]
-            Elgr
+            Elgr,
+            
+            /// <summary>
+            /// Enum Arsa for "ar-SA"
+            /// </summary>
+            [EnumMember(Value = "ar-SA")]
+            Arsa
         }
         /// <summary>
         /// The appType

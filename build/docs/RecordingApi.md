@@ -21,7 +21,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetConversationRecordings**](#GetConversationRecordings) | **Get** /api/v2/conversations/{conversationId}/recordings | Get all of a Conversation&#39;s Recordings. |
 | [**GetOrphanrecording**](#GetOrphanrecording) | **Get** /api/v2/orphanrecordings/{orphanId} | Gets a single orphan recording |
 | [**GetOrphanrecordingMedia**](#GetOrphanrecordingMedia) | **Get** /api/v2/orphanrecordings/{orphanId}/media | Gets the media of a single orphan recording |
-| [**GetOrphanrecordings**](#GetOrphanrecordings) | **Get** /api/v2/orphanrecordings | Gets all orphan recordings |
+| [**GetOrphanrecordings**](#GetOrphanrecordings) | **Get** /api/v2/orphanrecordings | Gets all orphan recordings. When querying without &#39;hasConversation &#x3D; true&#39;, the results are capped at 500 orphan recordings |
 | [**GetRecordingBatchrequest**](#GetRecordingBatchrequest) | **Get** /api/v2/recording/batchrequests/{jobId} | Get the status and results for a batch request job, only the user that submitted the job may retrieve results. Each result may contain either a URL to a recording or an error; additionally, a recording could be associated with multiple results. |
 | [**GetRecordingCrossplatformMediaretentionpolicies**](#GetRecordingCrossplatformMediaretentionpolicies) | **Get** /api/v2/recording/crossplatform/mediaretentionpolicies | Gets media retention policy list with query options to filter on name and enabled. |
 | [**GetRecordingCrossplatformMediaretentionpolicy**](#GetRecordingCrossplatformMediaretentionpolicy) | **Get** /api/v2/recording/crossplatform/mediaretentionpolicies/{policyId} | Get a media retention policy |
@@ -35,6 +35,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetRecordingRecordingkeys**](#GetRecordingRecordingkeys) | **Get** /api/v2/recording/recordingkeys | Get encryption key list |
 | [**GetRecordingRecordingkeysRotationschedule**](#GetRecordingRecordingkeysRotationschedule) | **Get** /api/v2/recording/recordingkeys/rotationschedule | Get key rotation schedule |
 | [**GetRecordingSettings**](#GetRecordingSettings) | **Get** /api/v2/recording/settings | Get the Recording Settings for the Organization |
+| [**GetRecordingSnippetsSettings**](#GetRecordingSnippetsSettings) | **Get** /api/v2/recording/snippets/settings | Get the Snippet Recording Settings for the Organization |
 | [**GetRecordingUploadsReport**](#GetRecordingUploadsReport) | **Get** /api/v2/recording/uploads/reports/{reportId} | Get the status of a recording upload status report |
 | [**GetRecordingsRetentionQuery**](#GetRecordingsRetentionQuery) | **Get** /api/v2/recordings/retention/query | Query for recording retention data |
 | [**GetRecordingsScreensessionsDetails**](#GetRecordingsScreensessionsDetails) | **Get** /api/v2/recordings/screensessions/details | Retrieves an object containing the total number of concurrent active screen recordings |
@@ -62,6 +63,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PutRecordingMediaretentionpolicy**](#PutRecordingMediaretentionpolicy) | **Put** /api/v2/recording/mediaretentionpolicies/{policyId} | Update a media retention policy |
 | [**PutRecordingRecordingkeysRotationschedule**](#PutRecordingRecordingkeysRotationschedule) | **Put** /api/v2/recording/recordingkeys/rotationschedule | Update key rotation schedule |
 | [**PutRecordingSettings**](#PutRecordingSettings) | **Put** /api/v2/recording/settings | Update the Recording Settings for the Organization |
+| [**PutRecordingSnippetsSettings**](#PutRecordingSnippetsSettings) | **Put** /api/v2/recording/snippets/settings | Update the Snippet Recording Settings for the Organization |
 | [**PutRecordingsDeletionprotection**](#PutRecordingsDeletionprotection) | **Put** /api/v2/recordings/deletionprotection | Apply or revoke recording protection for conversations |
 
 
@@ -1085,7 +1087,7 @@ namespace Example
 > [**OrphanRecordingListing**](OrphanRecordingListing) GetOrphanrecordings (int? pageSize = null, int? pageNumber = null, string sortBy = null, List<string> expand = null, string nextPage = null, string previousPage = null, bool? hasConversation = null, string media = null)
 
 
-Gets all orphan recordings
+Gets all orphan recordings. When querying without 'hasConversation = true', the results are capped at 500 orphan recordings
 
 Requires ANY permissions: 
 
@@ -1119,12 +1121,12 @@ namespace Example
             var expand = new List<string>(); // List<string> | variable name requested by expand list (optional) 
             var nextPage = nextPage_example;  // string | next page token (optional) 
             var previousPage = previousPage_example;  // string | Previous page token (optional) 
-            var hasConversation = true;  // bool? | Filter resulting orphans by whether the conversation is known. False returns all orphans for the organization. (optional)  (default to false)
+            var hasConversation = true;  // bool? | Filter resulting orphans by whether the conversation is known. False returns all orphans for the organization, capped at 500 results. (optional)  (default to false)
             var media = media_example;  // string | Filter resulting orphans based on their media type (optional) 
 
             try
             { 
-                // Gets all orphan recordings
+                // Gets all orphan recordings. When querying without 'hasConversation = true', the results are capped at 500 orphan recordings
                 OrphanRecordingListing result = apiInstance.GetOrphanrecordings(pageSize, pageNumber, sortBy, expand, nextPage, previousPage, hasConversation, media);
                 Debug.WriteLine(result);
             }
@@ -1148,7 +1150,7 @@ namespace Example
 | **expand** | [**List<string>**](string)| variable name requested by expand list | [optional]  |
 | **nextPage** | **string**| next page token | [optional]  |
 | **previousPage** | **string**| Previous page token | [optional]  |
-| **hasConversation** | **bool?**| Filter resulting orphans by whether the conversation is known. False returns all orphans for the organization. | [optional] [default to false] |
+| **hasConversation** | **bool?**| Filter resulting orphans by whether the conversation is known. False returns all orphans for the organization, capped at 500 results. | [optional] [default to false] |
 | **media** | **string**| Filter resulting orphans based on their media type | [optional] <br />**Values**: Call, Screen |
 
 ### Return type
@@ -2016,6 +2018,63 @@ namespace Example
 ### Return type
 
 [**RecordingSettings**](RecordingSettings)
+
+
+## GetRecordingSnippetsSettings
+
+> [**SnippetRecordingSettings**](SnippetRecordingSettings) GetRecordingSnippetsSettings ()
+
+
+Get the Snippet Recording Settings for the Organization
+
+Requires ALL permissions: 
+
+* recording:snippetRecordingSettings:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetRecordingSnippetsSettingsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new RecordingApi();
+
+            try
+            { 
+                // Get the Snippet Recording Settings for the Organization
+                SnippetRecordingSettings result = apiInstance.GetRecordingSnippetsSettings();
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling RecordingApi.GetRecordingSnippetsSettings: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does require any parameters.
+
+### Return type
+
+[**SnippetRecordingSettings**](SnippetRecordingSettings)
 
 
 ## GetRecordingUploadsReport
@@ -3759,9 +3818,71 @@ namespace Example
 [**RecordingSettings**](RecordingSettings)
 
 
+## PutRecordingSnippetsSettings
+
+> [**SnippetRecordingSettings**](SnippetRecordingSettings) PutRecordingSnippetsSettings (SnippetRecordingSettings body)
+
+
+Update the Snippet Recording Settings for the Organization
+
+Requires ALL permissions: 
+
+* recording:snippetRecordingSettings:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PutRecordingSnippetsSettingsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new RecordingApi();
+            var body = new SnippetRecordingSettings(); // SnippetRecordingSettings | Snippet recording settings
+
+            try
+            { 
+                // Update the Snippet Recording Settings for the Organization
+                SnippetRecordingSettings result = apiInstance.PutRecordingSnippetsSettings(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling RecordingApi.PutRecordingSnippetsSettings: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**SnippetRecordingSettings**](SnippetRecordingSettings)| Snippet recording settings |  |
+
+### Return type
+
+[**SnippetRecordingSettings**](SnippetRecordingSettings)
+
+
 ## PutRecordingsDeletionprotection
 
-> void PutRecordingsDeletionprotection (bool? protect = null, ConversationDeletionProtectionQuery body = null)
+> [**ManageDeleteProtectionResult**](ManageDeleteProtectionResult) PutRecordingsDeletionprotection (bool? protect = null, ConversationDeletionProtectionQuery body = null)
 
 
 Apply or revoke recording protection for conversations
@@ -3799,7 +3920,8 @@ namespace Example
             try
             { 
                 // Apply or revoke recording protection for conversations
-                apiInstance.PutRecordingsDeletionprotection(protect, body);
+                ManageDeleteProtectionResult result = apiInstance.PutRecordingsDeletionprotection(protect, body);
+                Debug.WriteLine(result);
             }
             catch (Exception e)
             {
@@ -3820,7 +3942,7 @@ namespace Example
 
 ### Return type
 
-void (empty response body)
+[**ManageDeleteProtectionResult**](ManageDeleteProtectionResult)
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

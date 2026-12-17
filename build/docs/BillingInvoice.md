@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.BillingInvoice
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -20,7 +21,8 @@
 | **CustomerPoNumber** | **string** | Purchase Order Number. | [optional] |
 | **CustomerInvoiceType** | **string** | Type of the invoice. | [optional] |
 | **Amount** | **double?** | Amount. | [optional] |
+| **AgreementIds** | **List&lt;string&gt;** | Agreement IDs billed on this invoice, collected from its invoice lines. | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

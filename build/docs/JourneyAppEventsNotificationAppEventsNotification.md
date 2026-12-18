@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.JourneyAppEventsNotificationAppEventsNotification
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -15,10 +16,9 @@
 | **Session** | [**JourneyAppEventsNotificationSession**](JourneyAppEventsNotificationSession) |  | [optional] |
 | **EventType** | **string** |  | [optional] |
 | **AppEvent** | [**JourneyAppEventsNotificationAppMessage**](JourneyAppEventsNotificationAppMessage) |  | [optional] |
-| **OutcomeAchievedEvent** | [**JourneyAppEventsNotificationOutcomeAchievedMessage**](JourneyAppEventsNotificationOutcomeAchievedMessage) |  | [optional] |
 | **SegmentAssignmentEvent** | [**JourneyAppEventsNotificationSegmentAssignmentMessage**](JourneyAppEventsNotificationSegmentAssignmentMessage) |  | [optional] |
 | **WebActionEvent** | [**JourneyAppEventsNotificationWebActionMessage**](JourneyAppEventsNotificationWebActionMessage) |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.JourneyWebEventsNotificationWebEventsNotification
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -16,9 +17,8 @@
 | **EventType** | **string** |  | [optional] |
 | **WebEvent** | [**JourneyWebEventsNotificationWebMessage**](JourneyWebEventsNotificationWebMessage) |  | [optional] |
 | **WebActionEvent** | [**JourneyWebEventsNotificationWebActionMessage**](JourneyWebEventsNotificationWebActionMessage) |  | [optional] |
-| **OutcomeAchievedEvent** | [**JourneyWebEventsNotificationOutcomeAchievedMessage**](JourneyWebEventsNotificationOutcomeAchievedMessage) |  | [optional] |
 | **SegmentAssignmentEvent** | [**JourneyWebEventsNotificationSegmentAssignmentMessage**](JourneyWebEventsNotificationSegmentAssignmentMessage) |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

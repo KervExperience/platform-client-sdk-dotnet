@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -115,7 +116,19 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Rating for "Rating"
             /// </summary>
             [EnumMember(Value = "Rating")]
-            Rating
+            Rating,
+            
+            /// <summary>
+            /// Enum Repost for "Repost"
+            /// </summary>
+            [EnumMember(Value = "Repost")]
+            Repost,
+            
+            /// <summary>
+            /// Enum Save for "Save"
+            /// </summary>
+            [EnumMember(Value = "Save")]
+            Save
         }
         /// <summary>
         /// Type of reaction.

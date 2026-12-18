@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.ChecklistInferenceJobResponse
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -19,8 +20,9 @@
 | **AssistantId** | **string** | Assistant ID. | [optional] |
 | **MediaType** | **string** | Media type. | [optional] |
 | **Direction** | **string** | Direction of the conversation. | [optional] |
+| **Preview** | **bool?** | Whether this checklist session is a preview. Preview sessions use shorter TTL and do not publish runtime events. | [optional] |
 | **SelfUri** | **string** | The URI for this object | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

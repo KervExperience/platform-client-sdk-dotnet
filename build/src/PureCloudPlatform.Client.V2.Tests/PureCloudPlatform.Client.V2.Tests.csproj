@@ -6,10 +6,15 @@
     <RootNamespace>PureCloudPlatform.Client.V2.Tests</RootNamespace>
     <AssemblyName>PureCloudPlatform.Client.V2.Tests</AssemblyName>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\PureCloudPlatform.Client.V2\PureCloudPlatform.Client.V2.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="SdkTests.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -20,11 +25,11 @@
     <PackageReference Include="Moq" Version="4.5.3" />
     <PackageReference Include="RichardSzalay.MockHttp" Version="6.0.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="RestSharp" Version="112.0.0" />
-    <PackageReference Include="System.Text.Json" Version="8.0.5" />
-    <PackageReference Include="System.Text.Encodings.Web" Version="8.0.0" />
-    <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.5.4" />
-    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.0.0" />
+    <PackageReference Include="RestSharp" Version="112.1.0" />
+    <PackageReference Include="System.Text.Json" Version="9.0.4" />
+    <PackageReference Include="System.Text.Encodings.Web" Version="9.0.4" />
+    <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.6.3" />
+    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" />
   </ItemGroup>
 
 </Project>

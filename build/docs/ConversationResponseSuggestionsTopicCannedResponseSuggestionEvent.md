@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.ConversationResponseSuggestionsTopicCannedResponseSuggestionEvent
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -16,7 +17,8 @@
 | **Feedback** | [**ConversationResponseSuggestionsTopicSuggestionFeedback**](ConversationResponseSuggestionsTopicSuggestionFeedback) |  | [optional] |
 | **CannedResponse** | [**ConversationResponseSuggestionsTopicSuggestedCannedResponse**](ConversationResponseSuggestionsTopicSuggestedCannedResponse) |  | [optional] |
 | **ActiveIntent** | [**ConversationResponseSuggestionsTopicSuggestedIntent**](ConversationResponseSuggestionsTopicSuggestedIntent) |  | [optional] |
+| **ActiveSentiment** | [**ConversationResponseSuggestionsTopicActiveSentiment**](ConversationResponseSuggestionsTopicActiveSentiment) |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

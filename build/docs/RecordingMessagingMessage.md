@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.RecordingMessagingMessage
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -38,7 +39,8 @@
 | **RoadsideAssistance** | [**RecordingRoadsideAssistance**](RecordingRoadsideAssistance) | Roadside Assistance content. | [optional] |
 | **RichLink** | [**RichLink**](RichLink) | Rich Link content. | [optional] |
 | **MessageReceipts** | [**List&lt;RecordingMessageReceipt&gt;**](RecordingMessageReceipt) | List of message receipts | [optional] |
+| **NotificationResponse** | [**RecordingNotificationResponse**](RecordingNotificationResponse) | Notification Response content. | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

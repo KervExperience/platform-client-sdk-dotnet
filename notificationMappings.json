@@ -225,6 +225,10 @@
       "class": "ExternalContactsRelationshipChangedTopicRelationship"
     },
     {
+      "topic": "v2.externalevents.contacts.{id}",
+      "class": "V2ExternalEventsContactExternalEventBody"
+    },
+    {
       "topic": "v2.flows.instances.flow.{id}",
       "class": "V2FlowExecutionDataFlowidTopicFlowExecutionHistory"
     },
@@ -481,8 +485,36 @@
       "class": "QueueUserEventTopicQueueMember"
     },
     {
+      "topic": "v2.signals.monitored.queues.{id}.added",
+      "class": "V2MonitoredQueueAddedEventMonitoredQueueNotification"
+    },
+    {
+      "topic": "v2.signals.monitored.queues.{id}.evaluated",
+      "class": "V2MonitoredQueueEvaluatedEventMonitoredQueueNotification"
+    },
+    {
+      "topic": "v2.signals.monitored.queues.{id}.removed",
+      "class": "V2MonitoredQueueRemovedEventMonitoredQueueNotification"
+    },
+    {
+      "topic": "v2.signals.queue.anomaly.export.jobs.{id}",
+      "class": "V2QueueAnomalyExportJobEventQueueAnomalyExportJobNotification"
+    },
+    {
+      "topic": "v2.signals.queues.{id}.anomalies",
+      "class": "V2QueueAnomalyEventQueueAnomalyNotification"
+    },
+    {
       "topic": "v2.speechandtextanalytics.conversation.{id}.empathy",
       "class": "V2StaEmpathyOverallTopicOverallEmpathyMessage"
+    },
+    {
+      "topic": "v2.speechandtextanalytics.conversation.{id}.realtimesentiment",
+      "class": "V2StaRealtimeCustomerSentimentTopicRealTimeCustomerSentimentMessage"
+    },
+    {
+      "topic": "v2.speechandtextanalytics.conversation.{id}.realtimetopics",
+      "class": "V2StaTopicsDetectedRealtimeTopicTopicSpottingRealTimeNotification"
     },
     {
       "topic": "v2.speechandtextanalytics.conversation.{id}.sentiment",
@@ -773,6 +805,10 @@
       "class": "WfmAlternativeShiftJobCompleteEventV3AlternativeShiftJobCompleteNotification"
     },
     {
+      "topic": "v2.users.{id}.workforcemanagement.decisionmetrics.jobs",
+      "class": "DecisionMetricsAdminNotificationTopicDecisionMetricsJobNotification"
+    },
+    {
       "topic": "v2.users.{id}.workforcemanagement.historicaladherencequery",
       "class": "WfmHistoricalAdherenceCalculationsCompleteTopicWfmHistoricalAdherenceCalculationsCompleteNotice"
     },
@@ -793,8 +829,52 @@
       "class": "WfmAgentScheduleUpdateTopicAgentScheduleUpdateNotification"
     },
     {
+      "topic": "v2.users.{id}.workforcemanagement.selfschedule.jobs",
+      "class": "WfmSelfScheduleCompleteEventSelfScheduleCompleteNotification"
+    },
+    {
       "topic": "v2.users.{id}.workforcemanagement.shift.trading.jobs",
       "class": "WfmShiftTradingJobCompleteEventShiftTradingJobCompleteNotification"
+    },
+    {
+      "topic": "v2.users.{id}.workforcemanagement.shifttrading.jobs.addTrade",
+      "class": "WfmShifttradingAddTradeJobEventShiftTradingAddTradeJobNotification"
+    },
+    {
+      "topic": "v2.users.{id}.workforcemanagement.shifttrading.jobs.bulkUpdateTradeStates",
+      "class": "WfmShifttradingBulkUpdateTradeStatesJobEventShiftTradingJobCompleteNotificationV2"
+    },
+    {
+      "topic": "v2.users.{id}.workforcemanagement.shifttrading.jobs.evaluateTrades",
+      "class": "WfmShifttradingEvaluateTradesJobEventShiftTradingJobCompleteNotificationV2"
+    },
+    {
+      "topic": "v2.users.{id}.workforcemanagement.shifttrading.jobs.matchTrade",
+      "class": "WfmShifttradingMatchTradeJobEventShiftTradingJobCompleteNotificationV2"
+    },
+    {
+      "topic": "v2.users.{id}.workforcemanagement.shifttrading.jobs.queryAgentTrades",
+      "class": "WfmShifttradingQueryAgentTradesJobEventShiftTradingJobCompleteNotificationV2"
+    },
+    {
+      "topic": "v2.users.{id}.workforcemanagement.shifttrading.jobs.queryTrades",
+      "class": "WfmShifttradingQueryTradesJobEventShiftTradingJobCompleteNotificationV2"
+    },
+    {
+      "topic": "v2.users.{id}.workforcemanagement.shifttrading.jobs.queryWeekSummaries",
+      "class": "WfmShifttradingQueryWeekSummariesJobEventShiftTradingQueryWeekSummariesJobNotification"
+    },
+    {
+      "topic": "v2.users.{id}.workforcemanagement.shifttrading.jobs.searchUnmatchedTrades",
+      "class": "WfmShifttradingSearchUnmatchedTradesJobEventShiftTradingJobCompleteNotificationV2"
+    },
+    {
+      "topic": "v2.users.{id}.workforcemanagement.shifttrading.jobs.updateTrade",
+      "class": "WfmShifttradingUpdateTradeJobEventShiftTradingUpdateTradeJobNotification"
+    },
+    {
+      "topic": "v2.users.{id}.workforcemanagement.shifttrading.jobs.updateTradeState",
+      "class": "WfmShifttradingUpdateTradeStateJobEventShiftTradingJobCompleteNotificationV2"
     },
     {
       "topic": "v2.users.{id}.workforcemanagement.shrinkage.jobs",
@@ -837,6 +917,10 @@
       "class": "WfmMoveAgentsCompleteTopicWfmMoveAgentsComplete"
     },
     {
+      "topic": "v2.workforcemanagement.agents.opportunities",
+      "class": "V2WfmAgentOpportunityTopicAgentOpportunityNotification"
+    },
+    {
       "topic": "v2.workforcemanagement.agents.{id}.adherence.explanations",
       "class": "WfmAgentAdherenceExplanationChangedAgentTopicAdherenceExplanationChangedNotification"
     },
@@ -871,6 +955,14 @@
     {
       "topic": "v2.workforcemanagement.businessunits.{id}.main.forecast.export.snapshot",
       "class": "V2WfmMainForecastExportSnapshotEventMainForecastExportNotification"
+    },
+    {
+      "topic": "v2.workforcemanagement.businessunits.{id}.mainforecast.continuousforecast.session",
+      "class": "V2WfmContinuousForecastSessionEventContinuousForecastSessionNotification"
+    },
+    {
+      "topic": "v2.workforcemanagement.businessunits.{id}.opportunities",
+      "class": "V2WfmOpportunityTopicOpportunityNotification"
     },
     {
       "topic": "v2.workforcemanagement.businessunits.{id}.schedulebids.{id}",
@@ -933,12 +1025,12 @@
       "class": "WfmAgentManagementUnitScheduleChangedTopicAgentMuScheduleChangedNotification"
     },
     {
-      "topic": "v2.workforcemanagement.managementunits.{id}.schedules",
-      "class": "WfmScheduleTopicWfmScheduleNotification"
-    },
-    {
       "topic": "v2.workforcemanagement.managementunits.{id}.shifttrades.state.bulk",
       "class": "WfmBulkShiftTradeStateUpdateNotificationTopicBulkShiftTradeStateUpdateNotification"
+    },
+    {
+      "topic": "v2.workforcemanagement.managementunits.{id}.timeoffrequests",
+      "class": "WfmTimeOffRequestUpdateMuTopicTimeOffRequestUpdate"
     },
     {
       "topic": "v2.workforcemanagement.performanceprediction.schedules.{id}",

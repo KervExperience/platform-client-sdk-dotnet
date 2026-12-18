@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.QueueMemberEntityListing
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -10,10 +11,10 @@
 | **PageNumber** | **int?** |  | [optional] |
 | **PageSize** | **int?** |  | [optional] |
 | **FirstUri** | **string** |  | [optional] |
+| **SelfUri** | **string** |  | [optional] |
 | **NextUri** | **string** |  | [optional] |
 | **PreviousUri** | **string** |  | [optional] |
-| **SelfUri** | **string** |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

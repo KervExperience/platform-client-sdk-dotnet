@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.ConversationMessagingToRecipient
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -14,8 +15,9 @@
 | **LastName** | **string** | Last name of the recipient. | [optional] |
 | **Email** | **string** | E-mail address of the recipient. | [optional] |
 | **ExternalContactId** | **string** | The identifier of the external contact. | [optional] |
+| **ExternalContactDivisionId** | **string** | The division identifier of the external contact. | [optional] |
 | **AdditionalIds** | [**List&lt;ConversationRecipientAdditionalIdentifier&gt;**](ConversationRecipientAdditionalIdentifier) | List of recipient additional identifiers | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

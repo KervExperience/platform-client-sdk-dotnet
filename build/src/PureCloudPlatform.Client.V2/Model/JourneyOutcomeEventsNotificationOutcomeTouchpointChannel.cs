@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -42,13 +43,7 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Contentoffer for "ContentOffer"
             /// </summary>
             [EnumMember(Value = "ContentOffer")]
-            Contentoffer,
-            
-            /// <summary>
-            /// Enum Webchat for "Webchat"
-            /// </summary>
-            [EnumMember(Value = "Webchat")]
-            Webchat
+            Contentoffer
         }
         /// <summary>
         /// Gets or Sets Type

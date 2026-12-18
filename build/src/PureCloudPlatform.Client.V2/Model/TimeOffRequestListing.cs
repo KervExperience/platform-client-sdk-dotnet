@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -29,7 +30,7 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         /// <param name="Entities">List of time off requests (required).</param>
         /// <param name="DownloadUrl">URL from which to fetch results for requests with a large result set. If populated, the downloaded data will conform to the same schema as would normally be returned, excepting downloaded data will never itself contain a downloadUrl.</param>
-        public TimeOffRequestListing(List<TimeOffRequest> Entities = null, string DownloadUrl = null)
+        public TimeOffRequestListing(List<TimeOffRequestListItem> Entities = null, string DownloadUrl = null)
         {
             this.Entities = Entities;
             this.DownloadUrl = DownloadUrl;
@@ -43,7 +44,7 @@ namespace PureCloudPlatform.Client.V2.Model
         /// </summary>
         /// <value>List of time off requests</value>
         [DataMember(Name="entities", EmitDefaultValue=false)]
-        public List<TimeOffRequest> Entities { get; set; }
+        public List<TimeOffRequestListItem> Entities { get; set; }
 
 
 

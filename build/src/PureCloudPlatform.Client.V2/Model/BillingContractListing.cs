@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -25,7 +26,7 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="NextUri">NextUri.</param>
         /// <param name="SelfUri">SelfUri.</param>
         /// <param name="PreviousUri">PreviousUri.</param>
-        public BillingContractListing(List<BillingContract> Entities = null, string NextUri = null, string SelfUri = null, string PreviousUri = null)
+        public BillingContractListing(List<BillingContractSummary> Entities = null, string NextUri = null, string SelfUri = null, string PreviousUri = null)
         {
             this.Entities = Entities;
             this.NextUri = NextUri;
@@ -40,7 +41,7 @@ namespace PureCloudPlatform.Client.V2.Model
         /// Gets or Sets Entities
         /// </summary>
         [DataMember(Name="entities", EmitDefaultValue=false)]
-        public List<BillingContract> Entities { get; set; }
+        public List<BillingContractSummary> Entities { get; set; }
 
 
 

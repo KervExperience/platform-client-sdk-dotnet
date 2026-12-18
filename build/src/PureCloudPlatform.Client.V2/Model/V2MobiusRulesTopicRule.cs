@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -55,6 +56,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "OperationalConsole")]
             Operationalconsole,
+            
+            /// <summary>
+            /// Enum Anomaly for "Anomaly"
+            /// </summary>
+            [EnumMember(Value = "Anomaly")]
+            Anomaly,
             
             /// <summary>
             /// Enum Unknown for "Unknown"

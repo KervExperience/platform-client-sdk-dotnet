@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -18,25 +19,27 @@ namespace PureCloudPlatform.Client.V2.Model
     [DataContract]
     public partial class WhatsAppEmbeddedSignupIntegrationRequest :  IEquatable<WhatsAppEmbeddedSignupIntegrationRequest>
     {
-
         /// <summary>
         /// Initializes a new instance of the <see cref="WhatsAppEmbeddedSignupIntegrationRequest" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected WhatsAppEmbeddedSignupIntegrationRequest() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="WhatsAppEmbeddedSignupIntegrationRequest" /> class.
-        /// </summary>
-        /// <param name="Name">The name of the WhatsApp Integration (required).</param>
+        /// <param name="Name">The name of the WhatsApp Integration. Required for Embedded Signup v2; optional for v4 (set later via PATCH)..</param>
         /// <param name="SupportedContent">Defines the SupportedContent profile configured for an integration.</param>
         /// <param name="MessagingSetting">Defines the message settings to be applied for this integration.</param>
-        /// <param name="EmbeddedSignupAccessToken">The access token returned from the embedded signup flow (required).</param>
-        public WhatsAppEmbeddedSignupIntegrationRequest(string Name = null, SupportedContentReference SupportedContent = null, MessagingSettingRequestReference MessagingSetting = null, string EmbeddedSignupAccessToken = null)
+        /// <param name="EmbeddedSignupAccessToken">The access token returned from the embedded signup flow. Not required for versions v4 or later..</param>
+        /// <param name="EmbeddedSignupTokenCode">The token exchange code returned from embedded signup (v4 or later)..</param>
+        /// <param name="WhatsAppBusinessAccountId">The WhatsApp Business Account Id returned from embedded signup (v4 or later)..</param>
+        /// <param name="PhoneNumberId">The Phone Number Id returned from embedded signup (v4 or later)..</param>
+        /// <param name="BusinessPortfolioId">The Business Portfolio Id returned from embedded signup (v4 or later)..</param>
+        public WhatsAppEmbeddedSignupIntegrationRequest(string Name = null, SupportedContentReference SupportedContent = null, MessagingSettingRequestReference MessagingSetting = null, string EmbeddedSignupAccessToken = null, string EmbeddedSignupTokenCode = null, string WhatsAppBusinessAccountId = null, string PhoneNumberId = null, string BusinessPortfolioId = null)
         {
             this.Name = Name;
             this.SupportedContent = SupportedContent;
             this.MessagingSetting = MessagingSetting;
             this.EmbeddedSignupAccessToken = EmbeddedSignupAccessToken;
+            this.EmbeddedSignupTokenCode = EmbeddedSignupTokenCode;
+            this.WhatsAppBusinessAccountId = WhatsAppBusinessAccountId;
+            this.PhoneNumberId = PhoneNumberId;
+            this.BusinessPortfolioId = BusinessPortfolioId;
             
         }
         
@@ -52,9 +55,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// The name of the WhatsApp Integration
+        /// The name of the WhatsApp Integration. Required for Embedded Signup v2; optional for v4 (set later via PATCH).
         /// </summary>
-        /// <value>The name of the WhatsApp Integration</value>
+        /// <value>The name of the WhatsApp Integration. Required for Embedded Signup v2; optional for v4 (set later via PATCH).</value>
         [DataMember(Name="name", EmitDefaultValue=false)]
         public string Name { get; set; }
 
@@ -79,11 +82,47 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// The access token returned from the embedded signup flow
+        /// The access token returned from the embedded signup flow. Not required for versions v4 or later.
         /// </summary>
-        /// <value>The access token returned from the embedded signup flow</value>
+        /// <value>The access token returned from the embedded signup flow. Not required for versions v4 or later.</value>
         [DataMember(Name="embeddedSignupAccessToken", EmitDefaultValue=false)]
         public string EmbeddedSignupAccessToken { get; set; }
+
+
+
+        /// <summary>
+        /// The token exchange code returned from embedded signup (v4 or later).
+        /// </summary>
+        /// <value>The token exchange code returned from embedded signup (v4 or later).</value>
+        [DataMember(Name="embeddedSignupTokenCode", EmitDefaultValue=false)]
+        public string EmbeddedSignupTokenCode { get; set; }
+
+
+
+        /// <summary>
+        /// The WhatsApp Business Account Id returned from embedded signup (v4 or later).
+        /// </summary>
+        /// <value>The WhatsApp Business Account Id returned from embedded signup (v4 or later).</value>
+        [DataMember(Name="whatsAppBusinessAccountId", EmitDefaultValue=false)]
+        public string WhatsAppBusinessAccountId { get; set; }
+
+
+
+        /// <summary>
+        /// The Phone Number Id returned from embedded signup (v4 or later).
+        /// </summary>
+        /// <value>The Phone Number Id returned from embedded signup (v4 or later).</value>
+        [DataMember(Name="phoneNumberId", EmitDefaultValue=false)]
+        public string PhoneNumberId { get; set; }
+
+
+
+        /// <summary>
+        /// The Business Portfolio Id returned from embedded signup (v4 or later).
+        /// </summary>
+        /// <value>The Business Portfolio Id returned from embedded signup (v4 or later).</value>
+        [DataMember(Name="businessPortfolioId", EmitDefaultValue=false)]
+        public string BusinessPortfolioId { get; set; }
 
 
 
@@ -109,6 +148,10 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  SupportedContent: ").Append(SupportedContent).Append("\n");
             sb.Append("  MessagingSetting: ").Append(MessagingSetting).Append("\n");
             sb.Append("  EmbeddedSignupAccessToken: ").Append(EmbeddedSignupAccessToken).Append("\n");
+            sb.Append("  EmbeddedSignupTokenCode: ").Append(EmbeddedSignupTokenCode).Append("\n");
+            sb.Append("  WhatsAppBusinessAccountId: ").Append(WhatsAppBusinessAccountId).Append("\n");
+            sb.Append("  PhoneNumberId: ").Append(PhoneNumberId).Append("\n");
+            sb.Append("  BusinessPortfolioId: ").Append(BusinessPortfolioId).Append("\n");
             sb.Append("  SelfUri: ").Append(SelfUri).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -176,6 +219,26 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.EmbeddedSignupAccessToken.Equals(other.EmbeddedSignupAccessToken)
                 ) &&
                 (
+                    this.EmbeddedSignupTokenCode == other.EmbeddedSignupTokenCode ||
+                    this.EmbeddedSignupTokenCode != null &&
+                    this.EmbeddedSignupTokenCode.Equals(other.EmbeddedSignupTokenCode)
+                ) &&
+                (
+                    this.WhatsAppBusinessAccountId == other.WhatsAppBusinessAccountId ||
+                    this.WhatsAppBusinessAccountId != null &&
+                    this.WhatsAppBusinessAccountId.Equals(other.WhatsAppBusinessAccountId)
+                ) &&
+                (
+                    this.PhoneNumberId == other.PhoneNumberId ||
+                    this.PhoneNumberId != null &&
+                    this.PhoneNumberId.Equals(other.PhoneNumberId)
+                ) &&
+                (
+                    this.BusinessPortfolioId == other.BusinessPortfolioId ||
+                    this.BusinessPortfolioId != null &&
+                    this.BusinessPortfolioId.Equals(other.BusinessPortfolioId)
+                ) &&
+                (
                     this.SelfUri == other.SelfUri ||
                     this.SelfUri != null &&
                     this.SelfUri.Equals(other.SelfUri)
@@ -207,6 +270,18 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.EmbeddedSignupAccessToken != null)
                     hash = hash * 59 + this.EmbeddedSignupAccessToken.GetHashCode();
+
+                if (this.EmbeddedSignupTokenCode != null)
+                    hash = hash * 59 + this.EmbeddedSignupTokenCode.GetHashCode();
+
+                if (this.WhatsAppBusinessAccountId != null)
+                    hash = hash * 59 + this.WhatsAppBusinessAccountId.GetHashCode();
+
+                if (this.PhoneNumberId != null)
+                    hash = hash * 59 + this.PhoneNumberId.GetHashCode();
+
+                if (this.BusinessPortfolioId != null)
+                    hash = hash * 59 + this.BusinessPortfolioId.GetHashCode();
 
                 if (this.SelfUri != null)
                     hash = hash * 59 + this.SelfUri.GetHashCode();

@@ -2,11 +2,13 @@
 
 ## ININ.PureCloudApi.Model.WfmTimeOffRequestUpdateTopicTimeOffRequestUpdate
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
 |------------ | ------------- | ------------- | -------------|
 | **Id** | **string** |  | [optional] |
+| **MuId** | **string** |  | [optional] |
 | **User** | [**WfmTimeOffRequestUpdateTopicUserReference**](WfmTimeOffRequestUpdateTopicUserReference) |  | [optional] |
 | **IsFullDayRequest** | **bool?** |  | [optional] |
 | **MarkedAsRead** | **bool?** |  | [optional] |
@@ -31,4 +33,4 @@
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -106,7 +107,13 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Cancelled for "Cancelled"
             /// </summary>
             [EnumMember(Value = "Cancelled")]
-            Cancelled
+            Cancelled,
+            
+            /// <summary>
+            /// Enum Throttled for "Throttled"
+            /// </summary>
+            [EnumMember(Value = "Throttled")]
+            Throttled
         }
         /// <summary>
         /// The status of the ingestion.

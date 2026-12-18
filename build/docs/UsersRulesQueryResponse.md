@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.UsersRulesQueryResponse
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -10,9 +11,9 @@
 | **PageSize** | **int?** |  | [optional] |
 | **PageNumber** | **int?** |  | [optional] |
 | **NextUri** | **string** |  | [optional] |
-| **PreviousUri** | **string** |  | [optional] |
 | **SelfUri** | **string** |  | [optional] |
+| **PreviousUri** | **string** |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

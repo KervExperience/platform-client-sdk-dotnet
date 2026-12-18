@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.JourneyOutcomeEventsNotificationOutcomeEventsNotification
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -14,9 +15,8 @@
 | **CustomerIdType** | **string** |  | [optional] |
 | **Session** | [**JourneyOutcomeEventsNotificationSession**](JourneyOutcomeEventsNotificationSession) |  | [optional] |
 | **EventType** | **string** |  | [optional] |
-| **OutcomeAchievedEvent** | [**JourneyOutcomeEventsNotificationOutcomeAchievedMessage**](JourneyOutcomeEventsNotificationOutcomeAchievedMessage) |  | [optional] |
 | **OutcomeAttributionEventMessage** | [**JourneyOutcomeEventsNotificationOutcomeAttributionMessage**](JourneyOutcomeEventsNotificationOutcomeAttributionMessage) |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

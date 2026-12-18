@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -216,7 +217,13 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Apple for "apple"
             /// </summary>
             [EnumMember(Value = "apple")]
-            Apple
+            Apple,
+            
+            /// <summary>
+            /// Enum Linkedin for "linkedin"
+            /// </summary>
+            [EnumMember(Value = "linkedin")]
+            Linkedin
         }
         /// <summary>
         /// Gets or Sets FlowOutcomeValues
@@ -369,6 +376,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "bot")]
             Bot,
+            
+            /// <summary>
+            /// Enum Businessprocess for "businessprocess"
+            /// </summary>
+            [EnumMember(Value = "businessprocess")]
+            Businessprocess,
             
             /// <summary>
             /// Enum Commonmodule for "commonmodule"
@@ -983,6 +996,12 @@ namespace PureCloudPlatform.Client.V2.Model
             Apple,
             
             /// <summary>
+            /// Enum Linkedin for "LinkedIn"
+            /// </summary>
+            [EnumMember(Value = "LinkedIn")]
+            Linkedin,
+            
+            /// <summary>
             /// Enum Other for "Other"
             /// </summary>
             [EnumMember(Value = "Other")]
@@ -1584,7 +1603,13 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Voice for "Voice"
             /// </summary>
             [EnumMember(Value = "Voice")]
-            Voice
+            Voice,
+            
+            /// <summary>
+            /// Enum Message for "Message"
+            /// </summary>
+            [EnumMember(Value = "Message")]
+            Message
         }
         /// <summary>
         /// Gets or Sets SurveyResponseStatuses
@@ -1803,7 +1828,19 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Googlebusinessprofile for "GoogleBusinessProfile"
             /// </summary>
             [EnumMember(Value = "GoogleBusinessProfile")]
-            Googlebusinessprofile
+            Googlebusinessprofile,
+            
+            /// <summary>
+            /// Enum Linkedin for "LinkedIn"
+            /// </summary>
+            [EnumMember(Value = "LinkedIn")]
+            Linkedin,
+            
+            /// <summary>
+            /// Enum Youtube for "YouTube"
+            /// </summary>
+            [EnumMember(Value = "YouTube")]
+            Youtube
         }
         /// <summary>
         /// Gets or Sets SocialSentimentCategory
@@ -3441,6 +3478,12 @@ namespace PureCloudPlatform.Client.V2.Model
             Uploading,
             
             /// <summary>
+            /// Enum Video for "video"
+            /// </summary>
+            [EnumMember(Value = "video")]
+            Video,
+            
+            /// <summary>
             /// Enum Voicemail for "voicemail"
             /// </summary>
             [EnumMember(Value = "voicemail")]
@@ -4197,13 +4240,19 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="SocialSourceTypes">A set of Source Types for social filtering.</param>
         /// <param name="SocialFollowerRange">The follower range used to filter the view.</param>
         /// <param name="SocialVerificationStatus">Filter to indicate if the posts from verified user.</param>
+        /// <param name="SocialEngagementLikes">The likes range used to filter the view.</param>
+        /// <param name="SocialEngagementShares">The shares range used to filter the view.</param>
+        /// <param name="SocialEngagementComments">The comments range used to filter the view.</param>
+        /// <param name="SocialEngagementViews">The views range used to filter the view.</param>
+        /// <param name="SocialEngagementSaves">The saves range used to filter the view.</param>
+        /// <param name="SocialEngagementReposts">The reposts range used to filter the view.</param>
         /// <param name="SessionExpired">Filter to indicate for if session is expired.</param>
         /// <param name="ScreenMonitored">Filter to indicate if the interaction was screen monitored.</param>
         /// <param name="EngagementSources">The engagement sources used to filter the view.</param>
         /// <param name="IsSnippetRecorded">Indicates filtering for snippet recorded.</param>
         /// <param name="Takeover">Indicates filtering for takeover.</param>
         /// <param name="SocialPostTypes">The social post types used to filter the view.</param>
-        public ViewFilter(List<MediaTypesEnum> MediaTypes = null, List<string> QueueIds = null, List<string> SkillIds = null, List<string> AssignedSkillIds = null, List<string> SkillGroups = null, List<string> LanguageIds = null, List<string> AssignedLanguageIds = null, List<string> LanguageGroups = null, List<DirectionsEnum> Directions = null, List<OriginatingDirectionsEnum> OriginatingDirections = null, List<string> WrapUpCodes = null, List<string> DnisList = null, List<string> SessionDnisList = null, List<string> FilterQueuesByUserIds = null, List<string> FilterUsersByQueueIds = null, List<string> UserIds = null, List<string> ManagementUnitIds = null, List<string> AddressTos = null, List<string> AddressFroms = null, List<string> OutboundCampaignIds = null, List<string> OutboundContactListIds = null, List<string> ContactIds = null, List<string> ExternalContactIds = null, List<string> ExternalOrgIds = null, List<string> AniList = null, List<NumericRange> DurationsMilliseconds = null, List<NumericRange> AcdDurationsMilliseconds = null, List<NumericRange> TalkDurationsMilliseconds = null, List<NumericRange> AcwDurationsMilliseconds = null, List<NumericRange> HandleDurationsMilliseconds = null, List<NumericRange> HoldDurationsMilliseconds = null, List<NumericRange> AbandonDurationsMilliseconds = null, NumericRange EvaluationScore = null, NumericRange EvaluationCriticalScore = null, List<string> EvaluationFormIds = null, List<string> EvaluatedAgentIds = null, List<string> EvaluatorIds = null, bool? Transferred = null, bool? Abandoned = null, bool? Answered = null, List<MessageTypesEnum> MessageTypes = null, List<string> DivisionIds = null, List<string> SurveyFormIds = null, NumericRange SurveyTotalScore = null, NumericRange SurveyNpsScore = null, NumericRange Mos = null, NumericRange SurveyQuestionGroupScore = null, NumericRange SurveyPromoterScore = null, List<string> SurveyFormContextIds = null, List<string> ConversationIds = null, List<string> SipCallIds = null, bool? IsEnded = null, bool? IsSurveyed = null, List<NumericRange> SurveyScores = null, List<NumericRange> PromoterScores = null, bool? IsCampaign = null, List<string> SurveyStatuses = null, ConversationProperties ConversationProperties = null, bool? IsBlindTransferred = null, bool? IsConsulted = null, bool? IsConsultTransferred = null, List<string> RemoteParticipants = null, List<string> FlowIds = null, List<string> FlowOutcomeIds = null, List<FlowOutcomeValuesEnum> FlowOutcomeValues = null, List<FlowDestinationTypesEnum> FlowDestinationTypes = null, List<FlowDisconnectReasonsEnum> FlowDisconnectReasons = null, List<FlowTypesEnum> FlowTypes = null, List<FlowEntryTypesEnum> FlowEntryTypes = null, List<string> FlowEntryReasons = null, List<string> FlowVersions = null, List<string> GroupIds = null, bool? HasJourneyCustomerId = null, bool? HasJourneyActionMapId = null, bool? HasJourneyVisitId = null, bool? HasMedia = null, List<string> RoleIds = null, List<string> ReportsTos = null, List<string> LocationIds = null, List<string> FlowOutTypes = null, List<string> ProviderList = null, List<string> CallbackNumberList = null, string CallbackInterval = null, List<UsedRoutingTypesEnum> UsedRoutingTypes = null, List<RequestedRoutingTypesEnum> RequestedRoutingTypes = null, bool? HasAgentAssistId = null, List<Transcripts> Transcripts = null, List<string> TranscriptLanguages = null, List<ParticipantPurposesEnum> ParticipantPurposes = null, bool? ShowFirstQueue = null, List<string> TeamIds = null, List<string> FilterUsersByTeamIds = null, List<string> JourneyActionMapIds = null, List<string> JourneyOutcomeIds = null, List<string> JourneySegmentIds = null, List<JourneyActionMapTypesEnum> JourneyActionMapTypes = null, List<DevelopmentRoleListEnum> DevelopmentRoleList = null, List<DevelopmentTypeListEnum> DevelopmentTypeList = null, List<DevelopmentStatusListEnum> DevelopmentStatusList = null, List<string> DevelopmentModuleIds = null, bool? DevelopmentActivityOverdue = null, NumericRange CustomerSentimentScore = null, NumericRange CustomerSentimentTrend = null, List<string> FlowTransferTargets = null, string DevelopmentName = null, List<string> TopicIds = null, List<string> ExternalTags = null, bool? IsNotResponding = null, bool? IsAuthenticated = null, List<string> BotIds = null, List<string> BotVersions = null, List<BotMessageTypesEnum> BotMessageTypes = null, List<BotProviderListEnum> BotProviderList = null, List<BotProductListEnum> BotProductList = null, List<BotRecognitionFailureReasonListEnum> BotRecognitionFailureReasonList = null, List<string> BotIntentList = null, List<string> BotFinalIntentList = null, List<string> BotSlotList = null, List<BotResultListEnum> BotResultList = null, List<BlockedReasonsEnum> BlockedReasons = null, bool? IsRecorded = null, bool? HasEvaluation = null, bool? HasScoredEvaluation = null, List<EmailDeliveryStatusListEnum> EmailDeliveryStatusList = null, bool? IsAgentOwnedCallback = null, List<string> AgentCallbackOwnerIds = null, List<TranscriptTopics> TranscriptTopics = null, List<string> JourneyFrequencyCapReasons = null, List<string> JourneyBlockingActionMapIds = null, List<string> JourneyActionTargetIds = null, List<string> JourneyBlockingScheduleGroupIds = null, List<string> JourneyBlockingEmergencyScheduleGroupIds = null, List<string> JourneyUrlEqualConditions = null, List<string> JourneyUrlNotEqualConditions = null, List<string> JourneyUrlStartsWithConditions = null, List<string> JourneyUrlEndsWithConditions = null, List<string> JourneyUrlContainsAnyConditions = null, List<string> JourneyUrlNotContainsAnyConditions = null, List<string> JourneyUrlContainsAllConditions = null, List<string> JourneyUrlNotContainsAllConditions = null, List<string> FlowMilestoneIds = null, bool? IsAssessmentPassed = null, List<string> ConversationInitiators = null, bool? HasCustomerParticipated = null, bool? IsAcdInteraction = null, bool? HasFax = null, List<string> DataActionIds = null, string ActionCategoryName = null, List<string> IntegrationIds = null, List<string> ResponseStatuses = null, AvailableDashboardEnum? AvailableDashboard = null, bool? FavouriteDashboard = null, bool? MyDashboard = null, List<string> StationErrors = null, List<string> CanonicalContactIds = null, List<string> AlertRuleIds = null, List<string> EvaluationFormContextIds = null, List<EvaluationStatusesEnum> EvaluationStatuses = null, List<string> WorkbinIds = null, List<string> WorktypeIds = null, List<string> WorkitemIds = null, List<string> WorkitemAssigneeIds = null, List<string> WorkitemStatuses = null, bool? IsAnalyzedForSensitiveData = null, bool? HasSensitiveData = null, bool? HasPciData = null, bool? HasPiiData = null, string SubPath = null, UserStateEnum? UserState = null, bool? IsClearedByCustomer = null, List<string> EvaluationAssigneeIds = null, bool? EvaluationAssigned = null, List<string> AssistantIds = null, List<string> KnowledgeBaseIds = null, bool? IsParked = null, NumericRange AgentEmpathyScore = null, List<SurveyTypesEnum> SurveyTypes = null, List<SurveyResponseStatusesEnum> SurveyResponseStatuses = null, List<BotFlowTypesEnum> BotFlowTypes = null, List<NumericRange> AgentTalkDurationMilliseconds = null, List<NumericRange> CustomerTalkDurationMilliseconds = null, List<NumericRange> OvertalkDurationMilliseconds = null, List<NumericRange> SilenceDurationMilliseconds = null, List<NumericRange> AcdDurationMilliseconds = null, List<NumericRange> IvrDurationMilliseconds = null, List<NumericRange> OtherDurationMilliseconds = null, NumericRange AgentTalkPercentage = null, NumericRange CustomerTalkPercentage = null, NumericRange OvertalkPercentage = null, NumericRange SilencePercentage = null, NumericRange AcdPercentage = null, NumericRange IvrPercentage = null, NumericRange OtherPercentage = null, NumericRange OvertalkInstances = null, bool? IsScreenRecorded = null, List<string> ScreenMonitorUserIds = null, DashboardStateEnum? DashboardState = null, DashboardTypeEnum? DashboardType = null, DashboardAccessFilterEnum? DashboardAccessFilter = null, List<NumericRange> TranscriptDurationMilliseconds = null, List<WorkitemStatusFilter> WorkitemsStatuses = null, List<string> SocialCountries = null, List<string> SocialLanguages = null, List<SocialChannelsEnum> SocialChannels = null, List<SocialSentimentCategoryEnum> SocialSentimentCategory = null, List<string> SocialTopicIds = null, List<string> SocialIngestionRuleIds = null, bool? SocialConversationCreated = null, List<SocialContentTypeEnum> SocialContentType = null, List<SocialKeyword> SocialKeywords = null, bool? SocialPostEscalated = null, List<SocialClassificationsEnum> SocialClassifications = null, List<string> FilterUsersByManagerIds = null, List<string> SlideshowIds = null, bool? Conferenced = null, bool? Video = null, bool? LinkedInteraction = null, List<RecommendationSourcesEnum> RecommendationSources = null, EvaluationRoleEnum? EvaluationRole = null, List<string> ComparisonQueueIds = null, List<ViewMetricsEnum> ViewMetrics = null, List<string> TimelineCategories = null, bool? Acw = null, List<SegmentTypesEnum> SegmentTypes = null, List<string> ProgramIds = null, List<string> CategoryIds = null, bool? DeliveryPushed = null, List<float?> SocialRatings = null, List<string> VirtualAgentIds = null, List<EmpathyScoreCategoriesEnum> EmpathyScoreCategories = null, List<SentimentScoreCategoriesEnum> SentimentScoreCategories = null, List<SentimentTrendCategoriesEnum> SentimentTrendCategories = null, List<ContentModerationFlagsEnum> ContentModerationFlags = null, List<SocialSourceTypesEnum> SocialSourceTypes = null, SocialNumericRange SocialFollowerRange = null, bool? SocialVerificationStatus = null, bool? SessionExpired = null, bool? ScreenMonitored = null, List<EngagementSourcesEnum> EngagementSources = null, bool? IsSnippetRecorded = null, bool? Takeover = null, List<SocialPostTypesEnum> SocialPostTypes = null)
+        public ViewFilter(List<MediaTypesEnum> MediaTypes = null, List<string> QueueIds = null, List<string> SkillIds = null, List<string> AssignedSkillIds = null, List<string> SkillGroups = null, List<string> LanguageIds = null, List<string> AssignedLanguageIds = null, List<string> LanguageGroups = null, List<DirectionsEnum> Directions = null, List<OriginatingDirectionsEnum> OriginatingDirections = null, List<string> WrapUpCodes = null, List<string> DnisList = null, List<string> SessionDnisList = null, List<string> FilterQueuesByUserIds = null, List<string> FilterUsersByQueueIds = null, List<string> UserIds = null, List<string> ManagementUnitIds = null, List<string> AddressTos = null, List<string> AddressFroms = null, List<string> OutboundCampaignIds = null, List<string> OutboundContactListIds = null, List<string> ContactIds = null, List<string> ExternalContactIds = null, List<string> ExternalOrgIds = null, List<string> AniList = null, List<NumericRange> DurationsMilliseconds = null, List<NumericRange> AcdDurationsMilliseconds = null, List<NumericRange> TalkDurationsMilliseconds = null, List<NumericRange> AcwDurationsMilliseconds = null, List<NumericRange> HandleDurationsMilliseconds = null, List<NumericRange> HoldDurationsMilliseconds = null, List<NumericRange> AbandonDurationsMilliseconds = null, NumericRange EvaluationScore = null, NumericRange EvaluationCriticalScore = null, List<string> EvaluationFormIds = null, List<string> EvaluatedAgentIds = null, List<string> EvaluatorIds = null, bool? Transferred = null, bool? Abandoned = null, bool? Answered = null, List<MessageTypesEnum> MessageTypes = null, List<string> DivisionIds = null, List<string> SurveyFormIds = null, NumericRange SurveyTotalScore = null, NumericRange SurveyNpsScore = null, NumericRange Mos = null, NumericRange SurveyQuestionGroupScore = null, NumericRange SurveyPromoterScore = null, List<string> SurveyFormContextIds = null, List<string> ConversationIds = null, List<string> SipCallIds = null, bool? IsEnded = null, bool? IsSurveyed = null, List<NumericRange> SurveyScores = null, List<NumericRange> PromoterScores = null, bool? IsCampaign = null, List<string> SurveyStatuses = null, ConversationProperties ConversationProperties = null, bool? IsBlindTransferred = null, bool? IsConsulted = null, bool? IsConsultTransferred = null, List<string> RemoteParticipants = null, List<string> FlowIds = null, List<string> FlowOutcomeIds = null, List<FlowOutcomeValuesEnum> FlowOutcomeValues = null, List<FlowDestinationTypesEnum> FlowDestinationTypes = null, List<FlowDisconnectReasonsEnum> FlowDisconnectReasons = null, List<FlowTypesEnum> FlowTypes = null, List<FlowEntryTypesEnum> FlowEntryTypes = null, List<string> FlowEntryReasons = null, List<string> FlowVersions = null, List<string> GroupIds = null, bool? HasJourneyCustomerId = null, bool? HasJourneyActionMapId = null, bool? HasJourneyVisitId = null, bool? HasMedia = null, List<string> RoleIds = null, List<string> ReportsTos = null, List<string> LocationIds = null, List<string> FlowOutTypes = null, List<string> ProviderList = null, List<string> CallbackNumberList = null, string CallbackInterval = null, List<UsedRoutingTypesEnum> UsedRoutingTypes = null, List<RequestedRoutingTypesEnum> RequestedRoutingTypes = null, bool? HasAgentAssistId = null, List<Transcripts> Transcripts = null, List<string> TranscriptLanguages = null, List<ParticipantPurposesEnum> ParticipantPurposes = null, bool? ShowFirstQueue = null, List<string> TeamIds = null, List<string> FilterUsersByTeamIds = null, List<string> JourneyActionMapIds = null, List<string> JourneyOutcomeIds = null, List<string> JourneySegmentIds = null, List<JourneyActionMapTypesEnum> JourneyActionMapTypes = null, List<DevelopmentRoleListEnum> DevelopmentRoleList = null, List<DevelopmentTypeListEnum> DevelopmentTypeList = null, List<DevelopmentStatusListEnum> DevelopmentStatusList = null, List<string> DevelopmentModuleIds = null, bool? DevelopmentActivityOverdue = null, NumericRange CustomerSentimentScore = null, NumericRange CustomerSentimentTrend = null, List<string> FlowTransferTargets = null, string DevelopmentName = null, List<string> TopicIds = null, List<string> ExternalTags = null, bool? IsNotResponding = null, bool? IsAuthenticated = null, List<string> BotIds = null, List<string> BotVersions = null, List<BotMessageTypesEnum> BotMessageTypes = null, List<BotProviderListEnum> BotProviderList = null, List<BotProductListEnum> BotProductList = null, List<BotRecognitionFailureReasonListEnum> BotRecognitionFailureReasonList = null, List<string> BotIntentList = null, List<string> BotFinalIntentList = null, List<string> BotSlotList = null, List<BotResultListEnum> BotResultList = null, List<BlockedReasonsEnum> BlockedReasons = null, bool? IsRecorded = null, bool? HasEvaluation = null, bool? HasScoredEvaluation = null, List<EmailDeliveryStatusListEnum> EmailDeliveryStatusList = null, bool? IsAgentOwnedCallback = null, List<string> AgentCallbackOwnerIds = null, List<TranscriptTopics> TranscriptTopics = null, List<string> JourneyFrequencyCapReasons = null, List<string> JourneyBlockingActionMapIds = null, List<string> JourneyActionTargetIds = null, List<string> JourneyBlockingScheduleGroupIds = null, List<string> JourneyBlockingEmergencyScheduleGroupIds = null, List<string> JourneyUrlEqualConditions = null, List<string> JourneyUrlNotEqualConditions = null, List<string> JourneyUrlStartsWithConditions = null, List<string> JourneyUrlEndsWithConditions = null, List<string> JourneyUrlContainsAnyConditions = null, List<string> JourneyUrlNotContainsAnyConditions = null, List<string> JourneyUrlContainsAllConditions = null, List<string> JourneyUrlNotContainsAllConditions = null, List<string> FlowMilestoneIds = null, bool? IsAssessmentPassed = null, List<string> ConversationInitiators = null, bool? HasCustomerParticipated = null, bool? IsAcdInteraction = null, bool? HasFax = null, List<string> DataActionIds = null, string ActionCategoryName = null, List<string> IntegrationIds = null, List<string> ResponseStatuses = null, AvailableDashboardEnum? AvailableDashboard = null, bool? FavouriteDashboard = null, bool? MyDashboard = null, List<string> StationErrors = null, List<string> CanonicalContactIds = null, List<string> AlertRuleIds = null, List<string> EvaluationFormContextIds = null, List<EvaluationStatusesEnum> EvaluationStatuses = null, List<string> WorkbinIds = null, List<string> WorktypeIds = null, List<string> WorkitemIds = null, List<string> WorkitemAssigneeIds = null, List<string> WorkitemStatuses = null, bool? IsAnalyzedForSensitiveData = null, bool? HasSensitiveData = null, bool? HasPciData = null, bool? HasPiiData = null, string SubPath = null, UserStateEnum? UserState = null, bool? IsClearedByCustomer = null, List<string> EvaluationAssigneeIds = null, bool? EvaluationAssigned = null, List<string> AssistantIds = null, List<string> KnowledgeBaseIds = null, bool? IsParked = null, NumericRange AgentEmpathyScore = null, List<SurveyTypesEnum> SurveyTypes = null, List<SurveyResponseStatusesEnum> SurveyResponseStatuses = null, List<BotFlowTypesEnum> BotFlowTypes = null, List<NumericRange> AgentTalkDurationMilliseconds = null, List<NumericRange> CustomerTalkDurationMilliseconds = null, List<NumericRange> OvertalkDurationMilliseconds = null, List<NumericRange> SilenceDurationMilliseconds = null, List<NumericRange> AcdDurationMilliseconds = null, List<NumericRange> IvrDurationMilliseconds = null, List<NumericRange> OtherDurationMilliseconds = null, NumericRange AgentTalkPercentage = null, NumericRange CustomerTalkPercentage = null, NumericRange OvertalkPercentage = null, NumericRange SilencePercentage = null, NumericRange AcdPercentage = null, NumericRange IvrPercentage = null, NumericRange OtherPercentage = null, NumericRange OvertalkInstances = null, bool? IsScreenRecorded = null, List<string> ScreenMonitorUserIds = null, DashboardStateEnum? DashboardState = null, DashboardTypeEnum? DashboardType = null, DashboardAccessFilterEnum? DashboardAccessFilter = null, List<NumericRange> TranscriptDurationMilliseconds = null, List<WorkitemStatusFilter> WorkitemsStatuses = null, List<string> SocialCountries = null, List<string> SocialLanguages = null, List<SocialChannelsEnum> SocialChannels = null, List<SocialSentimentCategoryEnum> SocialSentimentCategory = null, List<string> SocialTopicIds = null, List<string> SocialIngestionRuleIds = null, bool? SocialConversationCreated = null, List<SocialContentTypeEnum> SocialContentType = null, List<SocialKeyword> SocialKeywords = null, bool? SocialPostEscalated = null, List<SocialClassificationsEnum> SocialClassifications = null, List<string> FilterUsersByManagerIds = null, List<string> SlideshowIds = null, bool? Conferenced = null, bool? Video = null, bool? LinkedInteraction = null, List<RecommendationSourcesEnum> RecommendationSources = null, EvaluationRoleEnum? EvaluationRole = null, List<string> ComparisonQueueIds = null, List<ViewMetricsEnum> ViewMetrics = null, List<string> TimelineCategories = null, bool? Acw = null, List<SegmentTypesEnum> SegmentTypes = null, List<string> ProgramIds = null, List<string> CategoryIds = null, bool? DeliveryPushed = null, List<float?> SocialRatings = null, List<string> VirtualAgentIds = null, List<EmpathyScoreCategoriesEnum> EmpathyScoreCategories = null, List<SentimentScoreCategoriesEnum> SentimentScoreCategories = null, List<SentimentTrendCategoriesEnum> SentimentTrendCategories = null, List<ContentModerationFlagsEnum> ContentModerationFlags = null, List<SocialSourceTypesEnum> SocialSourceTypes = null, SocialNumericRange SocialFollowerRange = null, bool? SocialVerificationStatus = null, NumericRange SocialEngagementLikes = null, NumericRange SocialEngagementShares = null, NumericRange SocialEngagementComments = null, NumericRange SocialEngagementViews = null, NumericRange SocialEngagementSaves = null, NumericRange SocialEngagementReposts = null, bool? SessionExpired = null, bool? ScreenMonitored = null, List<EngagementSourcesEnum> EngagementSources = null, bool? IsSnippetRecorded = null, bool? Takeover = null, List<SocialPostTypesEnum> SocialPostTypes = null)
         {
             this.MediaTypes = MediaTypes;
             this.QueueIds = QueueIds;
@@ -4441,6 +4490,12 @@ namespace PureCloudPlatform.Client.V2.Model
             this.SocialSourceTypes = SocialSourceTypes;
             this.SocialFollowerRange = SocialFollowerRange;
             this.SocialVerificationStatus = SocialVerificationStatus;
+            this.SocialEngagementLikes = SocialEngagementLikes;
+            this.SocialEngagementShares = SocialEngagementShares;
+            this.SocialEngagementComments = SocialEngagementComments;
+            this.SocialEngagementViews = SocialEngagementViews;
+            this.SocialEngagementSaves = SocialEngagementSaves;
+            this.SocialEngagementReposts = SocialEngagementReposts;
             this.SessionExpired = SessionExpired;
             this.ScreenMonitored = ScreenMonitored;
             this.EngagementSources = EngagementSources;
@@ -6535,6 +6590,60 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
+        /// The likes range used to filter the view
+        /// </summary>
+        /// <value>The likes range used to filter the view</value>
+        [DataMember(Name="socialEngagementLikes", EmitDefaultValue=false)]
+        public NumericRange SocialEngagementLikes { get; set; }
+
+
+
+        /// <summary>
+        /// The shares range used to filter the view
+        /// </summary>
+        /// <value>The shares range used to filter the view</value>
+        [DataMember(Name="socialEngagementShares", EmitDefaultValue=false)]
+        public NumericRange SocialEngagementShares { get; set; }
+
+
+
+        /// <summary>
+        /// The comments range used to filter the view
+        /// </summary>
+        /// <value>The comments range used to filter the view</value>
+        [DataMember(Name="socialEngagementComments", EmitDefaultValue=false)]
+        public NumericRange SocialEngagementComments { get; set; }
+
+
+
+        /// <summary>
+        /// The views range used to filter the view
+        /// </summary>
+        /// <value>The views range used to filter the view</value>
+        [DataMember(Name="socialEngagementViews", EmitDefaultValue=false)]
+        public NumericRange SocialEngagementViews { get; set; }
+
+
+
+        /// <summary>
+        /// The saves range used to filter the view
+        /// </summary>
+        /// <value>The saves range used to filter the view</value>
+        [DataMember(Name="socialEngagementSaves", EmitDefaultValue=false)]
+        public NumericRange SocialEngagementSaves { get; set; }
+
+
+
+        /// <summary>
+        /// The reposts range used to filter the view
+        /// </summary>
+        /// <value>The reposts range used to filter the view</value>
+        [DataMember(Name="socialEngagementReposts", EmitDefaultValue=false)]
+        public NumericRange SocialEngagementReposts { get; set; }
+
+
+
+        /// <summary>
         /// Filter to indicate for if session is expired
         /// </summary>
         /// <value>Filter to indicate for if session is expired</value>
@@ -6832,6 +6941,12 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  SocialSourceTypes: ").Append(SocialSourceTypes).Append("\n");
             sb.Append("  SocialFollowerRange: ").Append(SocialFollowerRange).Append("\n");
             sb.Append("  SocialVerificationStatus: ").Append(SocialVerificationStatus).Append("\n");
+            sb.Append("  SocialEngagementLikes: ").Append(SocialEngagementLikes).Append("\n");
+            sb.Append("  SocialEngagementShares: ").Append(SocialEngagementShares).Append("\n");
+            sb.Append("  SocialEngagementComments: ").Append(SocialEngagementComments).Append("\n");
+            sb.Append("  SocialEngagementViews: ").Append(SocialEngagementViews).Append("\n");
+            sb.Append("  SocialEngagementSaves: ").Append(SocialEngagementSaves).Append("\n");
+            sb.Append("  SocialEngagementReposts: ").Append(SocialEngagementReposts).Append("\n");
             sb.Append("  SessionExpired: ").Append(SessionExpired).Append("\n");
             sb.Append("  ScreenMonitored: ").Append(ScreenMonitored).Append("\n");
             sb.Append("  EngagementSources: ").Append(EngagementSources).Append("\n");
@@ -8059,6 +8174,36 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.SocialVerificationStatus.Equals(other.SocialVerificationStatus)
                 ) &&
                 (
+                    this.SocialEngagementLikes == other.SocialEngagementLikes ||
+                    this.SocialEngagementLikes != null &&
+                    this.SocialEngagementLikes.Equals(other.SocialEngagementLikes)
+                ) &&
+                (
+                    this.SocialEngagementShares == other.SocialEngagementShares ||
+                    this.SocialEngagementShares != null &&
+                    this.SocialEngagementShares.Equals(other.SocialEngagementShares)
+                ) &&
+                (
+                    this.SocialEngagementComments == other.SocialEngagementComments ||
+                    this.SocialEngagementComments != null &&
+                    this.SocialEngagementComments.Equals(other.SocialEngagementComments)
+                ) &&
+                (
+                    this.SocialEngagementViews == other.SocialEngagementViews ||
+                    this.SocialEngagementViews != null &&
+                    this.SocialEngagementViews.Equals(other.SocialEngagementViews)
+                ) &&
+                (
+                    this.SocialEngagementSaves == other.SocialEngagementSaves ||
+                    this.SocialEngagementSaves != null &&
+                    this.SocialEngagementSaves.Equals(other.SocialEngagementSaves)
+                ) &&
+                (
+                    this.SocialEngagementReposts == other.SocialEngagementReposts ||
+                    this.SocialEngagementReposts != null &&
+                    this.SocialEngagementReposts.Equals(other.SocialEngagementReposts)
+                ) &&
+                (
                     this.SessionExpired == other.SessionExpired ||
                     this.SessionExpired != null &&
                     this.SessionExpired.Equals(other.SessionExpired)
@@ -8808,6 +8953,24 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.SocialVerificationStatus != null)
                     hash = hash * 59 + this.SocialVerificationStatus.GetHashCode();
+
+                if (this.SocialEngagementLikes != null)
+                    hash = hash * 59 + this.SocialEngagementLikes.GetHashCode();
+
+                if (this.SocialEngagementShares != null)
+                    hash = hash * 59 + this.SocialEngagementShares.GetHashCode();
+
+                if (this.SocialEngagementComments != null)
+                    hash = hash * 59 + this.SocialEngagementComments.GetHashCode();
+
+                if (this.SocialEngagementViews != null)
+                    hash = hash * 59 + this.SocialEngagementViews.GetHashCode();
+
+                if (this.SocialEngagementSaves != null)
+                    hash = hash * 59 + this.SocialEngagementSaves.GetHashCode();
+
+                if (this.SocialEngagementReposts != null)
+                    hash = hash * 59 + this.SocialEngagementReposts.GetHashCode();
 
                 if (this.SessionExpired != null)
                     hash = hash * 59 + this.SessionExpired.GetHashCode();

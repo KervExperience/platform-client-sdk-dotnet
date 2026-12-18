@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.FlowEndDetailEventTopicFlowEndEvent
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -30,7 +31,11 @@
 | **ExitReason** | **string** |  | [optional] |
 | **TransferType** | **string** |  | [optional] |
 | **UtilizationLabel** | **string** |  | [optional] |
+| **OutboundCampaignId** | **string** |  | [optional] |
+| **OutboundContactListId** | **string** |  | [optional] |
+| **OutboundContactId** | **string** |  | [optional] |
+| **OutboundDivisionId** | **string** |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

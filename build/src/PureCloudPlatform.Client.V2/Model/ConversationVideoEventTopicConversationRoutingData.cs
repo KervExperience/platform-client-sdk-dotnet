@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -26,13 +27,15 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="Priority">The priority of the conversation to use for routing decisions.</param>
         /// <param name="Skills">The skills to use for routing decisions.</param>
         /// <param name="ScoredAgents">A collection of agents and their assigned scores for this conversation (0 - 100, higher being better), for use in routing to preferred agents.</param>
-        public ConversationVideoEventTopicConversationRoutingData(ConversationVideoEventTopicUriReference Queue = null, ConversationVideoEventTopicUriReference Language = null, long? Priority = null, List<ConversationVideoEventTopicUriReference> Skills = null, List<ConversationVideoEventTopicScoredAgent> ScoredAgents = null)
+        /// <param name="SkillExpressionId">The skill expression to use for routing decisions. If specified, it takes priority over skills..</param>
+        public ConversationVideoEventTopicConversationRoutingData(ConversationVideoEventTopicUriReference Queue = null, ConversationVideoEventTopicUriReference Language = null, long? Priority = null, List<ConversationVideoEventTopicUriReference> Skills = null, List<ConversationVideoEventTopicScoredAgent> ScoredAgents = null, string SkillExpressionId = null)
         {
             this.Queue = Queue;
             this.Language = Language;
             this.Priority = Priority;
             this.Skills = Skills;
             this.ScoredAgents = ScoredAgents;
+            this.SkillExpressionId = SkillExpressionId;
             
         }
         
@@ -82,6 +85,15 @@ namespace PureCloudPlatform.Client.V2.Model
         public List<ConversationVideoEventTopicScoredAgent> ScoredAgents { get; set; }
 
 
+
+        /// <summary>
+        /// The skill expression to use for routing decisions. If specified, it takes priority over skills.
+        /// </summary>
+        /// <value>The skill expression to use for routing decisions. If specified, it takes priority over skills.</value>
+        [DataMember(Name="skillExpressionId", EmitDefaultValue=false)]
+        public string SkillExpressionId { get; set; }
+
+
         /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
@@ -96,6 +108,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  Priority: ").Append(Priority).Append("\n");
             sb.Append("  Skills: ").Append(Skills).Append("\n");
             sb.Append("  ScoredAgents: ").Append(ScoredAgents).Append("\n");
+            sb.Append("  SkillExpressionId: ").Append(SkillExpressionId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -160,6 +173,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.ScoredAgents == other.ScoredAgents ||
                     this.ScoredAgents != null &&
                     this.ScoredAgents.SequenceEqual(other.ScoredAgents)
+                ) &&
+                (
+                    this.SkillExpressionId == other.SkillExpressionId ||
+                    this.SkillExpressionId != null &&
+                    this.SkillExpressionId.Equals(other.SkillExpressionId)
                 );
         }
 
@@ -188,6 +206,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.ScoredAgents != null)
                     hash = hash * 59 + this.ScoredAgents.GetHashCode();
+
+                if (this.SkillExpressionId != null)
+                    hash = hash * 59 + this.SkillExpressionId.GetHashCode();
 
                 return hash;
             }

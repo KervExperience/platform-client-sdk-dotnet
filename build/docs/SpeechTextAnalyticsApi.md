@@ -17,6 +17,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetSpeechandtextanalyticsCategory**](#GetSpeechandtextanalyticsCategory) | **Get** /api/v2/speechandtextanalytics/categories/{categoryId} | Get a Speech &amp; Text Analytics Category by ID |
 | [**GetSpeechandtextanalyticsConversation**](#GetSpeechandtextanalyticsConversation) | **Get** /api/v2/speechandtextanalytics/conversations/{conversationId} | Get Speech and Text Analytics for a specific conversation |
 | [**GetSpeechandtextanalyticsConversationCategories**](#GetSpeechandtextanalyticsConversationCategories) | **Get** /api/v2/speechandtextanalytics/conversations/{conversationId}/categories | Get the list of detected Speech and Text Analytics categories of conversation |
+| [**GetSpeechandtextanalyticsConversationCommunicationTranscriptoutline**](#GetSpeechandtextanalyticsConversationCommunicationTranscriptoutline) | **Get** /api/v2/speechandtextanalytics/conversations/{conversationId}/communications/{communicationId}/transcriptoutline | Get the transcript outline for a specific conversation and communication. |
 | [**GetSpeechandtextanalyticsConversationCommunicationTranscripturl**](#GetSpeechandtextanalyticsConversationCommunicationTranscripturl) | **Get** /api/v2/speechandtextanalytics/conversations/{conversationId}/communications/{communicationId}/transcripturl | Get the pre-signed S3 URL for the transcript of a specific communication of a conversation |
 | [**GetSpeechandtextanalyticsConversationCommunicationTranscripturls**](#GetSpeechandtextanalyticsConversationCommunicationTranscripturls) | **Get** /api/v2/speechandtextanalytics/conversations/{conversationId}/communications/{communicationId}/transcripturls | Get the list of pre-signed S3 URL for the transcripts of a specific communication of a conversation |
 | [**GetSpeechandtextanalyticsConversationSentiments**](#GetSpeechandtextanalyticsConversationSentiments) | **Get** /api/v2/speechandtextanalytics/conversations/{conversationId}/sentiments | Get sentiment data |
@@ -26,12 +27,14 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetSpeechandtextanalyticsProgram**](#GetSpeechandtextanalyticsProgram) | **Get** /api/v2/speechandtextanalytics/programs/{programId} | Get a Speech &amp; Text Analytics program by id |
 | [**GetSpeechandtextanalyticsProgramMappings**](#GetSpeechandtextanalyticsProgramMappings) | **Get** /api/v2/speechandtextanalytics/programs/{programId}/mappings | Get Speech &amp; Text Analytics program mappings to queues and flows by id |
 | [**GetSpeechandtextanalyticsProgramSettingsInsights**](#GetSpeechandtextanalyticsProgramSettingsInsights) | **Get** /api/v2/speechandtextanalytics/programs/{programId}/settings/insights | Get AI Insights settings of a program |
+| [**GetSpeechandtextanalyticsProgramSettingsProcessing**](#GetSpeechandtextanalyticsProgramSettingsProcessing) | **Get** /api/v2/speechandtextanalytics/programs/{programId}/settings/processing | Get program processing settings |
 | [**GetSpeechandtextanalyticsProgramTranscriptionengines**](#GetSpeechandtextanalyticsProgramTranscriptionengines) | **Get** /api/v2/speechandtextanalytics/programs/{programId}/transcriptionengines | Get transcription engine settings of a program |
 | [**GetSpeechandtextanalyticsPrograms**](#GetSpeechandtextanalyticsPrograms) | **Get** /api/v2/speechandtextanalytics/programs | Get the list of Speech &amp; Text Analytics programs |
 | [**GetSpeechandtextanalyticsProgramsGeneralJob**](#GetSpeechandtextanalyticsProgramsGeneralJob) | **Get** /api/v2/speechandtextanalytics/programs/general/jobs/{jobId} | Get a Speech &amp; Text Analytics general program job by id |
 | [**GetSpeechandtextanalyticsProgramsMappings**](#GetSpeechandtextanalyticsProgramsMappings) | **Get** /api/v2/speechandtextanalytics/programs/mappings | Get the list of Speech &amp; Text Analytics programs mappings to queues and flows |
 | [**GetSpeechandtextanalyticsProgramsPublishjob**](#GetSpeechandtextanalyticsProgramsPublishjob) | **Get** /api/v2/speechandtextanalytics/programs/publishjobs/{jobId} | Get a Speech &amp; Text Analytics publish programs job by id |
 | [**GetSpeechandtextanalyticsProgramsSettingsInsights**](#GetSpeechandtextanalyticsProgramsSettingsInsights) | **Get** /api/v2/speechandtextanalytics/programs/settings/insights | Get the list of program AI Insights settings for the organization |
+| [**GetSpeechandtextanalyticsProgramsSettingsProcessing**](#GetSpeechandtextanalyticsProgramsSettingsProcessing) | **Get** /api/v2/speechandtextanalytics/programs/settings/processing | Get the list of program processing settings for the organization |
 | [**GetSpeechandtextanalyticsProgramsTopiclinksJob**](#GetSpeechandtextanalyticsProgramsTopiclinksJob) | **Get** /api/v2/speechandtextanalytics/programs/topiclinks/jobs/{jobId} | Get a Speech &amp; Text Analytics program-topic links job by id |
 | [**GetSpeechandtextanalyticsProgramsTranscriptionenginesDialects**](#GetSpeechandtextanalyticsProgramsTranscriptionenginesDialects) | **Get** /api/v2/speechandtextanalytics/programs/transcriptionengines/dialects | Get supported dialects for each transcription engine |
 | [**GetSpeechandtextanalyticsProgramsUnpublished**](#GetSpeechandtextanalyticsProgramsUnpublished) | **Get** /api/v2/speechandtextanalytics/programs/unpublished | Get the list of Speech &amp; Text Analytics unpublished programs |
@@ -46,10 +49,12 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetSpeechandtextanalyticsTopicsDialects**](#GetSpeechandtextanalyticsTopicsDialects) | **Get** /api/v2/speechandtextanalytics/topics/dialects | Get list of supported Speech &amp; Text Analytics topics dialects |
 | [**GetSpeechandtextanalyticsTopicsGeneral**](#GetSpeechandtextanalyticsTopicsGeneral) | **Get** /api/v2/speechandtextanalytics/topics/general | Get the Speech &amp; Text Analytics general topics for a given dialect |
 | [**GetSpeechandtextanalyticsTopicsGeneralStatus**](#GetSpeechandtextanalyticsTopicsGeneralStatus) | **Get** /api/v2/speechandtextanalytics/topics/general/status | Get the list of general topics from the org and the system with their current status |
+| [**GetSpeechandtextanalyticsTopicsGeneratedphrasesJob**](#GetSpeechandtextanalyticsTopicsGeneratedphrasesJob) | **Get** /api/v2/speechandtextanalytics/topics/generatedphrases/jobs/{jobId} | Get a Speech &amp; Text Analytics GenAI phrases job by id |
 | [**GetSpeechandtextanalyticsTopicsPublishjob**](#GetSpeechandtextanalyticsTopicsPublishjob) | **Get** /api/v2/speechandtextanalytics/topics/publishjobs/{jobId} | Get a Speech &amp; Text Analytics publish topics job by id |
 | [**GetSpeechandtextanalyticsTopicsTestphraseJob**](#GetSpeechandtextanalyticsTopicsTestphraseJob) | **Get** /api/v2/speechandtextanalytics/topics/testphrase/jobs/{jobId} | Get a Speech &amp; Text Analytics test topics phrase job by id |
 | [**GetSpeechandtextanalyticsTranslationsLanguageConversation**](#GetSpeechandtextanalyticsTranslationsLanguageConversation) | **Get** /api/v2/speechandtextanalytics/translations/languages/{languageId}/conversations/{conversationId} | Translate a single interaction recording (or an email conversation) |
 | [**GetSpeechandtextanalyticsTranslationsLanguages**](#GetSpeechandtextanalyticsTranslationsLanguages) | **Get** /api/v2/speechandtextanalytics/translations/languages | Get supported translation languages |
+| [**PatchSpeechandtextanalyticsProgramSettingsProcessing**](#PatchSpeechandtextanalyticsProgramSettingsProcessing) | **Patch** /api/v2/speechandtextanalytics/programs/{programId}/settings/processing | Update program processing settings |
 | [**PatchSpeechandtextanalyticsSettings**](#PatchSpeechandtextanalyticsSettings) | **Patch** /api/v2/speechandtextanalytics/settings | Patch Speech And Text Analytics Settings |
 | [**PostSpeechandtextanalyticsCategories**](#PostSpeechandtextanalyticsCategories) | **Post** /api/v2/speechandtextanalytics/categories | Create new Speech &amp; Text Analytics category |
 | [**PostSpeechandtextanalyticsDictionaryfeedback**](#PostSpeechandtextanalyticsDictionaryfeedback) | **Post** /api/v2/speechandtextanalytics/dictionaryfeedback | Create a Speech &amp; Text Analytics DictionaryFeedback |
@@ -59,8 +64,9 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostSpeechandtextanalyticsReprocessingJobs**](#PostSpeechandtextanalyticsReprocessingJobs) | **Post** /api/v2/speechandtextanalytics/reprocessing/jobs | Create a Speech &amp; Text Analytics reprocess job. |
 | [**PostSpeechandtextanalyticsSentimentfeedback**](#PostSpeechandtextanalyticsSentimentfeedback) | **Post** /api/v2/speechandtextanalytics/sentimentfeedback | Create a Speech &amp; Text Analytics SentimentFeedback |
 | [**PostSpeechandtextanalyticsTopics**](#PostSpeechandtextanalyticsTopics) | **Post** /api/v2/speechandtextanalytics/topics | Create new Speech &amp; Text Analytics topic |
+| [**PostSpeechandtextanalyticsTopicsGeneratedphrasesJobs**](#PostSpeechandtextanalyticsTopicsGeneratedphrasesJobs) | **Post** /api/v2/speechandtextanalytics/topics/generatedphrases/jobs | Create new Speech &amp; Text Analytics GenAI topic phrases generation job |
 | [**PostSpeechandtextanalyticsTopicsPublishjobs**](#PostSpeechandtextanalyticsTopicsPublishjobs) | **Post** /api/v2/speechandtextanalytics/topics/publishjobs | Create new Speech &amp; Text Analytics publish topics job |
-| [**PostSpeechandtextanalyticsTopicsTestphraseJobs**](#PostSpeechandtextanalyticsTopicsTestphraseJobs) | **Post** /api/v2/speechandtextanalytics/topics/testphrase/jobs | Create new Speech &amp; Text Analytics publish topics job |
+| [**PostSpeechandtextanalyticsTopicsTestphraseJobs**](#PostSpeechandtextanalyticsTopicsTestphraseJobs) | **Post** /api/v2/speechandtextanalytics/topics/testphrase/jobs | Create new Speech &amp; Text Analytics test topic phrase job |
 | [**PostSpeechandtextanalyticsTranscriptsSearch**](#PostSpeechandtextanalyticsTranscriptsSearch) | **Post** /api/v2/speechandtextanalytics/transcripts/search | Search resources. |
 | [**PutSpeechandtextanalyticsCategory**](#PutSpeechandtextanalyticsCategory) | **Put** /api/v2/speechandtextanalytics/categories/{categoryId} | Update a Speech &amp; Text Analytics category by ID |
 | [**PutSpeechandtextanalyticsDictionaryfeedbackDictionaryFeedbackId**](#PutSpeechandtextanalyticsDictionaryfeedbackDictionaryFeedbackId) | **Put** /api/v2/speechandtextanalytics/dictionaryfeedback/{dictionaryFeedbackId} | Update existing Speech &amp; Text Analytics dictionary feedback by id |
@@ -265,8 +271,6 @@ namespace Example
 
 
 Delete a Speech & Text Analytics Reprocessing job by Id
-
-DeleteSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ALL permissions: 
 
@@ -761,6 +765,70 @@ namespace Example
 ### Return type
 
 [**ConversationCategoriesEntityListing**](ConversationCategoriesEntityListing)
+
+
+## GetSpeechandtextanalyticsConversationCommunicationTranscriptoutline
+
+> [**TranscriptOutlineResponse**](TranscriptOutlineResponse) GetSpeechandtextanalyticsConversationCommunicationTranscriptoutline (string conversationId, string communicationId)
+
+
+Get the transcript outline for a specific conversation and communication.
+
+Requires ALL permissions: 
+
+* speechAndTextAnalytics:aiOutline:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetSpeechandtextanalyticsConversationCommunicationTranscriptoutlineExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new SpeechTextAnalyticsApi();
+            var conversationId = conversationId_example;  // string | The ID of the conversation
+            var communicationId = communicationId_example;  // string | The ID of the communication
+
+            try
+            { 
+                // Get the transcript outline for a specific conversation and communication.
+                TranscriptOutlineResponse result = apiInstance.GetSpeechandtextanalyticsConversationCommunicationTranscriptoutline(conversationId, communicationId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling SpeechTextAnalyticsApi.GetSpeechandtextanalyticsConversationCommunicationTranscriptoutline: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **conversationId** | **string**| The ID of the conversation |  |
+| **communicationId** | **string**| The ID of the communication |  |
+
+### Return type
+
+[**TranscriptOutlineResponse**](TranscriptOutlineResponse)
 
 
 ## GetSpeechandtextanalyticsConversationCommunicationTranscripturl
@@ -1334,6 +1402,69 @@ namespace Example
 [**ProgramInsightsSettings**](ProgramInsightsSettings)
 
 
+## GetSpeechandtextanalyticsProgramSettingsProcessing
+
+> [**ProgramProcessingSettings**](ProgramProcessingSettings) GetSpeechandtextanalyticsProgramSettingsProcessing (string programId)
+
+
+Get program processing settings
+
+Requires ALL permissions: 
+
+* speechAndTextAnalytics:program:view
+* speechAndTextAnalytics:processingSettings:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetSpeechandtextanalyticsProgramSettingsProcessingExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new SpeechTextAnalyticsApi();
+            var programId = programId_example;  // string | The id of the program
+
+            try
+            { 
+                // Get program processing settings
+                ProgramProcessingSettings result = apiInstance.GetSpeechandtextanalyticsProgramSettingsProcessing(programId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling SpeechTextAnalyticsApi.GetSpeechandtextanalyticsProgramSettingsProcessing: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **programId** | **string**| The id of the program |  |
+
+### Return type
+
+[**ProgramProcessingSettings**](ProgramProcessingSettings)
+
+
 ## GetSpeechandtextanalyticsProgramTranscriptionengines
 
 > [**ProgramTranscriptionEngines**](ProgramTranscriptionEngines) GetSpeechandtextanalyticsProgramTranscriptionengines (string programId)
@@ -1728,6 +1859,73 @@ namespace Example
 [**ProgramInsightsSettingsEntityListing**](ProgramInsightsSettingsEntityListing)
 
 
+## GetSpeechandtextanalyticsProgramsSettingsProcessing
+
+> [**ProgramProcessingSettingsEntityListing**](ProgramProcessingSettingsEntityListing) GetSpeechandtextanalyticsProgramsSettingsProcessing (int? pageSize = null, int? pageNumber = null, List<string> programIds = null)
+
+
+Get the list of program processing settings for the organization
+
+Requires ALL permissions: 
+
+* speechAndTextAnalytics:program:view
+* speechAndTextAnalytics:processingSettings:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetSpeechandtextanalyticsProgramsSettingsProcessingExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new SpeechTextAnalyticsApi();
+            var pageSize = 56;  // int? | The page size for the listing. The max that will be returned is 100. (optional)  (default to 100)
+            var pageNumber = 56;  // int? | The page number for the listing (optional)  (default to 1)
+            var programIds = new List<string>(); // List<string> | Comma separated Program IDs to filter by. Maximum of 50 IDs allowed. (optional) 
+
+            try
+            { 
+                // Get the list of program processing settings for the organization
+                ProgramProcessingSettingsEntityListing result = apiInstance.GetSpeechandtextanalyticsProgramsSettingsProcessing(pageSize, pageNumber, programIds);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling SpeechTextAnalyticsApi.GetSpeechandtextanalyticsProgramsSettingsProcessing: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **pageSize** | **int?**| The page size for the listing. The max that will be returned is 100. | [optional] [default to 100] |
+| **pageNumber** | **int?**| The page number for the listing | [optional] [default to 1] |
+| **programIds** | [**List<string>**](string)| Comma separated Program IDs to filter by. Maximum of 50 IDs allowed. | [optional]  |
+
+### Return type
+
+[**ProgramProcessingSettingsEntityListing**](ProgramProcessingSettingsEntityListing)
+
+
 ## GetSpeechandtextanalyticsProgramsTopiclinksJob
 
 > [**ProgramTopicLinksJob**](ProgramTopicLinksJob) GetSpeechandtextanalyticsProgramsTopiclinksJob (string jobId)
@@ -1917,8 +2115,6 @@ namespace Example
 
 Get a Speech & Text Analytics reprocess job by id
 
-GetSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ALL permissions: 
 
 * speechAndTextAnalytics:reprocessInteractions:view
@@ -1981,8 +2177,6 @@ namespace Example
 
 Get a Speech & Text Analytics Reprocessing interactions statuses by job id
 
-GetSpeechandtextanalyticsReprocessingJobInteractions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ALL permissions: 
 
 * speechAndTextAnalytics:reprocessInteractions:view
@@ -2044,8 +2238,6 @@ namespace Example
 
 
 Get the list of Speech & Text Analytics reprocess jobs
-
-GetSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ALL permissions: 
 
@@ -2415,7 +2607,7 @@ namespace Example
 | **name** | **string**| Case insensitive partial name to filter by | [optional]  |
 | **ids** | [**List<string>**](string)| Comma separated Topic IDs to filter by. Cannot be used with other filters. Maximum of 50 IDs allowed. | [optional]  |
 | **dialects** | [**List<string>**](string)| Comma separated dialect strings to filter by. Maximum of 15 dialects allowed. | [optional] <br />**Values**: en-US, es-US, en-AU, en-GB, en-ZA, es-ES, en-IN, fr-FR, fr-CA, it-IT, de-DE, pt-BR, pl-PL, pt-PT, nl-NL, ko-KR |
-| **sortBy** | **string**| Sort results by. Defaults to name | [optional] <br />**Values**: name, matchingType |
+| **sortBy** | **string**| Sort results by. Defaults to name | [optional] <br />**Values**: name, matchingType, realTime |
 | **sortOrder** | **string**| Sort order. Defaults to asc | [optional] <br />**Values**: asc, desc |
 
 ### Return type
@@ -2601,6 +2793,68 @@ namespace Example
 ### Return type
 
 [**UnifiedGeneralTopicEntityListing**](UnifiedGeneralTopicEntityListing)
+
+
+## GetSpeechandtextanalyticsTopicsGeneratedphrasesJob
+
+> [**GenAIPhrasesJob**](GenAIPhrasesJob) GetSpeechandtextanalyticsTopicsGeneratedphrasesJob (string jobId)
+
+
+Get a Speech & Text Analytics GenAI phrases job by id
+
+Requires ALL permissions: 
+
+* speechAndTextAnalytics:topic:addAIPhrases
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetSpeechandtextanalyticsTopicsGeneratedphrasesJobExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new SpeechTextAnalyticsApi();
+            var jobId = jobId_example;  // string | the id of the GenAI phrases job
+
+            try
+            { 
+                // Get a Speech & Text Analytics GenAI phrases job by id
+                GenAIPhrasesJob result = apiInstance.GetSpeechandtextanalyticsTopicsGeneratedphrasesJob(jobId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling SpeechTextAnalyticsApi.GetSpeechandtextanalyticsTopicsGeneratedphrasesJob: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **jobId** | **string**| the id of the GenAI phrases job |  |
+
+### Return type
+
+[**GenAIPhrasesJob**](GenAIPhrasesJob)
 
 
 ## GetSpeechandtextanalyticsTopicsPublishjob
@@ -2850,6 +3104,71 @@ This endpoint does require any parameters.
 ### Return type
 
 [**TranslateSupportedLanguageList**](TranslateSupportedLanguageList)
+
+
+## PatchSpeechandtextanalyticsProgramSettingsProcessing
+
+> [**ProgramProcessingSettingsPatchResponse**](ProgramProcessingSettingsPatchResponse) PatchSpeechandtextanalyticsProgramSettingsProcessing (string programId, ProcessingSettingsRequest body)
+
+
+Update program processing settings
+
+Requires ALL permissions: 
+
+* speechAndTextAnalytics:program:edit
+* speechAndTextAnalytics:processingSettings:edit
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PatchSpeechandtextanalyticsProgramSettingsProcessingExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new SpeechTextAnalyticsApi();
+            var programId = programId_example;  // string | The id of the program
+            var body = new ProcessingSettingsRequest(); // ProcessingSettingsRequest | Program processing settings
+
+            try
+            { 
+                // Update program processing settings
+                ProgramProcessingSettingsPatchResponse result = apiInstance.PatchSpeechandtextanalyticsProgramSettingsProcessing(programId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling SpeechTextAnalyticsApi.PatchSpeechandtextanalyticsProgramSettingsProcessing: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **programId** | **string**| The id of the program |  |
+| **body** | [**ProcessingSettingsRequest**](ProcessingSettingsRequest)| Program processing settings |  |
+
+### Return type
+
+[**ProgramProcessingSettingsPatchResponse**](ProgramProcessingSettingsPatchResponse)
 
 
 ## PatchSpeechandtextanalyticsSettings
@@ -3234,8 +3553,6 @@ namespace Example
 
 Create a Speech & Text Analytics reprocess job.
 
-PostSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ALL permissions: 
 
 * speechAndTextAnalytics:reprocessInteractions:add
@@ -3415,6 +3732,68 @@ namespace Example
 [**Topic**](Topic)
 
 
+## PostSpeechandtextanalyticsTopicsGeneratedphrasesJobs
+
+> [**GenAIPhrasesJobs**](GenAIPhrasesJobs) PostSpeechandtextanalyticsTopicsGeneratedphrasesJobs (GenAIPhrasesJobRequest body)
+
+
+Create new Speech & Text Analytics GenAI topic phrases generation job
+
+Requires ALL permissions: 
+
+* speechAndTextAnalytics:topic:addAIPhrases
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostSpeechandtextanalyticsTopicsGeneratedphrasesJobsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new SpeechTextAnalyticsApi();
+            var body = new GenAIPhrasesJobRequest(); // GenAIPhrasesJobRequest | The GenAI topic phrases generation job to create
+
+            try
+            { 
+                // Create new Speech & Text Analytics GenAI topic phrases generation job
+                GenAIPhrasesJobs result = apiInstance.PostSpeechandtextanalyticsTopicsGeneratedphrasesJobs(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling SpeechTextAnalyticsApi.PostSpeechandtextanalyticsTopicsGeneratedphrasesJobs: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**GenAIPhrasesJobRequest**](GenAIPhrasesJobRequest)| The GenAI topic phrases generation job to create |  |
+
+### Return type
+
+[**GenAIPhrasesJobs**](GenAIPhrasesJobs)
+
+
 ## PostSpeechandtextanalyticsTopicsPublishjobs
 
 > [**TopicJob**](TopicJob) PostSpeechandtextanalyticsTopicsPublishjobs (TopicJobRequest body)
@@ -3482,7 +3861,7 @@ namespace Example
 > [**TestTopicPhraseJobs**](TestTopicPhraseJobs) PostSpeechandtextanalyticsTopicsTestphraseJobs (TestTopicPhraseJobRequest body)
 
 
-Create new Speech & Text Analytics publish topics job
+Create new Speech & Text Analytics test topic phrase job
 
 Requires ALL permissions: 
 
@@ -3514,7 +3893,7 @@ namespace Example
 
             try
             { 
-                // Create new Speech & Text Analytics publish topics job
+                // Create new Speech & Text Analytics test topic phrase job
                 TestTopicPhraseJobs result = apiInstance.PostSpeechandtextanalyticsTopicsTestphraseJobs(body);
                 Debug.WriteLine(result);
             }
@@ -3551,6 +3930,8 @@ Requires ANY permissions:
 * analytics:conversationDetail:view
 * recording:recording:view
 * recording:recordingSegment:view
+* analytics:transcriptcontent:search
+* speechAndTextAnalytics:data:view
 
 ### Example
 ```{"language":"csharp"}
@@ -4114,4 +4495,4 @@ namespace Example
 [**Topic**](Topic)
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.V2MobiusRulesTopicConditionRulePredicate
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -15,8 +16,9 @@
 | **Status** | **string** |  | [optional] |
 | **MediaType** | **string** |  | [optional] |
 | **Topic** | **string** |  | [optional] |
+| **Characteristic** | **string** |  | [optional] |
 | **ComparisonOperator** | **string** |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

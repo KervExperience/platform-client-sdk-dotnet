@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -18,16 +19,10 @@ namespace PureCloudPlatform.Client.V2.Model
     [DataContract]
     public partial class SupportCenterImage :  IEquatable<SupportCenterImage>
     {
-
         /// <summary>
         /// Initializes a new instance of the <see cref="SupportCenterImage" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected SupportCenterImage() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="SupportCenterImage" /> class.
-        /// </summary>
-        /// <param name="Source">Source URLs for image (required).</param>
+        /// <param name="Source">Source URLs for image.</param>
         public SupportCenterImage(SupportCenterImageSource Source = null)
         {
             this.Source = Source;

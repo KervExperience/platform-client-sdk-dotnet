@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.CallMediaParticipant
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -23,7 +24,7 @@
 | **WrapupPrompt** | **string** | The wrap-up prompt indicating the type of wrap-up to be performed. | [optional] |
 | **MediaRoles** | **List&lt;string&gt;** | List of roles this participant&#39;s media has had on the conversation, ie monitor, coach, etc | [optional] |
 | **User** | [**DomainEntityRef**](DomainEntityRef) | The PureCloud user for this participant. | [optional] |
-| **Queue** | [**DomainEntityRef**](DomainEntityRef) | The PureCloud queue for this participant. | [optional] |
+| **Queue** | [**DomainEntityRef**](DomainEntityRef) | The PureCloud queue for this participant. Id and selfUri will be populated, name is optional. | [optional] |
 | **Team** | [**DomainEntityRef**](DomainEntityRef) | The PureCloud team for this participant. | [optional] |
 | **Attributes** | **Dictionary&lt;string, string&gt;** | A list of ad-hoc attributes for the participant. | [optional] |
 | **ErrorInfo** | [**ErrorInfo**](ErrorInfo) | If the conversation ends in error, contains additional error details. | [optional] |
@@ -63,7 +64,8 @@
 | **SecurePause** | **bool?** | True when the recording of this call is in secure pause status. | [optional] |
 | **Disposition** | [**Disposition**](Disposition) | Call resolution data for Dialer bulk make calls commands. | [optional] |
 | **TransferSource** | **string** | Indicates how call reaches the agent. | [optional] |
+| **ClientIpAddress** | **string** | The reported client IP of the phone for the call. | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

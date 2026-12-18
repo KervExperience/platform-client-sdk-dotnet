@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.ConversationSummaryTopicConversationSummaryEvent
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -10,6 +11,7 @@
 | **QueueId** | **Guid?** |  | [optional] |
 | **Participants** | [**List&lt;ConversationSummaryTopicConversationSummaryParticipant&gt;**](ConversationSummaryTopicConversationSummaryParticipant) |  | [optional] |
 | **CommunicationIds** | **List&lt;string&gt;** |  | [optional] |
+| **LatestCommunicationId** | **Guid?** |  | [optional] |
 | **CreatedDate** | **DateTime?** |  | [optional] |
 | **MessageType** | **string** |  | [optional] |
 | **MediaType** | **string** |  | [optional] |
@@ -22,6 +24,7 @@
 | **FollowupActions** | [**List&lt;ConversationSummaryTopicConversationFollowupAction&gt;**](ConversationSummaryTopicConversationFollowupAction) |  | [optional] |
 | **ExtractedEntities** | [**List&lt;ConversationSummaryTopicSummaryExtractedCustomEntity&gt;**](ConversationSummaryTopicSummaryExtractedCustomEntity) |  | [optional] |
 | **WrapUpCodes** | [**List&lt;ConversationSummaryTopicConversationWrapUpCode&gt;**](ConversationSummaryTopicConversationWrapUpCode) |  | [optional] |
+| **WrapUpCodePredictionEnabled** | **bool?** |  | [optional] |
 | **TriggerSource** | [**ConversationSummaryTopicTriggerSource**](ConversationSummaryTopicTriggerSource) |  | [optional] |
 | **SummarySourceType** | **string** |  | [optional] |
 | **TriggerType** | **string** |  | [optional] |
@@ -32,4 +35,4 @@
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

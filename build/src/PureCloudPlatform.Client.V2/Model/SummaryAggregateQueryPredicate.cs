@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -157,6 +158,12 @@ namespace PureCloudPlatform.Client.V2.Model
             Triggersourcetype,
             
             /// <summary>
+            /// Enum Triggertype for "triggerType"
+            /// </summary>
+            [EnumMember(Value = "triggerType")]
+            Triggertype,
+            
+            /// <summary>
             /// Enum Userid for "userId"
             /// </summary>
             [EnumMember(Value = "userId")]
@@ -175,10 +182,22 @@ namespace PureCloudPlatform.Client.V2.Model
             Wrapupcodesuggestionselected,
             
             /// <summary>
+            /// Enum Wrapupcodesenabled for "wrapupCodesEnabled"
+            /// </summary>
+            [EnumMember(Value = "wrapupCodesEnabled")]
+            Wrapupcodesenabled,
+            
+            /// <summary>
             /// Enum Wrapupcodesgenerated for "wrapupCodesGenerated"
             /// </summary>
             [EnumMember(Value = "wrapupCodesGenerated")]
-            Wrapupcodesgenerated
+            Wrapupcodesgenerated,
+            
+            /// <summary>
+            /// Enum Wrapupcodessupported for "wrapupCodesSupported"
+            /// </summary>
+            [EnumMember(Value = "wrapupCodesSupported")]
+            Wrapupcodessupported
         }
         /// <summary>
         /// Optional operator, default is matches

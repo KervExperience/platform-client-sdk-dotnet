@@ -21,6 +21,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**DeleteUserStationDefaultstation**](#DeleteUserStationDefaultstation) | **Delete** /api/v2/users/{userId}/station/defaultstation | Clear default station |
 | [**DeleteUserVerifier**](#DeleteUserVerifier) | **Delete** /api/v2/users/{userId}/verifiers/{verifierId} | Delete a verifier |
 | [**DeleteUsersCustomattributesSchema**](#DeleteUsersCustomattributesSchema) | **Delete** /api/v2/users/customattributes/schemas/{schemaId} | Delete a schema |
+| [**DeleteUsersMeVerifier**](#DeleteUsersMeVerifier) | **Delete** /api/v2/users/me/verifiers/{verifierId} | Delete a verifier |
 | [**DeleteUsersStationsMeAssociatedstation**](#DeleteUsersStationsMeAssociatedstation) | **Delete** /api/v2/users/stations/me/associatedstation | Clear self associated station |
 | [**GetAnalyticsUsersAggregatesJob**](#GetAnalyticsUsersAggregatesJob) | **Get** /api/v2/analytics/users/aggregates/jobs/{jobId} | Get status for async query for user aggregates |
 | [**GetAnalyticsUsersAggregatesJobResults**](#GetAnalyticsUsersAggregatesJobResults) | **Get** /api/v2/analytics/users/aggregates/jobs/{jobId}/results | Fetch a page of results for an async aggregates query |
@@ -60,6 +61,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetUserStation**](#GetUserStation) | **Get** /api/v2/users/{userId}/station | Get station information for user |
 | [**GetUserSuperiors**](#GetUserSuperiors) | **Get** /api/v2/users/{userId}/superiors | Get superiors |
 | [**GetUserTrustors**](#GetUserTrustors) | **Get** /api/v2/users/{userId}/trustors | List the organizations that have authorized/trusted the user. |
+| [**GetUserVerifier**](#GetUserVerifier) | **Get** /api/v2/users/{userId}/verifiers/{verifierId} | Get a verifier |
 | [**GetUserVerifiers**](#GetUserVerifiers) | **Get** /api/v2/users/{userId}/verifiers | Get a list of verifiers |
 | [**GetUsers**](#GetUsers) | **Get** /api/v2/users | Get the list of available users. |
 | [**GetUsersChatsMe**](#GetUsersChatsMe) | **Get** /api/v2/users/chats/me | Get chats for a user |
@@ -75,6 +77,8 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**GetUsersDevelopmentActivity**](#GetUsersDevelopmentActivity) | **Get** /api/v2/users/development/activities/{activityId} | Get a Development Activity |
 | [**GetUsersExternalidAuthorityNameExternalKey**](#GetUsersExternalidAuthorityNameExternalKey) | **Get** /api/v2/users/externalid/{authorityName}/{externalKey} | Get the user associated with external identifier. |
 | [**GetUsersMe**](#GetUsersMe) | **Get** /api/v2/users/me | Get current user details. |
+| [**GetUsersMeTrustors**](#GetUsersMeTrustors) | **Get** /api/v2/users/me/trustors | List the organizations that have authorized/trusted the current user. |
+| [**GetUsersMeVerifiers**](#GetUsersMeVerifiers) | **Get** /api/v2/users/me/verifiers | Get a list of my verifiers |
 | [**GetUsersQuery**](#GetUsersQuery) | **Get** /api/v2/users/query | Get list of available users, paged by cursor token, No division filtering available so directory:user:view permission for all divisions is required |
 | [**GetUsersSearch**](#GetUsersSearch) | **Get** /api/v2/users/search | Search users using the q64 value returned from a previous search |
 | [**GetUsersStationsMe**](#GetUsersStationsMe) | **Get** /api/v2/users/stations/me | Get station information for self |
@@ -99,6 +103,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostAuthorizationSubjectBulkremove**](#PostAuthorizationSubjectBulkremove) | **Post** /api/v2/authorization/subjects/{subjectId}/bulkremove | Bulk-remove grants from a subject. |
 | [**PostAuthorizationSubjectBulkreplace**](#PostAuthorizationSubjectBulkreplace) | **Post** /api/v2/authorization/subjects/{subjectId}/bulkreplace | Replace subject&#39;s roles and divisions with the exact list supplied in the request. |
 | [**PostAuthorizationSubjectDivisionRole**](#PostAuthorizationSubjectDivisionRole) | **Post** /api/v2/authorization/subjects/{subjectId}/divisions/{divisionId}/roles/{roleId} | Make a grant of a role in a division |
+| [**PostAuthorizationSubjectDivisionsQuery**](#PostAuthorizationSubjectDivisionsQuery) | **Post** /api/v2/authorization/subjects/{subjectId}/divisions/query | Gets all divisions for a particular user in an org. |
 | [**PostUserExternalid**](#PostUserExternalid) | **Post** /api/v2/users/{userId}/externalid | Create mapping between external identifier and user. Limit 100 per entity. |
 | [**PostUserInvite**](#PostUserInvite) | **Post** /api/v2/users/{userId}/invite | Send an activation email to the user |
 | [**PostUserPassword**](#PostUserPassword) | **Post** /api/v2/users/{userId}/password | Change a users password |
@@ -108,6 +113,10 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PostUsersCustomattributesSchemas**](#PostUsersCustomattributesSchemas) | **Post** /api/v2/users/customattributes/schemas | Create a schema |
 | [**PostUsersDevelopmentActivitiesAggregatesQuery**](#PostUsersDevelopmentActivitiesAggregatesQuery) | **Post** /api/v2/users/development/activities/aggregates/query | Retrieve aggregated development activity data |
 | [**PostUsersMePassword**](#PostUsersMePassword) | **Post** /api/v2/users/me/password | Change your password |
+| [**PostUsersMeVerifiersTotp**](#PostUsersMeVerifiersTotp) | **Post** /api/v2/users/me/verifiers/totp | Add a new TOTP verifier |
+| [**PostUsersMeVerifiersTotpVerifierId**](#PostUsersMeVerifiersTotpVerifierId) | **Post** /api/v2/users/me/verifiers/totp/{verifierId} | Validate a TOTP verifier |
+| [**PostUsersMeVerifiersWebauthnRegister**](#PostUsersMeVerifiersWebauthnRegister) | **Post** /api/v2/users/me/verifiers/webauthn/register | Finish WebAuthn verifier registration |
+| [**PostUsersMeVerifiersWebauthnRegisterOptions**](#PostUsersMeVerifiersWebauthnRegisterOptions) | **Post** /api/v2/users/me/verifiers/webauthn/register/options | Begin WebAuthn verifier registration |
 | [**PostUsersSearch**](#PostUsersSearch) | **Post** /api/v2/users/search | Search users |
 | [**PostUsersSearchConversationTarget**](#PostUsersSearchConversationTarget) | **Post** /api/v2/users/search/conversation/target | Search users as conversation targets |
 | [**PostUsersSearchQueuemembersManage**](#PostUsersSearchQueuemembersManage) | **Post** /api/v2/users/search/queuemembers/manage | Search manage queue member |
@@ -128,6 +137,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**PutUserStationDefaultstationStationId**](#PutUserStationDefaultstationStationId) | **Put** /api/v2/users/{userId}/station/defaultstation/{stationId} | Set default station |
 | [**PutUserVerifier**](#PutUserVerifier) | **Put** /api/v2/users/{userId}/verifiers/{verifierId} | Update a verifier |
 | [**PutUsersCustomattributesSchema**](#PutUsersCustomattributesSchema) | **Put** /api/v2/users/customattributes/schemas/{schemaId} | Update a schema |
+| [**PutUsersMeVerifier**](#PutUsersMeVerifier) | **Put** /api/v2/users/me/verifiers/{verifierId} | Update a verifier |
 | [**PutUsersStationsMeAssociatedstationStationId**](#PutUsersStationsMeAssociatedstationStationId) | **Put** /api/v2/users/stations/me/associatedstation/{stationId} | Set self associated station |
 
 
@@ -508,6 +518,7 @@ Requires ANY permissions:
 
 * admin
 * directory:user:delete
+* directory:user:hardDelete
 * directory:organization:admin
 
 ### Example
@@ -1061,6 +1072,69 @@ namespace Example
 ### Return type
 
 void (empty response body)
+
+
+## DeleteUsersMeVerifier
+
+> [**DeleteVerifierResponse**](DeleteVerifierResponse) DeleteUsersMeVerifier (string verifierId, string replacementDefaultVerifierId = null)
+
+
+Delete a verifier
+
+Requires NO permissions: 
+
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class DeleteUsersMeVerifierExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new UsersApi();
+            var verifierId = verifierId_example;  // string | Verifier ID
+            var replacementDefaultVerifierId = replacementDefaultVerifierId_example;  // string | The ID of an enabled verifier to make the default after deleting the current default (optional) 
+
+            try
+            { 
+                // Delete a verifier
+                DeleteVerifierResponse result = apiInstance.DeleteUsersMeVerifier(verifierId, replacementDefaultVerifierId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling UsersApi.DeleteUsersMeVerifier: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **verifierId** | **string**| Verifier ID |  |
+| **replacementDefaultVerifierId** | **string**| The ID of an enabled verifier to make the default after deleting the current default | [optional]  |
+
+### Return type
+
+[**DeleteVerifierResponse**](DeleteVerifierResponse)
 
 
 ## DeleteUsersStationsMeAssociatedstation
@@ -1637,7 +1711,7 @@ namespace Example
 
 ## GetAuthorizationSubject
 
-> [**AuthzSubject**](AuthzSubject) GetAuthorizationSubject (string subjectId, bool? includeDuplicates = null)
+> [**AuthzSubject**](AuthzSubject) GetAuthorizationSubject (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null)
 
 
 Returns a listing of roles and permissions for a user.
@@ -1670,11 +1744,12 @@ namespace Example
             var apiInstance = new UsersApi();
             var subjectId = subjectId_example;  // string | Subject ID (user or group)
             var includeDuplicates = includeDuplicates_example;  // bool? | Include multiple entries with the same role and division but different subjects (optional)  (default to false)
+            var includeFullRoles = includeFullRoles_example;  // bool? | Include full role data with permission policies for each grant (optional)  (default to true)
 
             try
             { 
                 // Returns a listing of roles and permissions for a user.
-                AuthzSubject result = apiInstance.GetAuthorizationSubject(subjectId, includeDuplicates);
+                AuthzSubject result = apiInstance.GetAuthorizationSubject(subjectId, includeDuplicates, includeFullRoles);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -1693,6 +1768,7 @@ namespace Example
 |------------- | ------------- | ------------- | -------------|
 | **subjectId** | **string**| Subject ID (user or group) |  |
 | **includeDuplicates** | **bool?**| Include multiple entries with the same role and division but different subjects | [optional] [default to false]<br />**Values**: true, false |
+| **includeFullRoles** | **bool?**| Include full role data with permission policies for each grant | [optional] [default to true]<br />**Values**: true, false |
 
 ### Return type
 
@@ -1701,7 +1777,7 @@ namespace Example
 
 ## GetAuthorizationSubjectsMe
 
-> [**AuthzSubject**](AuthzSubject) GetAuthorizationSubjectsMe (bool? includeDuplicates = null)
+> [**AuthzSubject**](AuthzSubject) GetAuthorizationSubjectsMe (bool? includeDuplicates = null, bool? includeFullRoles = null)
 
 
 Returns a listing of roles and permissions for the currently authenticated user.
@@ -1732,11 +1808,12 @@ namespace Example
 
             var apiInstance = new UsersApi();
             var includeDuplicates = includeDuplicates_example;  // bool? | Include multiple entries with the same role and division but different subjects (optional)  (default to false)
+            var includeFullRoles = includeFullRoles_example;  // bool? | Include full role data with permission policies for each grant (optional)  (default to true)
 
             try
             { 
                 // Returns a listing of roles and permissions for the currently authenticated user.
-                AuthzSubject result = apiInstance.GetAuthorizationSubjectsMe(includeDuplicates);
+                AuthzSubject result = apiInstance.GetAuthorizationSubjectsMe(includeDuplicates, includeFullRoles);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -1754,6 +1831,7 @@ namespace Example
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **includeDuplicates** | **bool?**| Include multiple entries with the same role and division but different subjects | [optional] [default to false]<br />**Values**: true, false |
+| **includeFullRoles** | **bool?**| Include full role data with permission policies for each grant | [optional] [default to true]<br />**Values**: true, false |
 
 ### Return type
 
@@ -1895,7 +1973,7 @@ namespace Example
 | **jid** | [**List<string>**](string)| jid | [optional]  |
 | **sortOrder** | **string**| Ascending or descending sort order | [optional] [default to ASC]<br />**Values**: ascending, descending |
 | **expand** | [**List<string>**](string)| Which fields, if any, to expand | [optional] <br />**Values**: routingStatus, presence, integrationPresence, conversationSummary, outOfOffice, geolocation, station, authorization |
-| **integrationPresenceSource** | **string**| Gets an integration presence for users instead of their defaults. This parameter will only be used when presence is provided as an \&quot;expand\&quot;. | [optional] <br />**Values**: MicrosoftTeams, ZoomPhone, EightByEight |
+| **integrationPresenceSource** | **string**| Gets an integration presence for users instead of their defaults. This parameter will only be used when presence is provided as an \&quot;expand\&quot;. | [optional] <br />**Values**: MicrosoftTeams, ZoomPhone, EightByEight, RingCentral |
 
 ### Return type
 
@@ -2144,7 +2222,7 @@ namespace Example
 |------------- | ------------- | ------------- | -------------|
 | **userId** | **string**| User ID |  |
 | **expand** | [**List<string>**](string)| Which fields, if any, to expand. Note, expand parameters are resolved with a best effort approach and not guaranteed to be returned. If requested expand information is absolutely required, it&#39;s recommended to use specific API requests instead. | [optional] <br />**Values**: routingStatus, presence, integrationPresence, conversationSummary, outOfOffice, geolocation, station, authorization, lasttokenissued, authorization.unusedRoles, team, workPlanBidRanks, externalContactsSettings, groups, customAttributes, profileSkills, certifications, locations, skills, languages, languagePreference, employerInfo, biography, dateLastLogin, dateWelcomeSent |
-| **integrationPresenceSource** | **string**| Gets an integration presence for a user instead of their default. | [optional] <br />**Values**: MicrosoftTeams, ZoomPhone, EightByEight |
+| **integrationPresenceSource** | **string**| Gets an integration presence for a user instead of their default. | [optional] <br />**Values**: MicrosoftTeams, ZoomPhone, EightByEight, RingCentral |
 | **userCustomAttributeSchemaIds** | [**List<string>**](string)| Gets custom user attribute values for given schemas set for user. This parameter will only be used when customAttributes is provided as an \&quot;expand\&quot;. The maximum number of schemaIds that can be requested is 100 | [optional]  |
 | **state** | **string**| Search for a user with this state | [optional] [default to active]<br />**Values**: active, deleted |
 
@@ -2854,7 +2932,7 @@ namespace Example
 |------------- | ------------- | ------------- | -------------|
 | **userId** | **string**| userId |  |
 | **expand** | [**List<string>**](string)| Which fields, if any, to expand | [optional] <br />**Values**: routingStatus, presence, integrationPresence, conversationSummary, outOfOffice, geolocation, station, authorization, lasttokenissued, authorization.unusedRoles, team, workPlanBidRanks, externalContactsSettings, groups, customAttributes |
-| **integrationPresenceSource** | **string**| Gets an integration presence for a user instead of their default. | [optional] <br />**Values**: MicrosoftTeams, ZoomPhone, EightByEight |
+| **integrationPresenceSource** | **string**| Gets an integration presence for a user instead of their default. | [optional] <br />**Values**: MicrosoftTeams, ZoomPhone, EightByEight, RingCentral |
 
 ### Return type
 
@@ -3571,6 +3649,70 @@ namespace Example
 [**TrustorEntityListing**](TrustorEntityListing)
 
 
+## GetUserVerifier
+
+> [**Verifier**](Verifier) GetUserVerifier (string userId, string verifierId)
+
+
+Get a verifier
+
+Requires ANY permissions: 
+
+* mfa:verifier:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetUserVerifierExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new UsersApi();
+            var userId = userId_example;  // string | User ID
+            var verifierId = verifierId_example;  // string | Verifier ID
+
+            try
+            { 
+                // Get a verifier
+                Verifier result = apiInstance.GetUserVerifier(userId, verifierId);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling UsersApi.GetUserVerifier: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **userId** | **string**| User ID |  |
+| **verifierId** | **string**| Verifier ID |  |
+
+### Return type
+
+[**Verifier**](Verifier)
+
+
 ## GetUserVerifiers
 
 > [**VerifierEntityListing**](VerifierEntityListing) GetUserVerifiers (string userId)
@@ -3701,7 +3843,7 @@ namespace Example
 | **jabberId** | [**List<string>**](string)| A list of jabberIds to fetch by bulk (cannot be used with the \&quot;id\&quot; parameter) | [optional]  |
 | **sortOrder** | **string**| Ascending or descending sort order | [optional] [default to ASC]<br />**Values**: ascending, descending |
 | **expand** | [**List<string>**](string)| Which fields, if any, to expand. Note, expand parameters are resolved with a best effort approach and not guaranteed to be returned. If requested expand information is absolutely required, it&#39;s recommended to use specific API requests instead. | [optional] <br />**Values**: routingStatus, presence, integrationPresence, conversationSummary, outOfOffice, geolocation, station, authorization, lasttokenissued, authorization.unusedRoles, team, workPlanBidRanks, externalContactsSettings, groups, customAttributes, profileSkills, certifications, locations, skills, languages, languagePreference, employerInfo, biography, dateLastLogin, dateWelcomeSent |
-| **integrationPresenceSource** | **string**| Gets an integration presence for users instead of their defaults. This parameter will only be used when presence is provided as an \&quot;expand\&quot;. When using this parameter the maximum number of users that can be returned is 100. | [optional] <br />**Values**: MicrosoftTeams, ZoomPhone, EightByEight |
+| **integrationPresenceSource** | **string**| Gets an integration presence for users instead of their defaults. This parameter will only be used when presence is provided as an \&quot;expand\&quot;. When using this parameter the maximum number of users that can be returned is 100. | [optional] <br />**Values**: MicrosoftTeams, ZoomPhone, EightByEight, RingCentral |
 | **userCustomAttributeSchemaIds** | [**List<string>**](string)| Gets custom user attribute values for given schemas set for user. This parameter will only be used when customAttributes is provided as an \&quot;expand\&quot;. The maximum number of schemaIds that can be requested is 5 | [optional]  |
 | **state** | **string**| Only list users of this state | [optional] [default to active]<br />**Values**: active, inactive, deleted, any |
 
@@ -4563,12 +4705,135 @@ namespace Example
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **expand** | [**List<string>**](string)| Which fields, if any, to expand. | [optional] <br />**Values**: routingStatus, presence, integrationPresence, conversationSummary, outOfOffice, geolocation, station, authorization, lasttokenissued, authorization.unusedRoles, team, workPlanBidRanks, externalContactsSettings, groups, customAttributes, profileSkills, certifications, locations, skills, languages, languagePreference, employerInfo, biography, dateLastLogin, dateWelcomeSent, date, geolocationsettings, organization, presencedefinitions, divisionedpresencedefinitions, locationdefinitions, orgauthorization, orgproducts, favorites, superiors, directreports, adjacents, routingskills, routinglanguages, fieldconfigs, token, trustors, logCapture, autoanswersettings |
-| **integrationPresenceSource** | **string**| Get your presence for a given integration. This parameter will only be used when presence is provided as an \&quot;expand\&quot;. | [optional] <br />**Values**: MicrosoftTeams, ZoomPhone, EightByEight |
+| **integrationPresenceSource** | **string**| Get your presence for a given integration. This parameter will only be used when presence is provided as an \&quot;expand\&quot;. | [optional] <br />**Values**: MicrosoftTeams, ZoomPhone, EightByEight, RingCentral |
 | **userCustomAttributeSchemaIds** | [**List<string>**](string)| Gets custom user attribute values for given schemas set for user. This parameter will only be used when customAttributes is provided as an \&quot;expand\&quot;. The maximum number of schemaIds that can be requested is 100 | [optional]  |
 
 ### Return type
 
 [**UserMe**](UserMe)
+
+
+## GetUsersMeTrustors
+
+> [**TrustorEntityListing**](TrustorEntityListing) GetUsersMeTrustors (int? pageSize = null, int? pageNumber = null)
+
+
+List the organizations that have authorized/trusted the current user.
+
+This request is not valid when using the Client Credentials OAuth grant.
+
+GetUsersMeTrustors is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires NO permissions: 
+
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetUsersMeTrustorsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new UsersApi();
+            var pageSize = 56;  // int? | Page size (optional)  (default to 25)
+            var pageNumber = 56;  // int? | Page number (optional)  (default to 1)
+
+            try
+            { 
+                // List the organizations that have authorized/trusted the current user.
+                TrustorEntityListing result = apiInstance.GetUsersMeTrustors(pageSize, pageNumber);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling UsersApi.GetUsersMeTrustors: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **pageSize** | **int?**| Page size | [optional] [default to 25] |
+| **pageNumber** | **int?**| Page number | [optional] [default to 1] |
+
+### Return type
+
+[**TrustorEntityListing**](TrustorEntityListing)
+
+
+## GetUsersMeVerifiers
+
+> [**VerifierEntityListing**](VerifierEntityListing) GetUsersMeVerifiers ()
+
+
+Get a list of my verifiers
+
+Requires NO permissions: 
+
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class GetUsersMeVerifiersExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new UsersApi();
+
+            try
+            { 
+                // Get a list of my verifiers
+                VerifierEntityListing result = apiInstance.GetUsersMeVerifiers();
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling UsersApi.GetUsersMeVerifiers: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does require any parameters.
+
+### Return type
+
+[**VerifierEntityListing**](VerifierEntityListing)
 
 
 ## GetUsersQuery
@@ -4636,7 +4901,7 @@ namespace Example
 | **pageSize** | **int?**| Page size | [optional] [default to 25] |
 | **sortOrder** | **string**| Ascending or descending sort order | [optional] [default to ASC]<br />**Values**: ASC, DESC |
 | **expand** | [**List<string>**](string)| Which fields, if any, to expand. Note, expand parameters are resolved with a best effort approach and not guaranteed to be returned. If requested expand information is absolutely required, it&#39;s recommended to use specific API requests instead. | [optional] <br />**Values**: routingStatus, presence, integrationPresence, conversationSummary, outOfOffice, geolocation, station, authorization, lasttokenissued, authorization.unusedRoles, team, workPlanBidRanks, externalContactsSettings, groups, customAttributes, profileSkills, certifications, locations, skills, languages, languagePreference, employerInfo, biography, dateLastLogin, dateWelcomeSent |
-| **integrationPresenceSource** | **string**| Gets an integration presence for users instead of their defaults. This parameter will only be used when presence is provided as an \&quot;expand\&quot;. When using this parameter the maximum number of users that can be returned is 100. | [optional] <br />**Values**: MicrosoftTeams, ZoomPhone, EightByEight |
+| **integrationPresenceSource** | **string**| Gets an integration presence for users instead of their defaults. This parameter will only be used when presence is provided as an \&quot;expand\&quot;. When using this parameter the maximum number of users that can be returned is 100. | [optional] <br />**Values**: MicrosoftTeams, ZoomPhone, EightByEight, RingCentral |
 | **userCustomAttributeSchemaIds** | [**List<string>**](string)| Gets custom user attribute values for given schemas set for user. This parameter will only be used when customAttributes is provided as an \&quot;expand\&quot;. The maximum number of schemaIds that can be requested is 5 | [optional]  |
 | **state** | **string**| Only list users of this state | [optional] [default to active]<br />**Values**: active, inactive, deleted, any |
 
@@ -4704,7 +4969,7 @@ namespace Example
 |------------- | ------------- | ------------- | -------------|
 | **q64** | **string**| q64 |  |
 | **expand** | [**List<string>**](string)| expand | [optional]  |
-| **integrationPresenceSource** | **string**| integrationPresenceSource | [optional] <br />**Values**: MicrosoftTeams, ZoomPhone, EightByEight |
+| **integrationPresenceSource** | **string**| integrationPresenceSource | [optional] <br />**Values**: MicrosoftTeams, ZoomPhone, EightByEight, RingCentral |
 
 ### Return type
 
@@ -4774,6 +5039,8 @@ This endpoint does require any parameters.
 
 
 Update user
+
+Updating some fields, like a user's extension, requires the telephony:extension:assign permission for the relevant division. Without it, the request will return 403 Forbidden.
 
 Requires ANY permissions: 
 
@@ -5368,7 +5635,7 @@ namespace Example
 
 Assign multiple routing skills to a user
 
-Requires ANY permissions: 
+Requires ALL permissions: 
 
 * routing:skill:assign
 
@@ -6127,6 +6394,70 @@ namespace Example
 void (empty response body)
 
 
+## PostAuthorizationSubjectDivisionsQuery
+
+> [**DomainUserDivisionsResultListing**](DomainUserDivisionsResultListing) PostAuthorizationSubjectDivisionsQuery (string subjectId, List<string> body)
+
+
+Gets all divisions for a particular user in an org.
+
+Requires ANY permissions: 
+
+* authorization:grant:view
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostAuthorizationSubjectDivisionsQueryExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new UsersApi();
+            var subjectId = subjectId_example;  // string | Subject ID (user or group)
+            var body = new List<string>(); // List<string> | DivisionPermissionQuery
+
+            try
+            { 
+                // Gets all divisions for a particular user in an org.
+                DomainUserDivisionsResultListing result = apiInstance.PostAuthorizationSubjectDivisionsQuery(subjectId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling UsersApi.PostAuthorizationSubjectDivisionsQuery: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **subjectId** | **string**| Subject ID (user or group) |  |
+| **body** | [**List<string>**](string)| DivisionPermissionQuery |  |
+
+### Return type
+
+[**DomainUserDivisionsResultListing**](DomainUserDivisionsResultListing)
+
+
 ## PostUserExternalid
 
 > [**List&lt;UserExternalIdentifier&gt;**](UserExternalIdentifier) PostUserExternalid (string userId, UserExternalIdentifier body)
@@ -6699,6 +7030,250 @@ namespace Example
 ### Return type
 
 void (empty response body)
+
+
+## PostUsersMeVerifiersTotp
+
+> [**CreateVerifierResponse**](CreateVerifierResponse) PostUsersMeVerifiersTotp (CreateVerifierRequest body)
+
+
+Add a new TOTP verifier
+
+Requires NO permissions: 
+
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostUsersMeVerifiersTotpExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new UsersApi();
+            var body = new CreateVerifierRequest(); // CreateVerifierRequest | Verifier
+
+            try
+            { 
+                // Add a new TOTP verifier
+                CreateVerifierResponse result = apiInstance.PostUsersMeVerifiersTotp(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling UsersApi.PostUsersMeVerifiersTotp: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**CreateVerifierRequest**](CreateVerifierRequest)| Verifier |  |
+
+### Return type
+
+[**CreateVerifierResponse**](CreateVerifierResponse)
+
+
+## PostUsersMeVerifiersTotpVerifierId
+
+> void PostUsersMeVerifiersTotpVerifierId (string verifierId, ValidateVerifierRequest body)
+
+
+Validate a TOTP verifier
+
+Requires NO permissions: 
+
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostUsersMeVerifiersTotpVerifierIdExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new UsersApi();
+            var verifierId = verifierId_example;  // string | Verifier ID
+            var body = new ValidateVerifierRequest(); // ValidateVerifierRequest | Verifier Validate
+
+            try
+            { 
+                // Validate a TOTP verifier
+                apiInstance.PostUsersMeVerifiersTotpVerifierId(verifierId, body);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling UsersApi.PostUsersMeVerifiersTotpVerifierId: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **verifierId** | **string**| Verifier ID |  |
+| **body** | [**ValidateVerifierRequest**](ValidateVerifierRequest)| Verifier Validate |  |
+
+### Return type
+
+void (empty response body)
+
+
+## PostUsersMeVerifiersWebauthnRegister
+
+> [**Verifier**](Verifier) PostUsersMeVerifiersWebauthnRegister (FinishWebAuthnRegistrationRequest body)
+
+
+Finish WebAuthn verifier registration
+
+Completes registration of a new WebAuthn authenticator by submitting the credential creation response produced by navigator.credentials.create().
+
+Requires NO permissions: 
+
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostUsersMeVerifiersWebauthnRegisterExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new UsersApi();
+            var body = new FinishWebAuthnRegistrationRequest(); // FinishWebAuthnRegistrationRequest | WebAuthn registration result
+
+            try
+            { 
+                // Finish WebAuthn verifier registration
+                Verifier result = apiInstance.PostUsersMeVerifiersWebauthnRegister(body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling UsersApi.PostUsersMeVerifiersWebauthnRegister: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**FinishWebAuthnRegistrationRequest**](FinishWebAuthnRegistrationRequest)| WebAuthn registration result |  |
+
+### Return type
+
+[**Verifier**](Verifier)
+
+
+## PostUsersMeVerifiersWebauthnRegisterOptions
+
+> [**BeginWebAuthnRegistrationResponse**](BeginWebAuthnRegistrationResponse) PostUsersMeVerifiersWebauthnRegisterOptions ()
+
+
+Begin WebAuthn verifier registration
+
+Returns the public key credential creation options the client passes to navigator.credentials.create() to start registering a new WebAuthn authenticator.
+
+Requires NO permissions: 
+
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PostUsersMeVerifiersWebauthnRegisterOptionsExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new UsersApi();
+
+            try
+            { 
+                // Begin WebAuthn verifier registration
+                BeginWebAuthnRegistrationResponse result = apiInstance.PostUsersMeVerifiersWebauthnRegisterOptions();
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling UsersApi.PostUsersMeVerifiersWebauthnRegisterOptions: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+This endpoint does require any parameters.
+
+### Return type
+
+[**BeginWebAuthnRegistrationResponse**](BeginWebAuthnRegistrationResponse)
 
 
 ## PostUsersSearch
@@ -7536,7 +8111,7 @@ namespace Example
 
 Assign multiple routing skills to a user, replacing any current assignments
 
-Requires ANY permissions: 
+Requires ALL permissions: 
 
 * routing:skill:assign
 
@@ -7977,6 +8552,69 @@ namespace Example
 [**DataSchema**](DataSchema)
 
 
+## PutUsersMeVerifier
+
+> [**Verifier**](Verifier) PutUsersMeVerifier (string verifierId, UpdateVerifierRequest body)
+
+
+Update a verifier
+
+Requires NO permissions: 
+
+
+### Example
+```{"language":"csharp"}
+using System;
+using System.Diagnostics;
+using PureCloudPlatform.Client.V2.Api;
+using PureCloudPlatform.Client.V2.Client;
+using PureCloudPlatform.Client.V2.Model;
+
+namespace Example
+{
+    public class PutUsersMeVerifierExample
+    {
+        public void main()
+        { 
+            // Configure OAuth2 access token for authorization: PureCloud OAuth
+            // The following example is using the Authorization Code Grant
+            var accessTokenInfo = Configuration.Default.ApiClient.PostToken("18a4c365-7ea3-4f0g-9fb7-884fb4d2e9c6",
+                "M7FfdYQyL5TA6BdbEZ8M9-Wx4uZai1rNQ7jcuFdcJJo",
+                "http://redirecturi.com/",
+                "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
+
+            var apiInstance = new UsersApi();
+            var verifierId = verifierId_example;  // string | Verifier ID
+            var body = new UpdateVerifierRequest(); // UpdateVerifierRequest | Verifier Update
+
+            try
+            { 
+                // Update a verifier
+                Verifier result = apiInstance.PutUsersMeVerifier(verifierId, body);
+                Debug.WriteLine(result);
+            }
+            catch (Exception e)
+            {
+                Debug.Print("Exception when calling UsersApi.PutUsersMeVerifier: " + e.Message );
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+
+|Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **verifierId** | **string**| Verifier ID |  |
+| **body** | [**UpdateVerifierRequest**](UpdateVerifierRequest)| Verifier Update |  |
+
+### Return type
+
+[**Verifier**](Verifier)
+
+
 ## PutUsersStationsMeAssociatedstationStationId
 
 > void PutUsersStationsMeAssociatedstationStationId (string stationId)
@@ -8038,4 +8676,4 @@ namespace Example
 void (empty response body)
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

@@ -212,7 +212,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// DeleteRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -225,7 +224,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// DeleteRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -1416,7 +1414,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -1430,7 +1427,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -1448,9 +1444,9 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiGroup">The Group of Key Performance Indicators to return (optional)</param>
         /// <param name="expand">Parameter to request additional data to return in KPI payload (optional)</param>
-        /// <returns>List&lt;KeyPerformanceIndicator&gt;</returns>
+        /// <returns>KeyPerformanceIndicatorEntityListing</returns>
         
-        List<KeyPerformanceIndicator> GetRoutingPredictorsKeyperformanceindicators (string kpiGroup = null, List<string> expand = null);
+        KeyPerformanceIndicatorEntityListing GetRoutingPredictorsKeyperformanceindicators (string kpiGroup = null, List<string> expand = null);
 
         /// <summary>
         /// Get a list of Key Performance Indicators
@@ -1461,16 +1457,15 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiGroup">The Group of Key Performance Indicators to return (optional)</param>
         /// <param name="expand">Parameter to request additional data to return in KPI payload (optional)</param>
-        /// <returns>ApiResponse of List&lt;KeyPerformanceIndicator&gt;</returns>
+        /// <returns>ApiResponse of KeyPerformanceIndicatorEntityListing</returns>
         
-        ApiResponse<List<KeyPerformanceIndicator>> GetRoutingPredictorsKeyperformanceindicatorsWithHttpInfo (string kpiGroup = null, List<string> expand = null);
+        ApiResponse<KeyPerformanceIndicatorEntityListing> GetRoutingPredictorsKeyperformanceindicatorsWithHttpInfo (string kpiGroup = null, List<string> expand = null);
 
         /// <summary>
         /// Get a list of Key Performance Indicators Types available.
         /// </summary>
         /// <remarks>
         /// 
-        /// GetRoutingPredictorsKeyperformanceindicatortypes is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>List&lt;KeyPerformanceIndicatorType&gt;</returns>
@@ -1482,7 +1477,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetRoutingPredictorsKeyperformanceindicatortypes is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of List&lt;KeyPerformanceIndicatorType&gt;</returns>
@@ -1498,9 +1492,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="queueId">Queue ID</param>
         /// <param name="expand">Which fields, if any, to expand (optional)</param>
+        /// <param name="forceMemberRecount">Force a recount of queue membership. This is an expensive, opt-in operation intended for repairing out-of-sync membership counters. (optional, default to false)</param>
         /// <returns>Queue</returns>
         
-        Queue GetRoutingQueue (string queueId, List<string> expand = null);
+        Queue GetRoutingQueue (string queueId, List<string> expand = null, bool? forceMemberRecount = null);
 
         /// <summary>
         /// Get details about this queue.
@@ -1511,9 +1506,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="queueId">Queue ID</param>
         /// <param name="expand">Which fields, if any, to expand (optional)</param>
+        /// <param name="forceMemberRecount">Force a recount of queue membership. This is an expensive, opt-in operation intended for repairing out-of-sync membership counters. (optional, default to false)</param>
         /// <returns>ApiResponse of Queue</returns>
         
-        ApiResponse<Queue> GetRoutingQueueWithHttpInfo (string queueId, List<string> expand = null);
+        ApiResponse<Queue> GetRoutingQueueWithHttpInfo (string queueId, List<string> expand = null, bool? forceMemberRecount = null);
 
         /// <summary>
         /// Get an assistant associated with a queue.
@@ -2980,7 +2976,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PatchRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -2994,7 +2989,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PatchRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -3453,7 +3447,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// Create a benefit assessment job.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Queues with Benefit Assessment results less than 7 days old are skipped. If every queue in the requested divisions has recent results, the request is rejected.
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"> (optional)</param>
@@ -3465,7 +3459,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// Create a benefit assessment job.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Queues with Benefit Assessment results less than 7 days old are skipped. If every queue in the requested divisions has recent results, the request is rejected.
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"> (optional)</param>
@@ -3774,7 +3768,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PostRoutingPredictorsKeyperformanceindicators is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">request</param>
@@ -3787,7 +3780,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PostRoutingPredictorsKeyperformanceindicators is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">request</param>
@@ -4836,7 +4828,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// DeleteRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -4849,7 +4840,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// DeleteRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -6040,7 +6030,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -6054,7 +6043,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -6072,9 +6060,9 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiGroup">The Group of Key Performance Indicators to return (optional)</param>
         /// <param name="expand">Parameter to request additional data to return in KPI payload (optional)</param>
-        /// <returns>Task of List&lt;KeyPerformanceIndicator&gt;</returns>
+        /// <returns>Task of KeyPerformanceIndicatorEntityListing</returns>
         
-        System.Threading.Tasks.Task<List<KeyPerformanceIndicator>> GetRoutingPredictorsKeyperformanceindicatorsAsync (string kpiGroup = null, List<string> expand = null);
+        System.Threading.Tasks.Task<KeyPerformanceIndicatorEntityListing> GetRoutingPredictorsKeyperformanceindicatorsAsync (string kpiGroup = null, List<string> expand = null);
 
         /// <summary>
         /// Get a list of Key Performance Indicators
@@ -6085,16 +6073,15 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiGroup">The Group of Key Performance Indicators to return (optional)</param>
         /// <param name="expand">Parameter to request additional data to return in KPI payload (optional)</param>
-        /// <returns>Task of ApiResponse (List&lt;KeyPerformanceIndicator&gt;)</returns>
+        /// <returns>Task of ApiResponse (KeyPerformanceIndicatorEntityListing)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<List<KeyPerformanceIndicator>>> GetRoutingPredictorsKeyperformanceindicatorsAsyncWithHttpInfo (string kpiGroup = null, List<string> expand = null);
+        System.Threading.Tasks.Task<ApiResponse<KeyPerformanceIndicatorEntityListing>> GetRoutingPredictorsKeyperformanceindicatorsAsyncWithHttpInfo (string kpiGroup = null, List<string> expand = null);
 
         /// <summary>
         /// Get a list of Key Performance Indicators Types available.
         /// </summary>
         /// <remarks>
         /// 
-        /// GetRoutingPredictorsKeyperformanceindicatortypes is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of List&lt;KeyPerformanceIndicatorType&gt;</returns>
@@ -6106,7 +6093,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// GetRoutingPredictorsKeyperformanceindicatortypes is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ApiResponse (List&lt;KeyPerformanceIndicatorType&gt;)</returns>
@@ -6122,9 +6108,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="queueId">Queue ID</param>
         /// <param name="expand">Which fields, if any, to expand (optional)</param>
+        /// <param name="forceMemberRecount">Force a recount of queue membership. This is an expensive, opt-in operation intended for repairing out-of-sync membership counters. (optional, default to false)</param>
         /// <returns>Task of Queue</returns>
         
-        System.Threading.Tasks.Task<Queue> GetRoutingQueueAsync (string queueId, List<string> expand = null);
+        System.Threading.Tasks.Task<Queue> GetRoutingQueueAsync (string queueId, List<string> expand = null, bool? forceMemberRecount = null);
 
         /// <summary>
         /// Get details about this queue.
@@ -6135,9 +6122,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="queueId">Queue ID</param>
         /// <param name="expand">Which fields, if any, to expand (optional)</param>
+        /// <param name="forceMemberRecount">Force a recount of queue membership. This is an expensive, opt-in operation intended for repairing out-of-sync membership counters. (optional, default to false)</param>
         /// <returns>Task of ApiResponse (Queue)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<Queue>> GetRoutingQueueAsyncWithHttpInfo (string queueId, List<string> expand = null);
+        System.Threading.Tasks.Task<ApiResponse<Queue>> GetRoutingQueueAsyncWithHttpInfo (string queueId, List<string> expand = null, bool? forceMemberRecount = null);
 
         /// <summary>
         /// Get an assistant associated with a queue.
@@ -7604,7 +7592,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PatchRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -7618,7 +7605,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PatchRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -8077,7 +8063,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// Create a benefit assessment job.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Queues with Benefit Assessment results less than 7 days old are skipped. If every queue in the requested divisions has recent results, the request is rejected.
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"> (optional)</param>
@@ -8089,7 +8075,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// Create a benefit assessment job.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Queues with Benefit Assessment results less than 7 days old are skipped. If every queue in the requested divisions has recent results, the request is rejected.
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"> (optional)</param>
@@ -8398,7 +8384,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PostRoutingPredictorsKeyperformanceindicators is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">request</param>
@@ -8411,7 +8396,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <remarks>
         /// 
-        /// PostRoutingPredictorsKeyperformanceindicators is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">request</param>
@@ -10978,7 +10962,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Delete a custom Key Performance Indicator. 
         /// 
-        /// DeleteRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -10992,7 +10975,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Delete a custom Key Performance Indicator. 
         /// 
-        /// DeleteRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -11080,7 +11062,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Delete a custom Key Performance Indicator. 
         /// 
-        /// DeleteRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -11095,7 +11076,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Delete a custom Key Performance Indicator. 
         /// 
-        /// DeleteRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -20759,7 +20739,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Retrieve a single Key Performance Indicator. 
         /// 
-        /// GetRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -20775,7 +20754,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Retrieve a single Key Performance Indicator. 
         /// 
-        /// GetRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -20865,7 +20843,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Retrieve a single Key Performance Indicator. 
         /// 
-        /// GetRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -20882,7 +20859,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Retrieve a single Key Performance Indicator. 
         /// 
-        /// GetRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -20978,11 +20954,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiGroup">The Group of Key Performance Indicators to return (optional)</param>
         /// <param name="expand">Parameter to request additional data to return in KPI payload (optional)</param>
-        /// <returns>List&lt;KeyPerformanceIndicator&gt;</returns>
+        /// <returns>KeyPerformanceIndicatorEntityListing</returns>
         
-        public List<KeyPerformanceIndicator> GetRoutingPredictorsKeyperformanceindicators (string kpiGroup = null, List<string> expand = null)
+        public KeyPerformanceIndicatorEntityListing GetRoutingPredictorsKeyperformanceindicators (string kpiGroup = null, List<string> expand = null)
         {
-             ApiResponse<List<KeyPerformanceIndicator>> localVarResponse = GetRoutingPredictorsKeyperformanceindicatorsWithHttpInfo(kpiGroup, expand);
+             ApiResponse<KeyPerformanceIndicatorEntityListing> localVarResponse = GetRoutingPredictorsKeyperformanceindicatorsWithHttpInfo(kpiGroup, expand);
              return localVarResponse.Data;
         }
 
@@ -20993,9 +20969,9 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiGroup">The Group of Key Performance Indicators to return (optional)</param>
         /// <param name="expand">Parameter to request additional data to return in KPI payload (optional)</param>
-        /// <returns>ApiResponse of List&lt;KeyPerformanceIndicator&gt;</returns>
+        /// <returns>ApiResponse of KeyPerformanceIndicatorEntityListing</returns>
         
-        public ApiResponse< List<KeyPerformanceIndicator> > GetRoutingPredictorsKeyperformanceindicatorsWithHttpInfo (string kpiGroup = null, List<string> expand = null)
+        public ApiResponse< KeyPerformanceIndicatorEntityListing > GetRoutingPredictorsKeyperformanceindicatorsWithHttpInfo (string kpiGroup = null, List<string> expand = null)
         { 
 
             var localVarPath = "/api/v2/routing/predictors/keyperformanceindicators";
@@ -21064,9 +21040,9 @@ namespace PureCloudPlatform.Client.V2.Api
             else if (localVarStatusCode == 0)
                 throw new ApiException (localVarStatusCode, "Error calling GetRoutingPredictorsKeyperformanceindicators: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
 
-            return new ApiResponse<List<KeyPerformanceIndicator>>(localVarStatusCode,
+            return new ApiResponse<KeyPerformanceIndicatorEntityListing>(localVarStatusCode,
                 localVarHeaders,
-                (List<KeyPerformanceIndicator>) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(List<KeyPerformanceIndicator>)),
+                (KeyPerformanceIndicatorEntityListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(KeyPerformanceIndicatorEntityListing)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -21079,11 +21055,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiGroup">The Group of Key Performance Indicators to return (optional)</param>
         /// <param name="expand">Parameter to request additional data to return in KPI payload (optional)</param>
-        /// <returns>Task of List&lt;KeyPerformanceIndicator&gt;</returns>
+        /// <returns>Task of KeyPerformanceIndicatorEntityListing</returns>
         
-        public async System.Threading.Tasks.Task<List<KeyPerformanceIndicator>> GetRoutingPredictorsKeyperformanceindicatorsAsync (string kpiGroup = null, List<string> expand = null)
+        public async System.Threading.Tasks.Task<KeyPerformanceIndicatorEntityListing> GetRoutingPredictorsKeyperformanceindicatorsAsync (string kpiGroup = null, List<string> expand = null)
         {
-             ApiResponse<List<KeyPerformanceIndicator>> localVarResponse = await GetRoutingPredictorsKeyperformanceindicatorsAsyncWithHttpInfo(kpiGroup, expand);
+             ApiResponse<KeyPerformanceIndicatorEntityListing> localVarResponse = await GetRoutingPredictorsKeyperformanceindicatorsAsyncWithHttpInfo(kpiGroup, expand);
              return localVarResponse.Data;
 
         }
@@ -21095,9 +21071,9 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiGroup">The Group of Key Performance Indicators to return (optional)</param>
         /// <param name="expand">Parameter to request additional data to return in KPI payload (optional)</param>
-        /// <returns>Task of ApiResponse (List&lt;KeyPerformanceIndicator&gt;)</returns>
+        /// <returns>Task of ApiResponse (KeyPerformanceIndicatorEntityListing)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<List<KeyPerformanceIndicator>>> GetRoutingPredictorsKeyperformanceindicatorsAsyncWithHttpInfo (string kpiGroup = null, List<string> expand = null)
+        public async System.Threading.Tasks.Task<ApiResponse<KeyPerformanceIndicatorEntityListing>> GetRoutingPredictorsKeyperformanceindicatorsAsyncWithHttpInfo (string kpiGroup = null, List<string> expand = null)
         { 
 
             var localVarPath = "/api/v2/routing/predictors/keyperformanceindicators";
@@ -21166,9 +21142,9 @@ namespace PureCloudPlatform.Client.V2.Api
             else if (localVarStatusCode == 0)
                 throw new ApiException (localVarStatusCode, "Error calling GetRoutingPredictorsKeyperformanceindicators: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
 
-            return new ApiResponse<List<KeyPerformanceIndicator>>(localVarStatusCode,
+            return new ApiResponse<KeyPerformanceIndicatorEntityListing>(localVarStatusCode,
                 localVarHeaders,
-                (List<KeyPerformanceIndicator>) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(List<KeyPerformanceIndicator>)),
+                (KeyPerformanceIndicatorEntityListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(KeyPerformanceIndicatorEntityListing)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -21178,7 +21154,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Get a list of Key Performance Indicators Types available. 
         /// 
-        /// GetRoutingPredictorsKeyperformanceindicatortypes is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>List&lt;KeyPerformanceIndicatorType&gt;</returns>
@@ -21192,7 +21167,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Get a list of Key Performance Indicators Types available. 
         /// 
-        /// GetRoutingPredictorsKeyperformanceindicatortypes is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of List&lt;KeyPerformanceIndicatorType&gt;</returns>
@@ -21275,7 +21249,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Get a list of Key Performance Indicators Types available. 
         /// 
-        /// GetRoutingPredictorsKeyperformanceindicatortypes is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of List&lt;KeyPerformanceIndicatorType&gt;</returns>
@@ -21290,7 +21263,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Get a list of Key Performance Indicators Types available. 
         /// 
-        /// GetRoutingPredictorsKeyperformanceindicatortypes is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ApiResponse (List&lt;KeyPerformanceIndicatorType&gt;)</returns>
@@ -21378,11 +21350,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="queueId">Queue ID</param>
         /// <param name="expand">Which fields, if any, to expand (optional)</param>
+        /// <param name="forceMemberRecount">Force a recount of queue membership. This is an expensive, opt-in operation intended for repairing out-of-sync membership counters. (optional, default to false)</param>
         /// <returns>Queue</returns>
         
-        public Queue GetRoutingQueue (string queueId, List<string> expand = null)
+        public Queue GetRoutingQueue (string queueId, List<string> expand = null, bool? forceMemberRecount = null)
         {
-             ApiResponse<Queue> localVarResponse = GetRoutingQueueWithHttpInfo(queueId, expand);
+             ApiResponse<Queue> localVarResponse = GetRoutingQueueWithHttpInfo(queueId, expand, forceMemberRecount);
              return localVarResponse.Data;
         }
 
@@ -21393,9 +21366,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="queueId">Queue ID</param>
         /// <param name="expand">Which fields, if any, to expand (optional)</param>
+        /// <param name="forceMemberRecount">Force a recount of queue membership. This is an expensive, opt-in operation intended for repairing out-of-sync membership counters. (optional, default to false)</param>
         /// <returns>ApiResponse of Queue</returns>
         
-        public ApiResponse< Queue > GetRoutingQueueWithHttpInfo (string queueId, List<string> expand = null)
+        public ApiResponse< Queue > GetRoutingQueueWithHttpInfo (string queueId, List<string> expand = null, bool? forceMemberRecount = null)
         { 
             // verify the required parameter 'queueId' is set
             if (queueId == null)
@@ -21436,6 +21410,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
             // Query params
             if (expand != null) expand.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expand", this.Configuration.ApiClient.ParameterToString(obj))); });
+            if (forceMemberRecount != null) localVarQueryParams.Add(new Tuple<string, string>("forceMemberRecount", this.Configuration.ApiClient.ParameterToString(forceMemberRecount)));
 
             // Header params
 
@@ -21482,11 +21457,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="queueId">Queue ID</param>
         /// <param name="expand">Which fields, if any, to expand (optional)</param>
+        /// <param name="forceMemberRecount">Force a recount of queue membership. This is an expensive, opt-in operation intended for repairing out-of-sync membership counters. (optional, default to false)</param>
         /// <returns>Task of Queue</returns>
         
-        public async System.Threading.Tasks.Task<Queue> GetRoutingQueueAsync (string queueId, List<string> expand = null)
+        public async System.Threading.Tasks.Task<Queue> GetRoutingQueueAsync (string queueId, List<string> expand = null, bool? forceMemberRecount = null)
         {
-             ApiResponse<Queue> localVarResponse = await GetRoutingQueueAsyncWithHttpInfo(queueId, expand);
+             ApiResponse<Queue> localVarResponse = await GetRoutingQueueAsyncWithHttpInfo(queueId, expand, forceMemberRecount);
              return localVarResponse.Data;
 
         }
@@ -21498,9 +21474,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="queueId">Queue ID</param>
         /// <param name="expand">Which fields, if any, to expand (optional)</param>
+        /// <param name="forceMemberRecount">Force a recount of queue membership. This is an expensive, opt-in operation intended for repairing out-of-sync membership counters. (optional, default to false)</param>
         /// <returns>Task of ApiResponse (Queue)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<Queue>> GetRoutingQueueAsyncWithHttpInfo (string queueId, List<string> expand = null)
+        public async System.Threading.Tasks.Task<ApiResponse<Queue>> GetRoutingQueueAsyncWithHttpInfo (string queueId, List<string> expand = null, bool? forceMemberRecount = null)
         { 
             // verify the required parameter 'queueId' is set
             if (queueId == null)
@@ -21542,6 +21519,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
             // Query params
             if (expand != null) expand.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expand", this.Configuration.ApiClient.ParameterToString(obj))); });
+            if (forceMemberRecount != null) localVarQueryParams.Add(new Tuple<string, string>("forceMemberRecount", this.Configuration.ApiClient.ParameterToString(forceMemberRecount)));
 
             // Header params
 
@@ -32752,7 +32730,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Update a custom Key Performance Indicator. 
         /// 
-        /// PatchRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -32768,7 +32745,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Update a custom Key Performance Indicator. 
         /// 
-        /// PatchRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -32863,7 +32839,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Update a custom Key Performance Indicator. 
         /// 
-        /// PatchRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -32880,7 +32855,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Update a custom Key Performance Indicator. 
         /// 
-        /// PatchRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="kpiId">Key Performance Indicator ID</param>
@@ -36844,7 +36818,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
         /// <summary>
         /// Create a benefit assessment job. 
-        /// 
+        /// Queues with Benefit Assessment results less than 7 days old are skipped. If every queue in the requested divisions has recent results, the request is rejected.
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"> (optional)</param>
@@ -36858,7 +36832,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
         /// <summary>
         /// Create a benefit assessment job. 
-        /// 
+        /// Queues with Benefit Assessment results less than 7 days old are skipped. If every queue in the requested divisions has recent results, the request is rejected.
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"> (optional)</param>
@@ -36947,7 +36921,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
         /// <summary>
         /// Create a benefit assessment job. 
-        /// 
+        /// Queues with Benefit Assessment results less than 7 days old are skipped. If every queue in the requested divisions has recent results, the request is rejected.
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"> (optional)</param>
@@ -36962,7 +36936,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
         /// <summary>
         /// Create a benefit assessment job. 
-        /// 
+        /// Queues with Benefit Assessment results less than 7 days old are skipped. If every queue in the requested divisions has recent results, the request is rejected.
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body"> (optional)</param>
@@ -39644,7 +39618,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Create a custom Key Performance Indicator. 
         /// 
-        /// PostRoutingPredictorsKeyperformanceindicators is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">request</param>
@@ -39659,7 +39632,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Create a custom Key Performance Indicator. 
         /// 
-        /// PostRoutingPredictorsKeyperformanceindicators is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">request</param>
@@ -39752,7 +39724,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Create a custom Key Performance Indicator. 
         /// 
-        /// PostRoutingPredictorsKeyperformanceindicators is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">request</param>
@@ -39768,7 +39739,6 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <summary>
         /// Create a custom Key Performance Indicator. 
         /// 
-        /// PostRoutingPredictorsKeyperformanceindicators is a preview method and is subject to both breaking and non-breaking changes at any time without notice
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">request</param>

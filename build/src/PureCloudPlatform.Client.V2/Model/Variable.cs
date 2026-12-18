@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -134,9 +135,10 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <param name="Scope">The scope that determines the variable&#39;s usage context within Guides runtime. (required).</param>
         /// <param name="Description">The description of the variable used by Guides runtime for input/output handling..</param>
         /// <param name="Validation">The validation configuration for the variable. Optional - if not present, no validation is applied..</param>
-        /// <param name="ListValues">The values configuration for List variables. Only applicable when type is &#39;List&#39;..</param>
+        /// <param name="ListValues">The values configuration for List variables. Only applicable when type is &#39;List&#39;. ListValues is a parent class (using type property as discriminator). In this context, it means the property value is an instance of one of its children classes: DynamicListValues (type: Dynamic), StaticListValues (type: Static) or ListValuesOutdatedSdkVersion (type: unknown values). ListValuesOutdatedSdkVersion is added in this SDK to prevent deserialization errors - e.g. outdated SDK version: a new class variant has been introduced in the Platform API (compared to the version of the Platform API used to build this version of the SDK)..</param>
         /// <param name="ListVariables">The variables that the list result will be stored in. Only applicable when type is &#39;List&#39;..</param>
-        public Variable(string Name = null, TypeEnum? Type = null, ScopeEnum? Scope = null, string Description = null, Object Validation = null, Object ListValues = null, List<Variable> ListVariables = null)
+        /// <param name="CustomConversationAttributes">The Conversation Custom Attributes (CCA) for this variable. When present, the variable value is bound to the specified conversation attributes..</param>
+        public Variable(string Name = null, TypeEnum? Type = null, ScopeEnum? Scope = null, string Description = null, Object Validation = null, ListValues ListValues = null, List<Variable> ListVariables = null, List<ConversationAttribute> CustomConversationAttributes = null)
         {
             this.Name = Name;
             this.Type = Type;
@@ -145,6 +147,7 @@ namespace PureCloudPlatform.Client.V2.Model
             this.Validation = Validation;
             this.ListValues = ListValues;
             this.ListVariables = ListVariables;
+            this.CustomConversationAttributes = CustomConversationAttributes;
             
         }
         
@@ -182,11 +185,11 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// The values configuration for List variables. Only applicable when type is &#39;List&#39;.
+        /// The values configuration for List variables. Only applicable when type is &#39;List&#39;. ListValues is a parent class (using type property as discriminator). In this context, it means the property value is an instance of one of its children classes: DynamicListValues (type: Dynamic), StaticListValues (type: Static) or ListValuesOutdatedSdkVersion (type: unknown values). ListValuesOutdatedSdkVersion is added in this SDK to prevent deserialization errors - e.g. outdated SDK version: a new class variant has been introduced in the Platform API (compared to the version of the Platform API used to build this version of the SDK).
         /// </summary>
-        /// <value>The values configuration for List variables. Only applicable when type is &#39;List&#39;.</value>
+        /// <value>The values configuration for List variables. Only applicable when type is &#39;List&#39;. ListValues is a parent class (using type property as discriminator). In this context, it means the property value is an instance of one of its children classes: DynamicListValues (type: Dynamic), StaticListValues (type: Static) or ListValuesOutdatedSdkVersion (type: unknown values). ListValuesOutdatedSdkVersion is added in this SDK to prevent deserialization errors - e.g. outdated SDK version: a new class variant has been introduced in the Platform API (compared to the version of the Platform API used to build this version of the SDK).</value>
         [DataMember(Name="listValues", EmitDefaultValue=false)]
-        public Object ListValues { get; set; }
+        public ListValues ListValues { get; set; }
 
 
 
@@ -196,6 +199,15 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <value>The variables that the list result will be stored in. Only applicable when type is &#39;List&#39;.</value>
         [DataMember(Name="listVariables", EmitDefaultValue=false)]
         public List<Variable> ListVariables { get; set; }
+
+
+
+        /// <summary>
+        /// The Conversation Custom Attributes (CCA) for this variable. When present, the variable value is bound to the specified conversation attributes.
+        /// </summary>
+        /// <value>The Conversation Custom Attributes (CCA) for this variable. When present, the variable value is bound to the specified conversation attributes.</value>
+        [DataMember(Name="customConversationAttributes", EmitDefaultValue=false)]
+        public List<ConversationAttribute> CustomConversationAttributes { get; set; }
 
 
         /// <summary>
@@ -214,6 +226,7 @@ namespace PureCloudPlatform.Client.V2.Model
             sb.Append("  Validation: ").Append(Validation).Append("\n");
             sb.Append("  ListValues: ").Append(ListValues).Append("\n");
             sb.Append("  ListVariables: ").Append(ListVariables).Append("\n");
+            sb.Append("  CustomConversationAttributes: ").Append(CustomConversationAttributes).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -288,6 +301,11 @@ namespace PureCloudPlatform.Client.V2.Model
                     this.ListVariables == other.ListVariables ||
                     this.ListVariables != null &&
                     this.ListVariables.SequenceEqual(other.ListVariables)
+                ) &&
+                (
+                    this.CustomConversationAttributes == other.CustomConversationAttributes ||
+                    this.CustomConversationAttributes != null &&
+                    this.CustomConversationAttributes.SequenceEqual(other.CustomConversationAttributes)
                 );
         }
 
@@ -322,6 +340,9 @@ namespace PureCloudPlatform.Client.V2.Model
 
                 if (this.ListVariables != null)
                     hash = hash * 59 + this.ListVariables.GetHashCode();
+
+                if (this.CustomConversationAttributes != null)
+                    hash = hash * 59 + this.CustomConversationAttributes.GetHashCode();
 
                 return hash;
             }

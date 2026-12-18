@@ -390,6 +390,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<Object> DeleteUsersCustomattributesSchemaWithHttpInfo (string schemaId);
 
         /// <summary>
+        /// Delete a verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="replacementDefaultVerifierId">The ID of an enabled verifier to make the default after deleting the current default (optional)</param>
+        /// <returns>DeleteVerifierResponse</returns>
+        
+        DeleteVerifierResponse DeleteUsersMeVerifier (string verifierId, string replacementDefaultVerifierId = null);
+
+        /// <summary>
+        /// Delete a verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="replacementDefaultVerifierId">The ID of an enabled verifier to make the default after deleting the current default (optional)</param>
+        /// <returns>ApiResponse of DeleteVerifierResponse</returns>
+        
+        ApiResponse<DeleteVerifierResponse> DeleteUsersMeVerifierWithHttpInfo (string verifierId, string replacementDefaultVerifierId = null);
+
+        /// <summary>
         /// Clear self associated station
         /// </summary>
         /// <remarks>
@@ -628,9 +654,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subjectId">Subject ID (user or group)</param>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>AuthzSubject</returns>
         
-        AuthzSubject GetAuthorizationSubject (string subjectId, bool? includeDuplicates = null);
+        AuthzSubject GetAuthorizationSubject (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null);
 
         /// <summary>
         /// Returns a listing of roles and permissions for a user.
@@ -641,9 +668,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subjectId">Subject ID (user or group)</param>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>ApiResponse of AuthzSubject</returns>
         
-        ApiResponse<AuthzSubject> GetAuthorizationSubjectWithHttpInfo (string subjectId, bool? includeDuplicates = null);
+        ApiResponse<AuthzSubject> GetAuthorizationSubjectWithHttpInfo (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null);
 
         /// <summary>
         /// Returns a listing of roles and permissions for the currently authenticated user.
@@ -653,9 +681,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>AuthzSubject</returns>
         
-        AuthzSubject GetAuthorizationSubjectsMe (bool? includeDuplicates = null);
+        AuthzSubject GetAuthorizationSubjectsMe (bool? includeDuplicates = null, bool? includeFullRoles = null);
 
         /// <summary>
         /// Returns a listing of roles and permissions for the currently authenticated user.
@@ -665,9 +694,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>ApiResponse of AuthzSubject</returns>
         
-        ApiResponse<AuthzSubject> GetAuthorizationSubjectsMeWithHttpInfo (bool? includeDuplicates = null);
+        ApiResponse<AuthzSubject> GetAuthorizationSubjectsMeWithHttpInfo (bool? includeDuplicates = null, bool? includeFullRoles = null);
 
         /// <summary>
         /// Fetch field config for an entity type
@@ -1416,6 +1446,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<TrustorEntityListing> GetUserTrustorsWithHttpInfo (string userId, int? pageSize = null, int? pageNumber = null);
 
         /// <summary>
+        /// Get a verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="userId">User ID</param>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <returns>Verifier</returns>
+        
+        Verifier GetUserVerifier (string userId, string verifierId);
+
+        /// <summary>
+        /// Get a verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="userId">User ID</param>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <returns>ApiResponse of Verifier</returns>
+        
+        ApiResponse<Verifier> GetUserVerifierWithHttpInfo (string userId, string verifierId);
+
+        /// <summary>
         /// Get a list of verifiers
         /// </summary>
         /// <remarks>
@@ -1846,6 +1902,56 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<UserMe> GetUsersMeWithHttpInfo (List<string> expand = null, string integrationPresenceSource = null, List<string> userCustomAttributeSchemaIds = null);
 
         /// <summary>
+        /// List the organizations that have authorized/trusted the current user.
+        /// </summary>
+        /// <remarks>
+        /// This request is not valid when using the Client Credentials OAuth grant.
+        /// GetUsersMeTrustors is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 25)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <returns>TrustorEntityListing</returns>
+        
+        TrustorEntityListing GetUsersMeTrustors (int? pageSize = null, int? pageNumber = null);
+
+        /// <summary>
+        /// List the organizations that have authorized/trusted the current user.
+        /// </summary>
+        /// <remarks>
+        /// This request is not valid when using the Client Credentials OAuth grant.
+        /// GetUsersMeTrustors is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 25)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <returns>ApiResponse of TrustorEntityListing</returns>
+        
+        ApiResponse<TrustorEntityListing> GetUsersMeTrustorsWithHttpInfo (int? pageSize = null, int? pageNumber = null);
+
+        /// <summary>
+        /// Get a list of my verifiers
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>VerifierEntityListing</returns>
+        
+        VerifierEntityListing GetUsersMeVerifiers ();
+
+        /// <summary>
+        /// Get a list of my verifiers
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of VerifierEntityListing</returns>
+        
+        ApiResponse<VerifierEntityListing> GetUsersMeVerifiersWithHttpInfo ();
+
+        /// <summary>
         /// Get list of available users, paged by cursor token, No division filtering available so directory:user:view permission for all divisions is required
         /// </summary>
         /// <remarks>
@@ -1935,7 +2041,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// Update user
         /// </summary>
         /// <remarks>
-        /// 
+        /// Updating some fields, like a user's extension, requires the telephony:extension:assign permission for the relevant division. Without it, the request will return 403 Forbidden.
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId">User ID</param>
@@ -1948,7 +2054,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// Update user
         /// </summary>
         /// <remarks>
-        /// 
+        /// Updating some fields, like a user's extension, requires the telephony:extension:assign permission for the relevant division. Without it, the request will return 403 Forbidden.
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId">User ID</param>
@@ -2484,6 +2590,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<Object> PostAuthorizationSubjectDivisionRoleWithHttpInfo (string subjectId, string divisionId, string roleId, string subjectType = null);
 
         /// <summary>
+        /// Gets all divisions for a particular user in an org.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="subjectId">Subject ID (user or group)</param>
+        /// <param name="body">DivisionPermissionQuery</param>
+        /// <returns>DomainUserDivisionsResultListing</returns>
+        
+        DomainUserDivisionsResultListing PostAuthorizationSubjectDivisionsQuery (string subjectId, List<string> body);
+
+        /// <summary>
+        /// Gets all divisions for a particular user in an org.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="subjectId">Subject ID (user or group)</param>
+        /// <param name="body">DivisionPermissionQuery</param>
+        /// <returns>ApiResponse of DomainUserDivisionsResultListing</returns>
+        
+        ApiResponse<DomainUserDivisionsResultListing> PostAuthorizationSubjectDivisionsQueryWithHttpInfo (string subjectId, List<string> body);
+
+        /// <summary>
         /// Create mapping between external identifier and user. Limit 100 per entity.
         /// </summary>
         /// <remarks>
@@ -2708,6 +2840,102 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of Object(void)</returns>
         
         ApiResponse<Object> PostUsersMePasswordWithHttpInfo (ChangeMyPasswordRequest body);
+
+        /// <summary>
+        /// Add a new TOTP verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Verifier</param>
+        /// <returns>CreateVerifierResponse</returns>
+        
+        CreateVerifierResponse PostUsersMeVerifiersTotp (CreateVerifierRequest body);
+
+        /// <summary>
+        /// Add a new TOTP verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Verifier</param>
+        /// <returns>ApiResponse of CreateVerifierResponse</returns>
+        
+        ApiResponse<CreateVerifierResponse> PostUsersMeVerifiersTotpWithHttpInfo (CreateVerifierRequest body);
+
+        /// <summary>
+        /// Validate a TOTP verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="body">Verifier Validate</param>
+        /// <returns></returns>
+        
+        void PostUsersMeVerifiersTotpVerifierId (string verifierId, ValidateVerifierRequest body);
+
+        /// <summary>
+        /// Validate a TOTP verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="body">Verifier Validate</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        
+        ApiResponse<Object> PostUsersMeVerifiersTotpVerifierIdWithHttpInfo (string verifierId, ValidateVerifierRequest body);
+
+        /// <summary>
+        /// Finish WebAuthn verifier registration
+        /// </summary>
+        /// <remarks>
+        /// Completes registration of a new WebAuthn authenticator by submitting the credential creation response produced by navigator.credentials.create().
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">WebAuthn registration result</param>
+        /// <returns>Verifier</returns>
+        
+        Verifier PostUsersMeVerifiersWebauthnRegister (FinishWebAuthnRegistrationRequest body);
+
+        /// <summary>
+        /// Finish WebAuthn verifier registration
+        /// </summary>
+        /// <remarks>
+        /// Completes registration of a new WebAuthn authenticator by submitting the credential creation response produced by navigator.credentials.create().
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">WebAuthn registration result</param>
+        /// <returns>ApiResponse of Verifier</returns>
+        
+        ApiResponse<Verifier> PostUsersMeVerifiersWebauthnRegisterWithHttpInfo (FinishWebAuthnRegistrationRequest body);
+
+        /// <summary>
+        /// Begin WebAuthn verifier registration
+        /// </summary>
+        /// <remarks>
+        /// Returns the public key credential creation options the client passes to navigator.credentials.create() to start registering a new WebAuthn authenticator.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>BeginWebAuthnRegistrationResponse</returns>
+        
+        BeginWebAuthnRegistrationResponse PostUsersMeVerifiersWebauthnRegisterOptions ();
+
+        /// <summary>
+        /// Begin WebAuthn verifier registration
+        /// </summary>
+        /// <remarks>
+        /// Returns the public key credential creation options the client passes to navigator.credentials.create() to start registering a new WebAuthn authenticator.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of BeginWebAuthnRegistrationResponse</returns>
+        
+        ApiResponse<BeginWebAuthnRegistrationResponse> PostUsersMeVerifiersWebauthnRegisterOptionsWithHttpInfo ();
 
         /// <summary>
         /// Search users
@@ -3228,6 +3456,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<DataSchema> PutUsersCustomattributesSchemaWithHttpInfo (string schemaId, DataSchema body);
 
         /// <summary>
+        /// Update a verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="body">Verifier Update</param>
+        /// <returns>Verifier</returns>
+        
+        Verifier PutUsersMeVerifier (string verifierId, UpdateVerifierRequest body);
+
+        /// <summary>
+        /// Update a verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="body">Verifier Update</param>
+        /// <returns>ApiResponse of Verifier</returns>
+        
+        ApiResponse<Verifier> PutUsersMeVerifierWithHttpInfo (string verifierId, UpdateVerifierRequest body);
+
+        /// <summary>
         /// Set self associated station
         /// </summary>
         /// <remarks>
@@ -3630,6 +3884,32 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<Object>> DeleteUsersCustomattributesSchemaAsyncWithHttpInfo (string schemaId);
 
         /// <summary>
+        /// Delete a verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="replacementDefaultVerifierId">The ID of an enabled verifier to make the default after deleting the current default (optional)</param>
+        /// <returns>Task of DeleteVerifierResponse</returns>
+        
+        System.Threading.Tasks.Task<DeleteVerifierResponse> DeleteUsersMeVerifierAsync (string verifierId, string replacementDefaultVerifierId = null);
+
+        /// <summary>
+        /// Delete a verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="replacementDefaultVerifierId">The ID of an enabled verifier to make the default after deleting the current default (optional)</param>
+        /// <returns>Task of ApiResponse (DeleteVerifierResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<DeleteVerifierResponse>> DeleteUsersMeVerifierAsyncWithHttpInfo (string verifierId, string replacementDefaultVerifierId = null);
+
+        /// <summary>
         /// Clear self associated station
         /// </summary>
         /// <remarks>
@@ -3868,9 +4148,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subjectId">Subject ID (user or group)</param>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>Task of AuthzSubject</returns>
         
-        System.Threading.Tasks.Task<AuthzSubject> GetAuthorizationSubjectAsync (string subjectId, bool? includeDuplicates = null);
+        System.Threading.Tasks.Task<AuthzSubject> GetAuthorizationSubjectAsync (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null);
 
         /// <summary>
         /// Returns a listing of roles and permissions for a user.
@@ -3881,9 +4162,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subjectId">Subject ID (user or group)</param>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>Task of ApiResponse (AuthzSubject)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<AuthzSubject>> GetAuthorizationSubjectAsyncWithHttpInfo (string subjectId, bool? includeDuplicates = null);
+        System.Threading.Tasks.Task<ApiResponse<AuthzSubject>> GetAuthorizationSubjectAsyncWithHttpInfo (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null);
 
         /// <summary>
         /// Returns a listing of roles and permissions for the currently authenticated user.
@@ -3893,9 +4175,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>Task of AuthzSubject</returns>
         
-        System.Threading.Tasks.Task<AuthzSubject> GetAuthorizationSubjectsMeAsync (bool? includeDuplicates = null);
+        System.Threading.Tasks.Task<AuthzSubject> GetAuthorizationSubjectsMeAsync (bool? includeDuplicates = null, bool? includeFullRoles = null);
 
         /// <summary>
         /// Returns a listing of roles and permissions for the currently authenticated user.
@@ -3905,9 +4188,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>Task of ApiResponse (AuthzSubject)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<AuthzSubject>> GetAuthorizationSubjectsMeAsyncWithHttpInfo (bool? includeDuplicates = null);
+        System.Threading.Tasks.Task<ApiResponse<AuthzSubject>> GetAuthorizationSubjectsMeAsyncWithHttpInfo (bool? includeDuplicates = null, bool? includeFullRoles = null);
 
         /// <summary>
         /// Fetch field config for an entity type
@@ -4656,6 +4940,32 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<TrustorEntityListing>> GetUserTrustorsAsyncWithHttpInfo (string userId, int? pageSize = null, int? pageNumber = null);
 
         /// <summary>
+        /// Get a verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="userId">User ID</param>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <returns>Task of Verifier</returns>
+        
+        System.Threading.Tasks.Task<Verifier> GetUserVerifierAsync (string userId, string verifierId);
+
+        /// <summary>
+        /// Get a verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="userId">User ID</param>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <returns>Task of ApiResponse (Verifier)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Verifier>> GetUserVerifierAsyncWithHttpInfo (string userId, string verifierId);
+
+        /// <summary>
         /// Get a list of verifiers
         /// </summary>
         /// <remarks>
@@ -5086,6 +5396,56 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<UserMe>> GetUsersMeAsyncWithHttpInfo (List<string> expand = null, string integrationPresenceSource = null, List<string> userCustomAttributeSchemaIds = null);
 
         /// <summary>
+        /// List the organizations that have authorized/trusted the current user.
+        /// </summary>
+        /// <remarks>
+        /// This request is not valid when using the Client Credentials OAuth grant.
+        /// GetUsersMeTrustors is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 25)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <returns>Task of TrustorEntityListing</returns>
+        
+        System.Threading.Tasks.Task<TrustorEntityListing> GetUsersMeTrustorsAsync (int? pageSize = null, int? pageNumber = null);
+
+        /// <summary>
+        /// List the organizations that have authorized/trusted the current user.
+        /// </summary>
+        /// <remarks>
+        /// This request is not valid when using the Client Credentials OAuth grant.
+        /// GetUsersMeTrustors is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 25)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <returns>Task of ApiResponse (TrustorEntityListing)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<TrustorEntityListing>> GetUsersMeTrustorsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null);
+
+        /// <summary>
+        /// Get a list of my verifiers
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of VerifierEntityListing</returns>
+        
+        System.Threading.Tasks.Task<VerifierEntityListing> GetUsersMeVerifiersAsync ();
+
+        /// <summary>
+        /// Get a list of my verifiers
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of ApiResponse (VerifierEntityListing)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<VerifierEntityListing>> GetUsersMeVerifiersAsyncWithHttpInfo ();
+
+        /// <summary>
         /// Get list of available users, paged by cursor token, No division filtering available so directory:user:view permission for all divisions is required
         /// </summary>
         /// <remarks>
@@ -5175,7 +5535,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// Update user
         /// </summary>
         /// <remarks>
-        /// 
+        /// Updating some fields, like a user's extension, requires the telephony:extension:assign permission for the relevant division. Without it, the request will return 403 Forbidden.
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId">User ID</param>
@@ -5188,7 +5548,7 @@ namespace PureCloudPlatform.Client.V2.Api
         /// Update user
         /// </summary>
         /// <remarks>
-        /// 
+        /// Updating some fields, like a user's extension, requires the telephony:extension:assign permission for the relevant division. Without it, the request will return 403 Forbidden.
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId">User ID</param>
@@ -5724,6 +6084,32 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<Object>> PostAuthorizationSubjectDivisionRoleAsyncWithHttpInfo (string subjectId, string divisionId, string roleId, string subjectType = null);
 
         /// <summary>
+        /// Gets all divisions for a particular user in an org.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="subjectId">Subject ID (user or group)</param>
+        /// <param name="body">DivisionPermissionQuery</param>
+        /// <returns>Task of DomainUserDivisionsResultListing</returns>
+        
+        System.Threading.Tasks.Task<DomainUserDivisionsResultListing> PostAuthorizationSubjectDivisionsQueryAsync (string subjectId, List<string> body);
+
+        /// <summary>
+        /// Gets all divisions for a particular user in an org.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="subjectId">Subject ID (user or group)</param>
+        /// <param name="body">DivisionPermissionQuery</param>
+        /// <returns>Task of ApiResponse (DomainUserDivisionsResultListing)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<DomainUserDivisionsResultListing>> PostAuthorizationSubjectDivisionsQueryAsyncWithHttpInfo (string subjectId, List<string> body);
+
+        /// <summary>
         /// Create mapping between external identifier and user. Limit 100 per entity.
         /// </summary>
         /// <remarks>
@@ -5948,6 +6334,102 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse</returns>
         
         System.Threading.Tasks.Task<ApiResponse<Object>> PostUsersMePasswordAsyncWithHttpInfo (ChangeMyPasswordRequest body);
+
+        /// <summary>
+        /// Add a new TOTP verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Verifier</param>
+        /// <returns>Task of CreateVerifierResponse</returns>
+        
+        System.Threading.Tasks.Task<CreateVerifierResponse> PostUsersMeVerifiersTotpAsync (CreateVerifierRequest body);
+
+        /// <summary>
+        /// Add a new TOTP verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Verifier</param>
+        /// <returns>Task of ApiResponse (CreateVerifierResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<CreateVerifierResponse>> PostUsersMeVerifiersTotpAsyncWithHttpInfo (CreateVerifierRequest body);
+
+        /// <summary>
+        /// Validate a TOTP verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="body">Verifier Validate</param>
+        /// <returns>Task of void</returns>
+        
+        System.Threading.Tasks.Task PostUsersMeVerifiersTotpVerifierIdAsync (string verifierId, ValidateVerifierRequest body);
+
+        /// <summary>
+        /// Validate a TOTP verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="body">Verifier Validate</param>
+        /// <returns>Task of ApiResponse</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Object>> PostUsersMeVerifiersTotpVerifierIdAsyncWithHttpInfo (string verifierId, ValidateVerifierRequest body);
+
+        /// <summary>
+        /// Finish WebAuthn verifier registration
+        /// </summary>
+        /// <remarks>
+        /// Completes registration of a new WebAuthn authenticator by submitting the credential creation response produced by navigator.credentials.create().
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">WebAuthn registration result</param>
+        /// <returns>Task of Verifier</returns>
+        
+        System.Threading.Tasks.Task<Verifier> PostUsersMeVerifiersWebauthnRegisterAsync (FinishWebAuthnRegistrationRequest body);
+
+        /// <summary>
+        /// Finish WebAuthn verifier registration
+        /// </summary>
+        /// <remarks>
+        /// Completes registration of a new WebAuthn authenticator by submitting the credential creation response produced by navigator.credentials.create().
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">WebAuthn registration result</param>
+        /// <returns>Task of ApiResponse (Verifier)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Verifier>> PostUsersMeVerifiersWebauthnRegisterAsyncWithHttpInfo (FinishWebAuthnRegistrationRequest body);
+
+        /// <summary>
+        /// Begin WebAuthn verifier registration
+        /// </summary>
+        /// <remarks>
+        /// Returns the public key credential creation options the client passes to navigator.credentials.create() to start registering a new WebAuthn authenticator.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of BeginWebAuthnRegistrationResponse</returns>
+        
+        System.Threading.Tasks.Task<BeginWebAuthnRegistrationResponse> PostUsersMeVerifiersWebauthnRegisterOptionsAsync ();
+
+        /// <summary>
+        /// Begin WebAuthn verifier registration
+        /// </summary>
+        /// <remarks>
+        /// Returns the public key credential creation options the client passes to navigator.credentials.create() to start registering a new WebAuthn authenticator.
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of ApiResponse (BeginWebAuthnRegistrationResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<BeginWebAuthnRegistrationResponse>> PostUsersMeVerifiersWebauthnRegisterOptionsAsyncWithHttpInfo ();
 
         /// <summary>
         /// Search users
@@ -6466,6 +6948,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (DataSchema)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<DataSchema>> PutUsersCustomattributesSchemaAsyncWithHttpInfo (string schemaId, DataSchema body);
+
+        /// <summary>
+        /// Update a verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="body">Verifier Update</param>
+        /// <returns>Task of Verifier</returns>
+        
+        System.Threading.Tasks.Task<Verifier> PutUsersMeVerifierAsync (string verifierId, UpdateVerifierRequest body);
+
+        /// <summary>
+        /// Update a verifier
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="body">Verifier Update</param>
+        /// <returns>Task of ApiResponse (Verifier)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Verifier>> PutUsersMeVerifierAsyncWithHttpInfo (string verifierId, UpdateVerifierRequest body);
 
         /// <summary>
         /// Set self associated station
@@ -9722,6 +10230,217 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Delete a verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="replacementDefaultVerifierId">The ID of an enabled verifier to make the default after deleting the current default (optional)</param>
+        /// <returns>DeleteVerifierResponse</returns>
+        
+        public DeleteVerifierResponse DeleteUsersMeVerifier (string verifierId, string replacementDefaultVerifierId = null)
+        {
+             ApiResponse<DeleteVerifierResponse> localVarResponse = DeleteUsersMeVerifierWithHttpInfo(verifierId, replacementDefaultVerifierId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete a verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="replacementDefaultVerifierId">The ID of an enabled verifier to make the default after deleting the current default (optional)</param>
+        /// <returns>ApiResponse of DeleteVerifierResponse</returns>
+        
+        public ApiResponse< DeleteVerifierResponse > DeleteUsersMeVerifierWithHttpInfo (string verifierId, string replacementDefaultVerifierId = null)
+        { 
+            // verify the required parameter 'verifierId' is set
+            if (verifierId == null)
+                throw new ApiException(400, "Missing required parameter 'verifierId' when calling UsersApi->DeleteUsersMeVerifier");
+
+            var localVarPath = "/api/v2/users/me/verifiers/{verifierId}";
+            var localVarHttpMethod = "Delete";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (verifierId != null) localVarPathParams.Add("verifierId", this.Configuration.ApiClient.ParameterToString(verifierId));
+
+            // Query params
+            if (replacementDefaultVerifierId != null) localVarQueryParams.Add(new Tuple<string, string>("replacementDefaultVerifierId", this.Configuration.ApiClient.ParameterToString(replacementDefaultVerifierId)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteUsersMeVerifier: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteUsersMeVerifier: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteUsersMeVerifier: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<DeleteVerifierResponse>(localVarStatusCode,
+                localVarHeaders,
+                (DeleteVerifierResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(DeleteVerifierResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Delete a verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="replacementDefaultVerifierId">The ID of an enabled verifier to make the default after deleting the current default (optional)</param>
+        /// <returns>Task of DeleteVerifierResponse</returns>
+        
+        public async System.Threading.Tasks.Task<DeleteVerifierResponse> DeleteUsersMeVerifierAsync (string verifierId, string replacementDefaultVerifierId = null)
+        {
+             ApiResponse<DeleteVerifierResponse> localVarResponse = await DeleteUsersMeVerifierAsyncWithHttpInfo(verifierId, replacementDefaultVerifierId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Delete a verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="replacementDefaultVerifierId">The ID of an enabled verifier to make the default after deleting the current default (optional)</param>
+        /// <returns>Task of ApiResponse (DeleteVerifierResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<DeleteVerifierResponse>> DeleteUsersMeVerifierAsyncWithHttpInfo (string verifierId, string replacementDefaultVerifierId = null)
+        { 
+            // verify the required parameter 'verifierId' is set
+            if (verifierId == null)
+                throw new ApiException(400, "Missing required parameter 'verifierId' when calling UsersApi->DeleteUsersMeVerifier");
+            
+
+            var localVarPath = "/api/v2/users/me/verifiers/{verifierId}";
+            var localVarHttpMethod = "Delete";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (verifierId != null) localVarPathParams.Add("verifierId", this.Configuration.ApiClient.ParameterToString(verifierId));
+
+            // Query params
+            if (replacementDefaultVerifierId != null) localVarQueryParams.Add(new Tuple<string, string>("replacementDefaultVerifierId", this.Configuration.ApiClient.ParameterToString(replacementDefaultVerifierId)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteUsersMeVerifier: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteUsersMeVerifier: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteUsersMeVerifier: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<DeleteVerifierResponse>(localVarStatusCode,
+                localVarHeaders,
+                (DeleteVerifierResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(DeleteVerifierResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Clear self associated station 
         /// 
         /// </summary>
@@ -11606,11 +12325,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subjectId">Subject ID (user or group)</param>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>AuthzSubject</returns>
         
-        public AuthzSubject GetAuthorizationSubject (string subjectId, bool? includeDuplicates = null)
+        public AuthzSubject GetAuthorizationSubject (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null)
         {
-             ApiResponse<AuthzSubject> localVarResponse = GetAuthorizationSubjectWithHttpInfo(subjectId, includeDuplicates);
+             ApiResponse<AuthzSubject> localVarResponse = GetAuthorizationSubjectWithHttpInfo(subjectId, includeDuplicates, includeFullRoles);
              return localVarResponse.Data;
         }
 
@@ -11621,9 +12341,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subjectId">Subject ID (user or group)</param>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>ApiResponse of AuthzSubject</returns>
         
-        public ApiResponse< AuthzSubject > GetAuthorizationSubjectWithHttpInfo (string subjectId, bool? includeDuplicates = null)
+        public ApiResponse< AuthzSubject > GetAuthorizationSubjectWithHttpInfo (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null)
         { 
             // verify the required parameter 'subjectId' is set
             if (subjectId == null)
@@ -11664,6 +12385,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
             // Query params
             if (includeDuplicates != null) localVarQueryParams.Add(new Tuple<string, string>("includeDuplicates", this.Configuration.ApiClient.ParameterToString(includeDuplicates)));
+            if (includeFullRoles != null) localVarQueryParams.Add(new Tuple<string, string>("includeFullRoles", this.Configuration.ApiClient.ParameterToString(includeFullRoles)));
 
             // Header params
 
@@ -11710,11 +12432,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subjectId">Subject ID (user or group)</param>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>Task of AuthzSubject</returns>
         
-        public async System.Threading.Tasks.Task<AuthzSubject> GetAuthorizationSubjectAsync (string subjectId, bool? includeDuplicates = null)
+        public async System.Threading.Tasks.Task<AuthzSubject> GetAuthorizationSubjectAsync (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null)
         {
-             ApiResponse<AuthzSubject> localVarResponse = await GetAuthorizationSubjectAsyncWithHttpInfo(subjectId, includeDuplicates);
+             ApiResponse<AuthzSubject> localVarResponse = await GetAuthorizationSubjectAsyncWithHttpInfo(subjectId, includeDuplicates, includeFullRoles);
              return localVarResponse.Data;
 
         }
@@ -11726,9 +12449,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subjectId">Subject ID (user or group)</param>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>Task of ApiResponse (AuthzSubject)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<AuthzSubject>> GetAuthorizationSubjectAsyncWithHttpInfo (string subjectId, bool? includeDuplicates = null)
+        public async System.Threading.Tasks.Task<ApiResponse<AuthzSubject>> GetAuthorizationSubjectAsyncWithHttpInfo (string subjectId, bool? includeDuplicates = null, bool? includeFullRoles = null)
         { 
             // verify the required parameter 'subjectId' is set
             if (subjectId == null)
@@ -11770,6 +12494,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
             // Query params
             if (includeDuplicates != null) localVarQueryParams.Add(new Tuple<string, string>("includeDuplicates", this.Configuration.ApiClient.ParameterToString(includeDuplicates)));
+            if (includeFullRoles != null) localVarQueryParams.Add(new Tuple<string, string>("includeFullRoles", this.Configuration.ApiClient.ParameterToString(includeFullRoles)));
 
             // Header params
 
@@ -11816,11 +12541,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>AuthzSubject</returns>
         
-        public AuthzSubject GetAuthorizationSubjectsMe (bool? includeDuplicates = null)
+        public AuthzSubject GetAuthorizationSubjectsMe (bool? includeDuplicates = null, bool? includeFullRoles = null)
         {
-             ApiResponse<AuthzSubject> localVarResponse = GetAuthorizationSubjectsMeWithHttpInfo(includeDuplicates);
+             ApiResponse<AuthzSubject> localVarResponse = GetAuthorizationSubjectsMeWithHttpInfo(includeDuplicates, includeFullRoles);
              return localVarResponse.Data;
         }
 
@@ -11830,9 +12556,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>ApiResponse of AuthzSubject</returns>
         
-        public ApiResponse< AuthzSubject > GetAuthorizationSubjectsMeWithHttpInfo (bool? includeDuplicates = null)
+        public ApiResponse< AuthzSubject > GetAuthorizationSubjectsMeWithHttpInfo (bool? includeDuplicates = null, bool? includeFullRoles = null)
         { 
 
             var localVarPath = "/api/v2/authorization/subjects/me";
@@ -11869,6 +12596,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
             // Query params
             if (includeDuplicates != null) localVarQueryParams.Add(new Tuple<string, string>("includeDuplicates", this.Configuration.ApiClient.ParameterToString(includeDuplicates)));
+            if (includeFullRoles != null) localVarQueryParams.Add(new Tuple<string, string>("includeFullRoles", this.Configuration.ApiClient.ParameterToString(includeFullRoles)));
 
             // Header params
 
@@ -11914,11 +12642,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>Task of AuthzSubject</returns>
         
-        public async System.Threading.Tasks.Task<AuthzSubject> GetAuthorizationSubjectsMeAsync (bool? includeDuplicates = null)
+        public async System.Threading.Tasks.Task<AuthzSubject> GetAuthorizationSubjectsMeAsync (bool? includeDuplicates = null, bool? includeFullRoles = null)
         {
-             ApiResponse<AuthzSubject> localVarResponse = await GetAuthorizationSubjectsMeAsyncWithHttpInfo(includeDuplicates);
+             ApiResponse<AuthzSubject> localVarResponse = await GetAuthorizationSubjectsMeAsyncWithHttpInfo(includeDuplicates, includeFullRoles);
              return localVarResponse.Data;
 
         }
@@ -11929,9 +12658,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="includeDuplicates">Include multiple entries with the same role and division but different subjects (optional, default to false)</param>
+        /// <param name="includeFullRoles">Include full role data with permission policies for each grant (optional, default to true)</param>
         /// <returns>Task of ApiResponse (AuthzSubject)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<AuthzSubject>> GetAuthorizationSubjectsMeAsyncWithHttpInfo (bool? includeDuplicates = null)
+        public async System.Threading.Tasks.Task<ApiResponse<AuthzSubject>> GetAuthorizationSubjectsMeAsyncWithHttpInfo (bool? includeDuplicates = null, bool? includeFullRoles = null)
         { 
 
             var localVarPath = "/api/v2/authorization/subjects/me";
@@ -11968,6 +12698,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
             // Query params
             if (includeDuplicates != null) localVarQueryParams.Add(new Tuple<string, string>("includeDuplicates", this.Configuration.ApiClient.ParameterToString(includeDuplicates)));
+            if (includeFullRoles != null) localVarQueryParams.Add(new Tuple<string, string>("includeFullRoles", this.Configuration.ApiClient.ParameterToString(includeFullRoles)));
 
             // Header params
 
@@ -17985,6 +18716,224 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Get a verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="userId">User ID</param>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <returns>Verifier</returns>
+        
+        public Verifier GetUserVerifier (string userId, string verifierId)
+        {
+             ApiResponse<Verifier> localVarResponse = GetUserVerifierWithHttpInfo(userId, verifierId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get a verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="userId">User ID</param>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <returns>ApiResponse of Verifier</returns>
+        
+        public ApiResponse< Verifier > GetUserVerifierWithHttpInfo (string userId, string verifierId)
+        { 
+            // verify the required parameter 'userId' is set
+            if (userId == null)
+                throw new ApiException(400, "Missing required parameter 'userId' when calling UsersApi->GetUserVerifier");
+            // verify the required parameter 'verifierId' is set
+            if (verifierId == null)
+                throw new ApiException(400, "Missing required parameter 'verifierId' when calling UsersApi->GetUserVerifier");
+
+            var localVarPath = "/api/v2/users/{userId}/verifiers/{verifierId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (userId != null) localVarPathParams.Add("userId", this.Configuration.ApiClient.ParameterToString(userId));
+            if (verifierId != null) localVarPathParams.Add("verifierId", this.Configuration.ApiClient.ParameterToString(verifierId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetUserVerifier: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetUserVerifier: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetUserVerifier: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Verifier>(localVarStatusCode,
+                localVarHeaders,
+                (Verifier) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Verifier)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get a verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="userId">User ID</param>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <returns>Task of Verifier</returns>
+        
+        public async System.Threading.Tasks.Task<Verifier> GetUserVerifierAsync (string userId, string verifierId)
+        {
+             ApiResponse<Verifier> localVarResponse = await GetUserVerifierAsyncWithHttpInfo(userId, verifierId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get a verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="userId">User ID</param>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <returns>Task of ApiResponse (Verifier)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Verifier>> GetUserVerifierAsyncWithHttpInfo (string userId, string verifierId)
+        { 
+            // verify the required parameter 'userId' is set
+            if (userId == null)
+                throw new ApiException(400, "Missing required parameter 'userId' when calling UsersApi->GetUserVerifier");
+            
+            // verify the required parameter 'verifierId' is set
+            if (verifierId == null)
+                throw new ApiException(400, "Missing required parameter 'verifierId' when calling UsersApi->GetUserVerifier");
+            
+
+            var localVarPath = "/api/v2/users/{userId}/verifiers/{verifierId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (userId != null) localVarPathParams.Add("userId", this.Configuration.ApiClient.ParameterToString(userId));
+            if (verifierId != null) localVarPathParams.Add("verifierId", this.Configuration.ApiClient.ParameterToString(verifierId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetUserVerifier: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetUserVerifier: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetUserVerifier: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Verifier>(localVarStatusCode,
+                localVarHeaders,
+                (Verifier) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Verifier)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Get a list of verifiers 
         /// 
         /// </summary>
@@ -21235,6 +22184,406 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// List the organizations that have authorized/trusted the current user. 
+        /// This request is not valid when using the Client Credentials OAuth grant.
+        /// GetUsersMeTrustors is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 25)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <returns>TrustorEntityListing</returns>
+        
+        public TrustorEntityListing GetUsersMeTrustors (int? pageSize = null, int? pageNumber = null)
+        {
+             ApiResponse<TrustorEntityListing> localVarResponse = GetUsersMeTrustorsWithHttpInfo(pageSize, pageNumber);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the organizations that have authorized/trusted the current user. 
+        /// This request is not valid when using the Client Credentials OAuth grant.
+        /// GetUsersMeTrustors is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 25)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <returns>ApiResponse of TrustorEntityListing</returns>
+        
+        public ApiResponse< TrustorEntityListing > GetUsersMeTrustorsWithHttpInfo (int? pageSize = null, int? pageNumber = null)
+        { 
+
+            var localVarPath = "/api/v2/users/me/trustors";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
+            if (pageNumber != null) localVarQueryParams.Add(new Tuple<string, string>("pageNumber", this.Configuration.ApiClient.ParameterToString(pageNumber)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetUsersMeTrustors: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetUsersMeTrustors: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetUsersMeTrustors: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<TrustorEntityListing>(localVarStatusCode,
+                localVarHeaders,
+                (TrustorEntityListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(TrustorEntityListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// List the organizations that have authorized/trusted the current user. 
+        /// This request is not valid when using the Client Credentials OAuth grant.
+        /// GetUsersMeTrustors is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 25)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <returns>Task of TrustorEntityListing</returns>
+        
+        public async System.Threading.Tasks.Task<TrustorEntityListing> GetUsersMeTrustorsAsync (int? pageSize = null, int? pageNumber = null)
+        {
+             ApiResponse<TrustorEntityListing> localVarResponse = await GetUsersMeTrustorsAsyncWithHttpInfo(pageSize, pageNumber);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// List the organizations that have authorized/trusted the current user. 
+        /// This request is not valid when using the Client Credentials OAuth grant.
+        /// GetUsersMeTrustors is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 25)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <returns>Task of ApiResponse (TrustorEntityListing)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<TrustorEntityListing>> GetUsersMeTrustorsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null)
+        { 
+
+            var localVarPath = "/api/v2/users/me/trustors";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
+            if (pageNumber != null) localVarQueryParams.Add(new Tuple<string, string>("pageNumber", this.Configuration.ApiClient.ParameterToString(pageNumber)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetUsersMeTrustors: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetUsersMeTrustors: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetUsersMeTrustors: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<TrustorEntityListing>(localVarStatusCode,
+                localVarHeaders,
+                (TrustorEntityListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(TrustorEntityListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Get a list of my verifiers 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>VerifierEntityListing</returns>
+        
+        public VerifierEntityListing GetUsersMeVerifiers ()
+        {
+             ApiResponse<VerifierEntityListing> localVarResponse = GetUsersMeVerifiersWithHttpInfo();
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get a list of my verifiers 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of VerifierEntityListing</returns>
+        
+        public ApiResponse< VerifierEntityListing > GetUsersMeVerifiersWithHttpInfo ()
+        { 
+
+            var localVarPath = "/api/v2/users/me/verifiers";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetUsersMeVerifiers: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetUsersMeVerifiers: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetUsersMeVerifiers: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<VerifierEntityListing>(localVarStatusCode,
+                localVarHeaders,
+                (VerifierEntityListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(VerifierEntityListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get a list of my verifiers 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of VerifierEntityListing</returns>
+        
+        public async System.Threading.Tasks.Task<VerifierEntityListing> GetUsersMeVerifiersAsync ()
+        {
+             ApiResponse<VerifierEntityListing> localVarResponse = await GetUsersMeVerifiersAsyncWithHttpInfo();
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get a list of my verifiers 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of ApiResponse (VerifierEntityListing)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<VerifierEntityListing>> GetUsersMeVerifiersAsyncWithHttpInfo ()
+        { 
+
+            var localVarPath = "/api/v2/users/me/verifiers";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetUsersMeVerifiers: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetUsersMeVerifiers: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetUsersMeVerifiers: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<VerifierEntityListing>(localVarStatusCode,
+                localVarHeaders,
+                (VerifierEntityListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(VerifierEntityListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Get list of available users, paged by cursor token, No division filtering available so directory:user:view permission for all divisions is required 
         /// 
         /// </summary>
@@ -21879,7 +23228,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
         /// <summary>
         /// Update user 
-        /// 
+        /// Updating some fields, like a user's extension, requires the telephony:extension:assign permission for the relevant division. Without it, the request will return 403 Forbidden.
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId">User ID</param>
@@ -21894,7 +23243,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
         /// <summary>
         /// Update user 
-        /// 
+        /// Updating some fields, like a user's extension, requires the telephony:extension:assign permission for the relevant division. Without it, the request will return 403 Forbidden.
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId">User ID</param>
@@ -21991,7 +23340,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
         /// <summary>
         /// Update user 
-        /// 
+        /// Updating some fields, like a user's extension, requires the telephony:extension:assign permission for the relevant division. Without it, the request will return 403 Forbidden.
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId">User ID</param>
@@ -22007,7 +23356,7 @@ namespace PureCloudPlatform.Client.V2.Api
 
         /// <summary>
         /// Update user 
-        /// 
+        /// Updating some fields, like a user's extension, requires the telephony:extension:assign permission for the relevant division. Without it, the request will return 403 Forbidden.
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="userId">User ID</param>
@@ -26645,6 +27994,234 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Gets all divisions for a particular user in an org. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="subjectId">Subject ID (user or group)</param>
+        /// <param name="body">DivisionPermissionQuery</param>
+        /// <returns>DomainUserDivisionsResultListing</returns>
+        
+        public DomainUserDivisionsResultListing PostAuthorizationSubjectDivisionsQuery (string subjectId, List<string> body)
+        {
+             ApiResponse<DomainUserDivisionsResultListing> localVarResponse = PostAuthorizationSubjectDivisionsQueryWithHttpInfo(subjectId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Gets all divisions for a particular user in an org. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="subjectId">Subject ID (user or group)</param>
+        /// <param name="body">DivisionPermissionQuery</param>
+        /// <returns>ApiResponse of DomainUserDivisionsResultListing</returns>
+        
+        public ApiResponse< DomainUserDivisionsResultListing > PostAuthorizationSubjectDivisionsQueryWithHttpInfo (string subjectId, List<string> body)
+        { 
+            // verify the required parameter 'subjectId' is set
+            if (subjectId == null)
+                throw new ApiException(400, "Missing required parameter 'subjectId' when calling UsersApi->PostAuthorizationSubjectDivisionsQuery");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling UsersApi->PostAuthorizationSubjectDivisionsQuery");
+
+            var localVarPath = "/api/v2/authorization/subjects/{subjectId}/divisions/query";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (subjectId != null) localVarPathParams.Add("subjectId", this.Configuration.ApiClient.ParameterToString(subjectId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostAuthorizationSubjectDivisionsQuery: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostAuthorizationSubjectDivisionsQuery: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostAuthorizationSubjectDivisionsQuery: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<DomainUserDivisionsResultListing>(localVarStatusCode,
+                localVarHeaders,
+                (DomainUserDivisionsResultListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(DomainUserDivisionsResultListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Gets all divisions for a particular user in an org. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="subjectId">Subject ID (user or group)</param>
+        /// <param name="body">DivisionPermissionQuery</param>
+        /// <returns>Task of DomainUserDivisionsResultListing</returns>
+        
+        public async System.Threading.Tasks.Task<DomainUserDivisionsResultListing> PostAuthorizationSubjectDivisionsQueryAsync (string subjectId, List<string> body)
+        {
+             ApiResponse<DomainUserDivisionsResultListing> localVarResponse = await PostAuthorizationSubjectDivisionsQueryAsyncWithHttpInfo(subjectId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Gets all divisions for a particular user in an org. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="subjectId">Subject ID (user or group)</param>
+        /// <param name="body">DivisionPermissionQuery</param>
+        /// <returns>Task of ApiResponse (DomainUserDivisionsResultListing)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<DomainUserDivisionsResultListing>> PostAuthorizationSubjectDivisionsQueryAsyncWithHttpInfo (string subjectId, List<string> body)
+        { 
+            // verify the required parameter 'subjectId' is set
+            if (subjectId == null)
+                throw new ApiException(400, "Missing required parameter 'subjectId' when calling UsersApi->PostAuthorizationSubjectDivisionsQuery");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling UsersApi->PostAuthorizationSubjectDivisionsQuery");
+            
+
+            var localVarPath = "/api/v2/authorization/subjects/{subjectId}/divisions/query";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (subjectId != null) localVarPathParams.Add("subjectId", this.Configuration.ApiClient.ParameterToString(subjectId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostAuthorizationSubjectDivisionsQuery: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostAuthorizationSubjectDivisionsQuery: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostAuthorizationSubjectDivisionsQuery: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<DomainUserDivisionsResultListing>(localVarStatusCode,
+                localVarHeaders,
+                (DomainUserDivisionsResultListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(DomainUserDivisionsResultListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Create mapping between external identifier and user. Limit 100 per entity. 
         /// Authority Name and External key are case sensitive.
         /// </summary>
@@ -28615,6 +30192,854 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<Object>(localVarStatusCode,
                 localVarHeaders,
                 null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Add a new TOTP verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Verifier</param>
+        /// <returns>CreateVerifierResponse</returns>
+        
+        public CreateVerifierResponse PostUsersMeVerifiersTotp (CreateVerifierRequest body)
+        {
+             ApiResponse<CreateVerifierResponse> localVarResponse = PostUsersMeVerifiersTotpWithHttpInfo(body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Add a new TOTP verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Verifier</param>
+        /// <returns>ApiResponse of CreateVerifierResponse</returns>
+        
+        public ApiResponse< CreateVerifierResponse > PostUsersMeVerifiersTotpWithHttpInfo (CreateVerifierRequest body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling UsersApi->PostUsersMeVerifiersTotp");
+
+            var localVarPath = "/api/v2/users/me/verifiers/totp";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostUsersMeVerifiersTotp: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostUsersMeVerifiersTotp: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostUsersMeVerifiersTotp: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CreateVerifierResponse>(localVarStatusCode,
+                localVarHeaders,
+                (CreateVerifierResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CreateVerifierResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Add a new TOTP verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Verifier</param>
+        /// <returns>Task of CreateVerifierResponse</returns>
+        
+        public async System.Threading.Tasks.Task<CreateVerifierResponse> PostUsersMeVerifiersTotpAsync (CreateVerifierRequest body)
+        {
+             ApiResponse<CreateVerifierResponse> localVarResponse = await PostUsersMeVerifiersTotpAsyncWithHttpInfo(body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Add a new TOTP verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Verifier</param>
+        /// <returns>Task of ApiResponse (CreateVerifierResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<CreateVerifierResponse>> PostUsersMeVerifiersTotpAsyncWithHttpInfo (CreateVerifierRequest body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling UsersApi->PostUsersMeVerifiersTotp");
+            
+
+            var localVarPath = "/api/v2/users/me/verifiers/totp";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostUsersMeVerifiersTotp: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostUsersMeVerifiersTotp: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostUsersMeVerifiersTotp: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CreateVerifierResponse>(localVarStatusCode,
+                localVarHeaders,
+                (CreateVerifierResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CreateVerifierResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Validate a TOTP verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="body">Verifier Validate</param>
+        /// <returns></returns>
+        
+        public void PostUsersMeVerifiersTotpVerifierId (string verifierId, ValidateVerifierRequest body)
+        {
+             PostUsersMeVerifiersTotpVerifierIdWithHttpInfo(verifierId, body);
+        }
+
+        /// <summary>
+        /// Validate a TOTP verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="body">Verifier Validate</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        
+        public ApiResponse<Object> PostUsersMeVerifiersTotpVerifierIdWithHttpInfo (string verifierId, ValidateVerifierRequest body)
+        { 
+            // verify the required parameter 'verifierId' is set
+            if (verifierId == null)
+                throw new ApiException(400, "Missing required parameter 'verifierId' when calling UsersApi->PostUsersMeVerifiersTotpVerifierId");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling UsersApi->PostUsersMeVerifiersTotpVerifierId");
+
+            var localVarPath = "/api/v2/users/me/verifiers/totp/{verifierId}";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (verifierId != null) localVarPathParams.Add("verifierId", this.Configuration.ApiClient.ParameterToString(verifierId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostUsersMeVerifiersTotpVerifierId: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostUsersMeVerifiersTotpVerifierId: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostUsersMeVerifiersTotpVerifierId: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Validate a TOTP verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="body">Verifier Validate</param>
+        /// <returns>Task of void</returns>
+        
+        public async System.Threading.Tasks.Task PostUsersMeVerifiersTotpVerifierIdAsync (string verifierId, ValidateVerifierRequest body)
+        {
+             await PostUsersMeVerifiersTotpVerifierIdAsyncWithHttpInfo(verifierId, body);
+
+        }
+
+        /// <summary>
+        /// Validate a TOTP verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="body">Verifier Validate</param>
+        /// <returns>Task of ApiResponse</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Object>> PostUsersMeVerifiersTotpVerifierIdAsyncWithHttpInfo (string verifierId, ValidateVerifierRequest body)
+        { 
+            // verify the required parameter 'verifierId' is set
+            if (verifierId == null)
+                throw new ApiException(400, "Missing required parameter 'verifierId' when calling UsersApi->PostUsersMeVerifiersTotpVerifierId");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling UsersApi->PostUsersMeVerifiersTotpVerifierId");
+            
+
+            var localVarPath = "/api/v2/users/me/verifiers/totp/{verifierId}";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (verifierId != null) localVarPathParams.Add("verifierId", this.Configuration.ApiClient.ParameterToString(verifierId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostUsersMeVerifiersTotpVerifierId: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostUsersMeVerifiersTotpVerifierId: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostUsersMeVerifiersTotpVerifierId: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Finish WebAuthn verifier registration 
+        /// Completes registration of a new WebAuthn authenticator by submitting the credential creation response produced by navigator.credentials.create().
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">WebAuthn registration result</param>
+        /// <returns>Verifier</returns>
+        
+        public Verifier PostUsersMeVerifiersWebauthnRegister (FinishWebAuthnRegistrationRequest body)
+        {
+             ApiResponse<Verifier> localVarResponse = PostUsersMeVerifiersWebauthnRegisterWithHttpInfo(body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Finish WebAuthn verifier registration 
+        /// Completes registration of a new WebAuthn authenticator by submitting the credential creation response produced by navigator.credentials.create().
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">WebAuthn registration result</param>
+        /// <returns>ApiResponse of Verifier</returns>
+        
+        public ApiResponse< Verifier > PostUsersMeVerifiersWebauthnRegisterWithHttpInfo (FinishWebAuthnRegistrationRequest body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling UsersApi->PostUsersMeVerifiersWebauthnRegister");
+
+            var localVarPath = "/api/v2/users/me/verifiers/webauthn/register";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostUsersMeVerifiersWebauthnRegister: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostUsersMeVerifiersWebauthnRegister: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostUsersMeVerifiersWebauthnRegister: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Verifier>(localVarStatusCode,
+                localVarHeaders,
+                (Verifier) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Verifier)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Finish WebAuthn verifier registration 
+        /// Completes registration of a new WebAuthn authenticator by submitting the credential creation response produced by navigator.credentials.create().
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">WebAuthn registration result</param>
+        /// <returns>Task of Verifier</returns>
+        
+        public async System.Threading.Tasks.Task<Verifier> PostUsersMeVerifiersWebauthnRegisterAsync (FinishWebAuthnRegistrationRequest body)
+        {
+             ApiResponse<Verifier> localVarResponse = await PostUsersMeVerifiersWebauthnRegisterAsyncWithHttpInfo(body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Finish WebAuthn verifier registration 
+        /// Completes registration of a new WebAuthn authenticator by submitting the credential creation response produced by navigator.credentials.create().
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">WebAuthn registration result</param>
+        /// <returns>Task of ApiResponse (Verifier)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Verifier>> PostUsersMeVerifiersWebauthnRegisterAsyncWithHttpInfo (FinishWebAuthnRegistrationRequest body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling UsersApi->PostUsersMeVerifiersWebauthnRegister");
+            
+
+            var localVarPath = "/api/v2/users/me/verifiers/webauthn/register";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostUsersMeVerifiersWebauthnRegister: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostUsersMeVerifiersWebauthnRegister: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostUsersMeVerifiersWebauthnRegister: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Verifier>(localVarStatusCode,
+                localVarHeaders,
+                (Verifier) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Verifier)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Begin WebAuthn verifier registration 
+        /// Returns the public key credential creation options the client passes to navigator.credentials.create() to start registering a new WebAuthn authenticator.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>BeginWebAuthnRegistrationResponse</returns>
+        
+        public BeginWebAuthnRegistrationResponse PostUsersMeVerifiersWebauthnRegisterOptions ()
+        {
+             ApiResponse<BeginWebAuthnRegistrationResponse> localVarResponse = PostUsersMeVerifiersWebauthnRegisterOptionsWithHttpInfo();
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Begin WebAuthn verifier registration 
+        /// Returns the public key credential creation options the client passes to navigator.credentials.create() to start registering a new WebAuthn authenticator.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of BeginWebAuthnRegistrationResponse</returns>
+        
+        public ApiResponse< BeginWebAuthnRegistrationResponse > PostUsersMeVerifiersWebauthnRegisterOptionsWithHttpInfo ()
+        { 
+
+            var localVarPath = "/api/v2/users/me/verifiers/webauthn/register/options";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostUsersMeVerifiersWebauthnRegisterOptions: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostUsersMeVerifiersWebauthnRegisterOptions: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostUsersMeVerifiersWebauthnRegisterOptions: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<BeginWebAuthnRegistrationResponse>(localVarStatusCode,
+                localVarHeaders,
+                (BeginWebAuthnRegistrationResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(BeginWebAuthnRegistrationResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Begin WebAuthn verifier registration 
+        /// Returns the public key credential creation options the client passes to navigator.credentials.create() to start registering a new WebAuthn authenticator.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of BeginWebAuthnRegistrationResponse</returns>
+        
+        public async System.Threading.Tasks.Task<BeginWebAuthnRegistrationResponse> PostUsersMeVerifiersWebauthnRegisterOptionsAsync ()
+        {
+             ApiResponse<BeginWebAuthnRegistrationResponse> localVarResponse = await PostUsersMeVerifiersWebauthnRegisterOptionsAsyncWithHttpInfo();
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Begin WebAuthn verifier registration 
+        /// Returns the public key credential creation options the client passes to navigator.credentials.create() to start registering a new WebAuthn authenticator.
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of ApiResponse (BeginWebAuthnRegistrationResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<BeginWebAuthnRegistrationResponse>> PostUsersMeVerifiersWebauthnRegisterOptionsAsyncWithHttpInfo ()
+        { 
+
+            var localVarPath = "/api/v2/users/me/verifiers/webauthn/register/options";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostUsersMeVerifiersWebauthnRegisterOptions: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostUsersMeVerifiersWebauthnRegisterOptions: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostUsersMeVerifiersWebauthnRegisterOptions: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<BeginWebAuthnRegistrationResponse>(localVarStatusCode,
+                localVarHeaders,
+                (BeginWebAuthnRegistrationResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(BeginWebAuthnRegistrationResponse)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -33120,6 +35545,234 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<DataSchema>(localVarStatusCode,
                 localVarHeaders,
                 (DataSchema) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(DataSchema)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Update a verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="body">Verifier Update</param>
+        /// <returns>Verifier</returns>
+        
+        public Verifier PutUsersMeVerifier (string verifierId, UpdateVerifierRequest body)
+        {
+             ApiResponse<Verifier> localVarResponse = PutUsersMeVerifierWithHttpInfo(verifierId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update a verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="body">Verifier Update</param>
+        /// <returns>ApiResponse of Verifier</returns>
+        
+        public ApiResponse< Verifier > PutUsersMeVerifierWithHttpInfo (string verifierId, UpdateVerifierRequest body)
+        { 
+            // verify the required parameter 'verifierId' is set
+            if (verifierId == null)
+                throw new ApiException(400, "Missing required parameter 'verifierId' when calling UsersApi->PutUsersMeVerifier");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling UsersApi->PutUsersMeVerifier");
+
+            var localVarPath = "/api/v2/users/me/verifiers/{verifierId}";
+            var localVarHttpMethod = "Put";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (verifierId != null) localVarPathParams.Add("verifierId", this.Configuration.ApiClient.ParameterToString(verifierId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PutUsersMeVerifier: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PutUsersMeVerifier: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PutUsersMeVerifier: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Verifier>(localVarStatusCode,
+                localVarHeaders,
+                (Verifier) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Verifier)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Update a verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="body">Verifier Update</param>
+        /// <returns>Task of Verifier</returns>
+        
+        public async System.Threading.Tasks.Task<Verifier> PutUsersMeVerifierAsync (string verifierId, UpdateVerifierRequest body)
+        {
+             ApiResponse<Verifier> localVarResponse = await PutUsersMeVerifierAsyncWithHttpInfo(verifierId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Update a verifier 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="verifierId">Verifier ID</param>
+        /// <param name="body">Verifier Update</param>
+        /// <returns>Task of ApiResponse (Verifier)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Verifier>> PutUsersMeVerifierAsyncWithHttpInfo (string verifierId, UpdateVerifierRequest body)
+        { 
+            // verify the required parameter 'verifierId' is set
+            if (verifierId == null)
+                throw new ApiException(400, "Missing required parameter 'verifierId' when calling UsersApi->PutUsersMeVerifier");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling UsersApi->PutUsersMeVerifier");
+            
+
+            var localVarPath = "/api/v2/users/me/verifiers/{verifierId}";
+            var localVarHttpMethod = "Put";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (verifierId != null) localVarPathParams.Add("verifierId", this.Configuration.ApiClient.ParameterToString(verifierId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PutUsersMeVerifier: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PutUsersMeVerifier: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PutUsersMeVerifier: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Verifier>(localVarStatusCode,
+                localVarHeaders,
+                (Verifier) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Verifier)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }

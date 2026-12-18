@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -226,7 +227,25 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Stop for "Stop"
             /// </summary>
             [EnumMember(Value = "Stop")]
-            Stop
+            Stop,
+            
+            /// <summary>
+            /// Enum Videoconsentgranted for "VideoConsentGranted"
+            /// </summary>
+            [EnumMember(Value = "VideoConsentGranted")]
+            Videoconsentgranted,
+            
+            /// <summary>
+            /// Enum Videoconsentdenied for "VideoConsentDenied"
+            /// </summary>
+            [EnumMember(Value = "VideoConsentDenied")]
+            Videoconsentdenied,
+            
+            /// <summary>
+            /// Enum Videoconsentnotcollected for "VideoConsentNotCollected"
+            /// </summary>
+            [EnumMember(Value = "VideoConsentNotCollected")]
+            Videoconsentnotcollected
         }
         /// <summary>
         /// Type of the entity that was impacted.

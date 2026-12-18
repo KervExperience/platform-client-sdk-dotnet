@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -511,6 +512,48 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "AgenticAskForIntentAction")]
             Agenticaskforintentaction,
+            
+            /// <summary>
+            /// Enum Agenticanythingelseaction for "AgenticAnythingElseAction"
+            /// </summary>
+            [EnumMember(Value = "AgenticAnythingElseAction")]
+            Agenticanythingelseaction,
+            
+            /// <summary>
+            /// Enum Createconversationattributeaction for "CreateConversationAttributeAction"
+            /// </summary>
+            [EnumMember(Value = "CreateConversationAttributeAction")]
+            Createconversationattributeaction,
+            
+            /// <summary>
+            /// Enum Getconversationattributeaction for "GetConversationAttributeAction"
+            /// </summary>
+            [EnumMember(Value = "GetConversationAttributeAction")]
+            Getconversationattributeaction,
+            
+            /// <summary>
+            /// Enum Getconversationattributesaction for "GetConversationAttributesAction"
+            /// </summary>
+            [EnumMember(Value = "GetConversationAttributesAction")]
+            Getconversationattributesaction,
+            
+            /// <summary>
+            /// Enum Updateconversationattributeaction for "UpdateConversationAttributeAction"
+            /// </summary>
+            [EnumMember(Value = "UpdateConversationAttributeAction")]
+            Updateconversationattributeaction,
+            
+            /// <summary>
+            /// Enum Finddivisionaction for "FindDivisionAction"
+            /// </summary>
+            [EnumMember(Value = "FindDivisionAction")]
+            Finddivisionaction,
+            
+            /// <summary>
+            /// Enum Finddivisionsaction for "FindDivisionsAction"
+            /// </summary>
+            [EnumMember(Value = "FindDivisionsAction")]
+            Finddivisionsaction,
             
             /// <summary>
             /// Enum Unknown for "Unknown"

@@ -677,8 +677,6 @@ void (empty response body)
 
 Delete a custom Key Performance Indicator.
 
-DeleteRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * routing:keyPerformanceIndicator:delete
@@ -3364,7 +3362,7 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **messengerType** | **string**| Messenger Type | [optional] <br />**Values**: sms, facebook, twitter, whatsapp, open, instagram, apple |
+| **messengerType** | **string**| Messenger Type | [optional] <br />**Values**: sms, facebook, twitter, whatsapp, open, instagram, apple, linkedin |
 | **name** | **string**| Recipient Name | [optional]  |
 | **pageSize** | **int?**| Page size | [optional] [default to 25] |
 | **pageNumber** | **int?**| Page number | [optional] [default to 1] |
@@ -3644,8 +3642,6 @@ namespace Example
 
 Retrieve a single Key Performance Indicator.
 
-GetRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * routing:keyPerformanceIndicator:view
@@ -3705,7 +3701,7 @@ namespace Example
 
 ## GetRoutingPredictorsKeyperformanceindicators
 
-> [**List&lt;KeyPerformanceIndicator&gt;**](KeyPerformanceIndicator) GetRoutingPredictorsKeyperformanceindicators (string kpiGroup = null, List<string> expand = null)
+> [**KeyPerformanceIndicatorEntityListing**](KeyPerformanceIndicatorEntityListing) GetRoutingPredictorsKeyperformanceindicators (string kpiGroup = null, List<string> expand = null)
 
 
 Get a list of Key Performance Indicators
@@ -3742,7 +3738,7 @@ namespace Example
             try
             { 
                 // Get a list of Key Performance Indicators
-                List<KeyPerformanceIndicator> result = apiInstance.GetRoutingPredictorsKeyperformanceindicators(kpiGroup, expand);
+                KeyPerformanceIndicatorEntityListing result = apiInstance.GetRoutingPredictorsKeyperformanceindicators(kpiGroup, expand);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -3764,7 +3760,7 @@ namespace Example
 
 ### Return type
 
-[**List<KeyPerformanceIndicator>**](KeyPerformanceIndicator)
+[**KeyPerformanceIndicatorEntityListing**](KeyPerformanceIndicatorEntityListing)
 
 
 ## GetRoutingPredictorsKeyperformanceindicatortypes
@@ -3773,8 +3769,6 @@ namespace Example
 
 
 Get a list of Key Performance Indicators Types available.
-
-GetRoutingPredictorsKeyperformanceindicatortypes is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ANY permissions: 
 
@@ -3828,7 +3822,7 @@ This endpoint does require any parameters.
 
 ## GetRoutingQueue
 
-> [**Queue**](Queue) GetRoutingQueue (string queueId, List<string> expand = null)
+> [**Queue**](Queue) GetRoutingQueue (string queueId, List<string> expand = null, bool? forceMemberRecount = null)
 
 
 Get details about this queue.
@@ -3861,11 +3855,12 @@ namespace Example
             var apiInstance = new RoutingApi();
             var queueId = queueId_example;  // string | Queue ID
             var expand = new List<string>(); // List<string> | Which fields, if any, to expand (optional) 
+            var forceMemberRecount = true;  // bool? | Force a recount of queue membership. This is an expensive, opt-in operation intended for repairing out-of-sync membership counters. (optional)  (default to false)
 
             try
             { 
                 // Get details about this queue.
-                Queue result = apiInstance.GetRoutingQueue(queueId, expand);
+                Queue result = apiInstance.GetRoutingQueue(queueId, expand, forceMemberRecount);
                 Debug.WriteLine(result);
             }
             catch (Exception e)
@@ -3883,7 +3878,8 @@ namespace Example
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **queueId** | **string**| Queue ID |  |
-| **expand** | [**List<string>**](string)| Which fields, if any, to expand | [optional] <br />**Values**: identityresolution |
+| **expand** | [**List<string>**](string)| Which fields, if any, to expand | [optional] <br />**Values**: identityresolution, outboundblendingstatus |
+| **forceMemberRecount** | **bool?**| Force a recount of queue membership. This is an expensive, opt-in operation intended for repairing out-of-sync membership counters. | [optional] [default to false] |
 
 ### Return type
 
@@ -7302,8 +7298,6 @@ namespace Example
 
 Update a custom Key Performance Indicator.
 
-PatchRoutingPredictorsKeyperformanceindicator is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ANY permissions: 
 
 * routing:keyPerformanceIndicator:edit
@@ -8223,7 +8217,7 @@ namespace Example
 
 Assign multiple routing skills to a user
 
-Requires ANY permissions: 
+Requires ALL permissions: 
 
 * routing:skill:assign
 
@@ -8477,6 +8471,8 @@ namespace Example
 
 
 Create a benefit assessment job.
+
+Queues with Benefit Assessment results less than 7 days old are skipped. If every queue in the requested divisions has recent results, the request is rejected.
 
 Requires ANY permissions: 
 
@@ -9296,8 +9292,6 @@ namespace Example
 
 
 Create a custom Key Performance Indicator.
-
-PostRoutingPredictorsKeyperformanceindicators is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ANY permissions: 
 
@@ -11400,7 +11394,7 @@ namespace Example
 
 Assign multiple routing skills to a user, replacing any current assignments
 
-Requires ANY permissions: 
+Requires ALL permissions: 
 
 * routing:skill:assign
 
@@ -11457,4 +11451,4 @@ namespace Example
 [**UserSkillEntityListing**](UserSkillEntityListing)
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

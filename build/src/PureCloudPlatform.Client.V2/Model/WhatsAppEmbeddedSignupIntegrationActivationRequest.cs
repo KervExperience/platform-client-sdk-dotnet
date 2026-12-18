@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -27,10 +28,12 @@ namespace PureCloudPlatform.Client.V2.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="WhatsAppEmbeddedSignupIntegrationActivationRequest" /> class.
         /// </summary>
-        /// <param name="PhoneNumber">Phone number to associate with the WhatsApp integration (required).</param>
+        /// <param name="Name">The WhatsApp integration name. Required for Embedded Signup v4 activation; not used in v2..</param>
+        /// <param name="PhoneNumber">E.164 phone number to associate with the WhatsApp integration. Not required for embedded signup v4 or later..</param>
         /// <param name="Pin">Specify the two-step verification PIN for that phone number (required).</param>
-        public WhatsAppEmbeddedSignupIntegrationActivationRequest(string PhoneNumber = null, string Pin = null)
+        public WhatsAppEmbeddedSignupIntegrationActivationRequest(string Name = null, string PhoneNumber = null, string Pin = null)
         {
+            this.Name = Name;
             this.PhoneNumber = PhoneNumber;
             this.Pin = Pin;
             
@@ -48,18 +51,18 @@ namespace PureCloudPlatform.Client.V2.Model
 
 
         /// <summary>
-        /// WhatsApp Integration name
+        /// The WhatsApp integration name. Required for Embedded Signup v4 activation; not used in v2.
         /// </summary>
-        /// <value>WhatsApp Integration name</value>
+        /// <value>The WhatsApp integration name. Required for Embedded Signup v4 activation; not used in v2.</value>
         [DataMember(Name="name", EmitDefaultValue=false)]
-        public string Name { get; private set; }
+        public string Name { get; set; }
 
 
 
         /// <summary>
-        /// Phone number to associate with the WhatsApp integration
+        /// E.164 phone number to associate with the WhatsApp integration. Not required for embedded signup v4 or later.
         /// </summary>
-        /// <value>Phone number to associate with the WhatsApp integration</value>
+        /// <value>E.164 phone number to associate with the WhatsApp integration. Not required for embedded signup v4 or later.</value>
         [DataMember(Name="phoneNumber", EmitDefaultValue=false)]
         public string PhoneNumber { get; set; }
 

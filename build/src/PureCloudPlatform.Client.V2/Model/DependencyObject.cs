@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -91,6 +92,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "BRIDGEACTION")]
             Bridgeaction,
+            
+            /// <summary>
+            /// Enum Businessprocessflow for "BUSINESSPROCESSFLOW"
+            /// </summary>
+            [EnumMember(Value = "BUSINESSPROCESSFLOW")]
+            Businessprocessflow,
             
             /// <summary>
             /// Enum Commonmoduleflow for "COMMONMODULEFLOW"
@@ -217,6 +224,18 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "EMERGENCYGROUP")]
             Emergencygroup,
+            
+            /// <summary>
+            /// Enum Externalmcpserverintegration for "EXTERNALMCPSERVERINTEGRATION"
+            /// </summary>
+            [EnumMember(Value = "EXTERNALMCPSERVERINTEGRATION")]
+            Externalmcpserverintegration,
+            
+            /// <summary>
+            /// Enum Externalmcptool for "EXTERNALMCPTOOL"
+            /// </summary>
+            [EnumMember(Value = "EXTERNALMCPTOOL")]
+            Externalmcptool,
             
             /// <summary>
             /// Enum File for "FILE"
@@ -469,6 +488,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "SURVEYFORM")]
             Surveyform,
+            
+            /// <summary>
+            /// Enum Surveyformcontext for "SURVEYFORMCONTEXT"
+            /// </summary>
+            [EnumMember(Value = "SURVEYFORMCONTEXT")]
+            Surveyformcontext,
             
             /// <summary>
             /// Enum Surveyinviteflow for "SURVEYINVITEFLOW"

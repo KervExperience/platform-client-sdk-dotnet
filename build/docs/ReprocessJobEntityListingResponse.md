@@ -2,6 +2,7 @@
 
 ## ININ.PureCloudApi.Model.ReprocessJobEntityListingResponse
 
+
 ## Properties
 
 |Name | Type | Description | Notes|
@@ -12,12 +13,12 @@
 | **Total** | **long?** |  | [optional] |
 | **QueueTotal** | **int?** | The total number of queued jobs. | |
 | **FirstUri** | **string** |  | [optional] |
+| **SelfUri** | **string** |  | [optional] |
 | **NextUri** | **string** |  | [optional] |
 | **PreviousUri** | **string** |  | [optional] |
 | **LastUri** | **string** |  | [optional] |
-| **SelfUri** | **string** |  | [optional] |
 | **PageCount** | **int?** |  | [optional] |
 
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

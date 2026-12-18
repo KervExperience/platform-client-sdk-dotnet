@@ -16,6 +16,30 @@ namespace PureCloudPlatform.Client.V2.Api
         #region Synchronous Operations
 
         /// <summary>
+        /// Deletes a caller id group.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <returns></returns>
+        
+        void DeleteTelephonyCalleridgroup (string callerIdGroupId);
+
+        /// <summary>
+        /// Deletes a caller id group.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        
+        ApiResponse<Object> DeleteTelephonyCalleridgroupWithHttpInfo (string callerIdGroupId);
+
+        /// <summary>
         /// Delete a link
         /// </summary>
         /// <remarks>
@@ -84,6 +108,84 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of SelfAgentGreeting</returns>
         
         ApiResponse<SelfAgentGreeting> GetTelephonyAgentsGreetingsMeWithHttpInfo ();
+
+        /// <summary>
+        /// Gets a caller id group.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <returns>CallerIdGroup</returns>
+        
+        CallerIdGroup GetTelephonyCalleridgroup (string callerIdGroupId);
+
+        /// <summary>
+        /// Gets a caller id group.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <returns>ApiResponse of CallerIdGroup</returns>
+        
+        ApiResponse<CallerIdGroup> GetTelephonyCalleridgroupWithHttpInfo (string callerIdGroupId);
+
+        /// <summary>
+        /// Lists caller id groups.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 100)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <param name="divisionId">List of divisionIds on which to filter. (optional)</param>
+        /// <returns>CallerIdGroupEntityListing</returns>
+        
+        CallerIdGroupEntityListing GetTelephonyCalleridgroups (int? pageSize = null, int? pageNumber = null, List<string> divisionId = null);
+
+        /// <summary>
+        /// Lists caller id groups.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 100)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <param name="divisionId">List of divisionIds on which to filter. (optional)</param>
+        /// <returns>ApiResponse of CallerIdGroupEntityListing</returns>
+        
+        ApiResponse<CallerIdGroupEntityListing> GetTelephonyCalleridgroupsWithHttpInfo (int? pageSize = null, int? pageNumber = null, List<string> divisionId = null);
+
+        /// <summary>
+        /// Gets current user&#39;s effective list of caller ids.
+        /// </summary>
+        /// <remarks>
+        /// Caller IDs are aggregated from all assigned caller ID groups, DIDs, and extensions, as well as all directory groups the user is a member of that have the 'includeGroupNumberInUserCallerIdLists' property set to true
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 100)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <returns>OwnedCallerIdPagedEntityListing</returns>
+        
+        OwnedCallerIdPagedEntityListing GetTelephonyCalleridgroupsEffectiveMe (int? pageSize = null, int? pageNumber = null);
+
+        /// <summary>
+        /// Gets current user&#39;s effective list of caller ids.
+        /// </summary>
+        /// <remarks>
+        /// Caller IDs are aggregated from all assigned caller ID groups, DIDs, and extensions, as well as all directory groups the user is a member of that have the 'includeGroupNumberInUserCallerIdLists' property set to true
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 100)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <returns>ApiResponse of OwnedCallerIdPagedEntityListing</returns>
+        
+        ApiResponse<OwnedCallerIdPagedEntityListing> GetTelephonyCalleridgroupsEffectiveMeWithHttpInfo (int? pageSize = null, int? pageNumber = null);
 
         /// <summary>
         /// Get the concurrent call metrics for a given organization.
@@ -210,6 +312,62 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of List&lt;RegionResponse&gt;</returns>
         
         ApiResponse<List<RegionResponse>> GetTelephonyOrganizationLinkRegionsWithHttpInfo ();
+
+        /// <summary>
+        /// Get prefixes
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="type">Filter by prefix type</param>
+        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
+        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="prefix">Filter by phone number prefix (optional)</param>
+        /// <returns>PrefixListing</returns>
+        
+        PrefixListing GetTelephonyPrefixes (string type, string before = null, string after = null, string pageSize = null, string prefix = null);
+
+        /// <summary>
+        /// Get prefixes
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="type">Filter by prefix type</param>
+        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
+        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="prefix">Filter by phone number prefix (optional)</param>
+        /// <returns>ApiResponse of PrefixListing</returns>
+        
+        ApiResponse<PrefixListing> GetTelephonyPrefixesWithHttpInfo (string type, string before = null, string after = null, string pageSize = null, string prefix = null);
+
+        /// <summary>
+        /// Simulate call to test fraud prefix functionality
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="number">Phone number to simulate</param>
+        /// <returns>CallSimulationResult</returns>
+        
+        CallSimulationResult GetTelephonyPrefixesSimulateCall (string number);
+
+        /// <summary>
+        /// Simulate call to test fraud prefix functionality
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="number">Phone number to simulate</param>
+        /// <returns>ApiResponse of CallSimulationResult</returns>
+        
+        ApiResponse<CallSimulationResult> GetTelephonyPrefixesSimulateCallWithHttpInfo (string number);
 
         /// <summary>
         /// Get the global telephony configuration.
@@ -368,6 +526,56 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<Object> PatchTelephonyOrganizationLinkApproveRequestingOrganizationIdWithHttpInfo (string requestingOrganizationId, OrganizationLinkApprovalRequest body);
 
         /// <summary>
+        /// Creates a caller id group.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Caller ID Group</param>
+        /// <returns>CallerIdGroup</returns>
+        
+        CallerIdGroup PostTelephonyCalleridgroups (CallerIdGroup body);
+
+        /// <summary>
+        /// Creates a caller id group.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Caller ID Group</param>
+        /// <returns>ApiResponse of CallerIdGroup</returns>
+        
+        ApiResponse<CallerIdGroup> PostTelephonyCalleridgroupsWithHttpInfo (CallerIdGroup body);
+
+        /// <summary>
+        /// Searches caller id groups.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Search request options</param>
+        /// <param name="divisionId">List of divisionIds on which to filter. (optional)</param>
+        /// <returns>CallerIdGroupsSearchResponse</returns>
+        
+        CallerIdGroupsSearchResponse PostTelephonyCalleridgroupsSearch (CallerIdGroupSearchRequest body, List<string> divisionId = null);
+
+        /// <summary>
+        /// Searches caller id groups.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Search request options</param>
+        /// <param name="divisionId">List of divisionIds on which to filter. (optional)</param>
+        /// <returns>ApiResponse of CallerIdGroupsSearchResponse</returns>
+        
+        ApiResponse<CallerIdGroupsSearchResponse> PostTelephonyCalleridgroupsSearchWithHttpInfo (CallerIdGroupSearchRequest body, List<string> divisionId = null);
+
+        /// <summary>
         /// Update the routing of numbers for one or multiple organizations
         /// </summary>
         /// <remarks>
@@ -464,6 +672,30 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<OrganizationLink> PostTelephonyOrganizationLinkWithHttpInfo (CreateOrganizationLink body);
 
         /// <summary>
+        /// Bulk save prefixes
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Bulk save request with list of prefixes</param>
+        /// <returns>BulkPrefixesResponse</returns>
+        
+        BulkPrefixesResponse PostTelephonyPrefixesBulk (BulkPrefixesRequest body);
+
+        /// <summary>
+        /// Bulk save prefixes
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Bulk save request with list of prefixes</param>
+        /// <returns>ApiResponse of BulkPrefixesResponse</returns>
+        
+        ApiResponse<BulkPrefixesResponse> PostTelephonyPrefixesBulkWithHttpInfo (BulkPrefixesRequest body);
+
+        /// <summary>
         /// Request a download of a pcap file to S3
         /// </summary>
         /// <remarks>
@@ -538,6 +770,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<SelfAgentGreeting> PutTelephonyAgentsGreetingsMeWithHttpInfo (SelfAgentGreeting body);
 
         /// <summary>
+        /// Updates a caller id group.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <param name="body">Caller ID Group</param>
+        /// <returns>CallerIdGroup</returns>
+        
+        CallerIdGroup PutTelephonyCalleridgroup (string callerIdGroupId, CallerIdGroup body);
+
+        /// <summary>
+        /// Updates a caller id group.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <param name="body">Caller ID Group</param>
+        /// <returns>ApiResponse of CallerIdGroup</returns>
+        
+        ApiResponse<CallerIdGroup> PutTelephonyCalleridgroupWithHttpInfo (string callerIdGroupId, CallerIdGroup body);
+
+        /// <summary>
         /// Update the global telephony configuration.
         /// </summary>
         /// <remarks>
@@ -564,6 +822,30 @@ namespace PureCloudPlatform.Client.V2.Api
         #endregion Synchronous Operations
 
         #region Asynchronous Operations
+
+        /// <summary>
+        /// Deletes a caller id group.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <returns>Task of void</returns>
+        
+        System.Threading.Tasks.Task DeleteTelephonyCalleridgroupAsync (string callerIdGroupId);
+
+        /// <summary>
+        /// Deletes a caller id group.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <returns>Task of ApiResponse</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteTelephonyCalleridgroupAsyncWithHttpInfo (string callerIdGroupId);
 
         /// <summary>
         /// Delete a link
@@ -634,6 +916,84 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (SelfAgentGreeting)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<SelfAgentGreeting>> GetTelephonyAgentsGreetingsMeAsyncWithHttpInfo ();
+
+        /// <summary>
+        /// Gets a caller id group.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <returns>Task of CallerIdGroup</returns>
+        
+        System.Threading.Tasks.Task<CallerIdGroup> GetTelephonyCalleridgroupAsync (string callerIdGroupId);
+
+        /// <summary>
+        /// Gets a caller id group.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <returns>Task of ApiResponse (CallerIdGroup)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<CallerIdGroup>> GetTelephonyCalleridgroupAsyncWithHttpInfo (string callerIdGroupId);
+
+        /// <summary>
+        /// Lists caller id groups.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 100)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <param name="divisionId">List of divisionIds on which to filter. (optional)</param>
+        /// <returns>Task of CallerIdGroupEntityListing</returns>
+        
+        System.Threading.Tasks.Task<CallerIdGroupEntityListing> GetTelephonyCalleridgroupsAsync (int? pageSize = null, int? pageNumber = null, List<string> divisionId = null);
+
+        /// <summary>
+        /// Lists caller id groups.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 100)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <param name="divisionId">List of divisionIds on which to filter. (optional)</param>
+        /// <returns>Task of ApiResponse (CallerIdGroupEntityListing)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<CallerIdGroupEntityListing>> GetTelephonyCalleridgroupsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, List<string> divisionId = null);
+
+        /// <summary>
+        /// Gets current user&#39;s effective list of caller ids.
+        /// </summary>
+        /// <remarks>
+        /// Caller IDs are aggregated from all assigned caller ID groups, DIDs, and extensions, as well as all directory groups the user is a member of that have the 'includeGroupNumberInUserCallerIdLists' property set to true
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 100)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <returns>Task of OwnedCallerIdPagedEntityListing</returns>
+        
+        System.Threading.Tasks.Task<OwnedCallerIdPagedEntityListing> GetTelephonyCalleridgroupsEffectiveMeAsync (int? pageSize = null, int? pageNumber = null);
+
+        /// <summary>
+        /// Gets current user&#39;s effective list of caller ids.
+        /// </summary>
+        /// <remarks>
+        /// Caller IDs are aggregated from all assigned caller ID groups, DIDs, and extensions, as well as all directory groups the user is a member of that have the 'includeGroupNumberInUserCallerIdLists' property set to true
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 100)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <returns>Task of ApiResponse (OwnedCallerIdPagedEntityListing)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<OwnedCallerIdPagedEntityListing>> GetTelephonyCalleridgroupsEffectiveMeAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null);
 
         /// <summary>
         /// Get the concurrent call metrics for a given organization.
@@ -760,6 +1120,62 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (List&lt;RegionResponse&gt;)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<List<RegionResponse>>> GetTelephonyOrganizationLinkRegionsAsyncWithHttpInfo ();
+
+        /// <summary>
+        /// Get prefixes
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="type">Filter by prefix type</param>
+        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
+        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="prefix">Filter by phone number prefix (optional)</param>
+        /// <returns>Task of PrefixListing</returns>
+        
+        System.Threading.Tasks.Task<PrefixListing> GetTelephonyPrefixesAsync (string type, string before = null, string after = null, string pageSize = null, string prefix = null);
+
+        /// <summary>
+        /// Get prefixes
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="type">Filter by prefix type</param>
+        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
+        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="prefix">Filter by phone number prefix (optional)</param>
+        /// <returns>Task of ApiResponse (PrefixListing)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<PrefixListing>> GetTelephonyPrefixesAsyncWithHttpInfo (string type, string before = null, string after = null, string pageSize = null, string prefix = null);
+
+        /// <summary>
+        /// Simulate call to test fraud prefix functionality
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="number">Phone number to simulate</param>
+        /// <returns>Task of CallSimulationResult</returns>
+        
+        System.Threading.Tasks.Task<CallSimulationResult> GetTelephonyPrefixesSimulateCallAsync (string number);
+
+        /// <summary>
+        /// Simulate call to test fraud prefix functionality
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="number">Phone number to simulate</param>
+        /// <returns>Task of ApiResponse (CallSimulationResult)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<CallSimulationResult>> GetTelephonyPrefixesSimulateCallAsyncWithHttpInfo (string number);
 
         /// <summary>
         /// Get the global telephony configuration.
@@ -918,6 +1334,56 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<Object>> PatchTelephonyOrganizationLinkApproveRequestingOrganizationIdAsyncWithHttpInfo (string requestingOrganizationId, OrganizationLinkApprovalRequest body);
 
         /// <summary>
+        /// Creates a caller id group.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Caller ID Group</param>
+        /// <returns>Task of CallerIdGroup</returns>
+        
+        System.Threading.Tasks.Task<CallerIdGroup> PostTelephonyCalleridgroupsAsync (CallerIdGroup body);
+
+        /// <summary>
+        /// Creates a caller id group.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Caller ID Group</param>
+        /// <returns>Task of ApiResponse (CallerIdGroup)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<CallerIdGroup>> PostTelephonyCalleridgroupsAsyncWithHttpInfo (CallerIdGroup body);
+
+        /// <summary>
+        /// Searches caller id groups.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Search request options</param>
+        /// <param name="divisionId">List of divisionIds on which to filter. (optional)</param>
+        /// <returns>Task of CallerIdGroupsSearchResponse</returns>
+        
+        System.Threading.Tasks.Task<CallerIdGroupsSearchResponse> PostTelephonyCalleridgroupsSearchAsync (CallerIdGroupSearchRequest body, List<string> divisionId = null);
+
+        /// <summary>
+        /// Searches caller id groups.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Search request options</param>
+        /// <param name="divisionId">List of divisionIds on which to filter. (optional)</param>
+        /// <returns>Task of ApiResponse (CallerIdGroupsSearchResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<CallerIdGroupsSearchResponse>> PostTelephonyCalleridgroupsSearchAsyncWithHttpInfo (CallerIdGroupSearchRequest body, List<string> divisionId = null);
+
+        /// <summary>
         /// Update the routing of numbers for one or multiple organizations
         /// </summary>
         /// <remarks>
@@ -1014,6 +1480,30 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<OrganizationLink>> PostTelephonyOrganizationLinkAsyncWithHttpInfo (CreateOrganizationLink body);
 
         /// <summary>
+        /// Bulk save prefixes
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Bulk save request with list of prefixes</param>
+        /// <returns>Task of BulkPrefixesResponse</returns>
+        
+        System.Threading.Tasks.Task<BulkPrefixesResponse> PostTelephonyPrefixesBulkAsync (BulkPrefixesRequest body);
+
+        /// <summary>
+        /// Bulk save prefixes
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Bulk save request with list of prefixes</param>
+        /// <returns>Task of ApiResponse (BulkPrefixesResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<BulkPrefixesResponse>> PostTelephonyPrefixesBulkAsyncWithHttpInfo (BulkPrefixesRequest body);
+
+        /// <summary>
         /// Request a download of a pcap file to S3
         /// </summary>
         /// <remarks>
@@ -1086,6 +1576,32 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (SelfAgentGreeting)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<SelfAgentGreeting>> PutTelephonyAgentsGreetingsMeAsyncWithHttpInfo (SelfAgentGreeting body);
+
+        /// <summary>
+        /// Updates a caller id group.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <param name="body">Caller ID Group</param>
+        /// <returns>Task of CallerIdGroup</returns>
+        
+        System.Threading.Tasks.Task<CallerIdGroup> PutTelephonyCalleridgroupAsync (string callerIdGroupId, CallerIdGroup body);
+
+        /// <summary>
+        /// Updates a caller id group.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <param name="body">Caller ID Group</param>
+        /// <returns>Task of ApiResponse (CallerIdGroup)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<CallerIdGroup>> PutTelephonyCalleridgroupAsyncWithHttpInfo (string callerIdGroupId, CallerIdGroup body);
 
         /// <summary>
         /// Update the global telephony configuration.
@@ -1201,6 +1717,209 @@ namespace PureCloudPlatform.Client.V2.Api
         {
             this.Configuration.AddDefaultHeader(key, value);
         }
+
+
+        /// <summary>
+        /// Deletes a caller id group. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <returns></returns>
+        
+        public void DeleteTelephonyCalleridgroup (string callerIdGroupId)
+        {
+             DeleteTelephonyCalleridgroupWithHttpInfo(callerIdGroupId);
+        }
+
+        /// <summary>
+        /// Deletes a caller id group. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        
+        public ApiResponse<Object> DeleteTelephonyCalleridgroupWithHttpInfo (string callerIdGroupId)
+        { 
+            // verify the required parameter 'callerIdGroupId' is set
+            if (callerIdGroupId == null)
+                throw new ApiException(400, "Missing required parameter 'callerIdGroupId' when calling TelephonyApi->DeleteTelephonyCalleridgroup");
+
+            var localVarPath = "/api/v2/telephony/calleridgroups/{callerIdGroupId}";
+            var localVarHttpMethod = "Delete";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (callerIdGroupId != null) localVarPathParams.Add("callerIdGroupId", this.Configuration.ApiClient.ParameterToString(callerIdGroupId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteTelephonyCalleridgroup: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteTelephonyCalleridgroup: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteTelephonyCalleridgroup: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Deletes a caller id group. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <returns>Task of void</returns>
+        
+        public async System.Threading.Tasks.Task DeleteTelephonyCalleridgroupAsync (string callerIdGroupId)
+        {
+             await DeleteTelephonyCalleridgroupAsyncWithHttpInfo(callerIdGroupId);
+
+        }
+
+        /// <summary>
+        /// Deletes a caller id group. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <returns>Task of ApiResponse</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Object>> DeleteTelephonyCalleridgroupAsyncWithHttpInfo (string callerIdGroupId)
+        { 
+            // verify the required parameter 'callerIdGroupId' is set
+            if (callerIdGroupId == null)
+                throw new ApiException(400, "Missing required parameter 'callerIdGroupId' when calling TelephonyApi->DeleteTelephonyCalleridgroup");
+            
+
+            var localVarPath = "/api/v2/telephony/calleridgroups/{callerIdGroupId}";
+            var localVarHttpMethod = "Delete";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (callerIdGroupId != null) localVarPathParams.Add("callerIdGroupId", this.Configuration.ApiClient.ParameterToString(callerIdGroupId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteTelephonyCalleridgroup: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteTelephonyCalleridgroup: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteTelephonyCalleridgroup: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                null,
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
 
 
         /// <summary>
@@ -1797,6 +2516,625 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<SelfAgentGreeting>(localVarStatusCode,
                 localVarHeaders,
                 (SelfAgentGreeting) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfAgentGreeting)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Gets a caller id group. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <returns>CallerIdGroup</returns>
+        
+        public CallerIdGroup GetTelephonyCalleridgroup (string callerIdGroupId)
+        {
+             ApiResponse<CallerIdGroup> localVarResponse = GetTelephonyCalleridgroupWithHttpInfo(callerIdGroupId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Gets a caller id group. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <returns>ApiResponse of CallerIdGroup</returns>
+        
+        public ApiResponse< CallerIdGroup > GetTelephonyCalleridgroupWithHttpInfo (string callerIdGroupId)
+        { 
+            // verify the required parameter 'callerIdGroupId' is set
+            if (callerIdGroupId == null)
+                throw new ApiException(400, "Missing required parameter 'callerIdGroupId' when calling TelephonyApi->GetTelephonyCalleridgroup");
+
+            var localVarPath = "/api/v2/telephony/calleridgroups/{callerIdGroupId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (callerIdGroupId != null) localVarPathParams.Add("callerIdGroupId", this.Configuration.ApiClient.ParameterToString(callerIdGroupId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyCalleridgroup: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetTelephonyCalleridgroup: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyCalleridgroup: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CallerIdGroup>(localVarStatusCode,
+                localVarHeaders,
+                (CallerIdGroup) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CallerIdGroup)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Gets a caller id group. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <returns>Task of CallerIdGroup</returns>
+        
+        public async System.Threading.Tasks.Task<CallerIdGroup> GetTelephonyCalleridgroupAsync (string callerIdGroupId)
+        {
+             ApiResponse<CallerIdGroup> localVarResponse = await GetTelephonyCalleridgroupAsyncWithHttpInfo(callerIdGroupId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Gets a caller id group. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <returns>Task of ApiResponse (CallerIdGroup)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<CallerIdGroup>> GetTelephonyCalleridgroupAsyncWithHttpInfo (string callerIdGroupId)
+        { 
+            // verify the required parameter 'callerIdGroupId' is set
+            if (callerIdGroupId == null)
+                throw new ApiException(400, "Missing required parameter 'callerIdGroupId' when calling TelephonyApi->GetTelephonyCalleridgroup");
+            
+
+            var localVarPath = "/api/v2/telephony/calleridgroups/{callerIdGroupId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (callerIdGroupId != null) localVarPathParams.Add("callerIdGroupId", this.Configuration.ApiClient.ParameterToString(callerIdGroupId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyCalleridgroup: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetTelephonyCalleridgroup: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyCalleridgroup: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CallerIdGroup>(localVarStatusCode,
+                localVarHeaders,
+                (CallerIdGroup) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CallerIdGroup)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Lists caller id groups. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 100)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <param name="divisionId">List of divisionIds on which to filter. (optional)</param>
+        /// <returns>CallerIdGroupEntityListing</returns>
+        
+        public CallerIdGroupEntityListing GetTelephonyCalleridgroups (int? pageSize = null, int? pageNumber = null, List<string> divisionId = null)
+        {
+             ApiResponse<CallerIdGroupEntityListing> localVarResponse = GetTelephonyCalleridgroupsWithHttpInfo(pageSize, pageNumber, divisionId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Lists caller id groups. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 100)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <param name="divisionId">List of divisionIds on which to filter. (optional)</param>
+        /// <returns>ApiResponse of CallerIdGroupEntityListing</returns>
+        
+        public ApiResponse< CallerIdGroupEntityListing > GetTelephonyCalleridgroupsWithHttpInfo (int? pageSize = null, int? pageNumber = null, List<string> divisionId = null)
+        { 
+
+            var localVarPath = "/api/v2/telephony/calleridgroups";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
+            if (pageNumber != null) localVarQueryParams.Add(new Tuple<string, string>("pageNumber", this.Configuration.ApiClient.ParameterToString(pageNumber)));
+            if (divisionId != null) divisionId.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("divisionId", this.Configuration.ApiClient.ParameterToString(obj))); });
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyCalleridgroups: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetTelephonyCalleridgroups: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyCalleridgroups: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CallerIdGroupEntityListing>(localVarStatusCode,
+                localVarHeaders,
+                (CallerIdGroupEntityListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CallerIdGroupEntityListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Lists caller id groups. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 100)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <param name="divisionId">List of divisionIds on which to filter. (optional)</param>
+        /// <returns>Task of CallerIdGroupEntityListing</returns>
+        
+        public async System.Threading.Tasks.Task<CallerIdGroupEntityListing> GetTelephonyCalleridgroupsAsync (int? pageSize = null, int? pageNumber = null, List<string> divisionId = null)
+        {
+             ApiResponse<CallerIdGroupEntityListing> localVarResponse = await GetTelephonyCalleridgroupsAsyncWithHttpInfo(pageSize, pageNumber, divisionId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Lists caller id groups. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 100)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <param name="divisionId">List of divisionIds on which to filter. (optional)</param>
+        /// <returns>Task of ApiResponse (CallerIdGroupEntityListing)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<CallerIdGroupEntityListing>> GetTelephonyCalleridgroupsAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null, List<string> divisionId = null)
+        { 
+
+            var localVarPath = "/api/v2/telephony/calleridgroups";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
+            if (pageNumber != null) localVarQueryParams.Add(new Tuple<string, string>("pageNumber", this.Configuration.ApiClient.ParameterToString(pageNumber)));
+            if (divisionId != null) divisionId.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("divisionId", this.Configuration.ApiClient.ParameterToString(obj))); });
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyCalleridgroups: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetTelephonyCalleridgroups: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyCalleridgroups: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CallerIdGroupEntityListing>(localVarStatusCode,
+                localVarHeaders,
+                (CallerIdGroupEntityListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CallerIdGroupEntityListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Gets current user&#39;s effective list of caller ids. 
+        /// Caller IDs are aggregated from all assigned caller ID groups, DIDs, and extensions, as well as all directory groups the user is a member of that have the 'includeGroupNumberInUserCallerIdLists' property set to true
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 100)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <returns>OwnedCallerIdPagedEntityListing</returns>
+        
+        public OwnedCallerIdPagedEntityListing GetTelephonyCalleridgroupsEffectiveMe (int? pageSize = null, int? pageNumber = null)
+        {
+             ApiResponse<OwnedCallerIdPagedEntityListing> localVarResponse = GetTelephonyCalleridgroupsEffectiveMeWithHttpInfo(pageSize, pageNumber);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Gets current user&#39;s effective list of caller ids. 
+        /// Caller IDs are aggregated from all assigned caller ID groups, DIDs, and extensions, as well as all directory groups the user is a member of that have the 'includeGroupNumberInUserCallerIdLists' property set to true
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 100)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <returns>ApiResponse of OwnedCallerIdPagedEntityListing</returns>
+        
+        public ApiResponse< OwnedCallerIdPagedEntityListing > GetTelephonyCalleridgroupsEffectiveMeWithHttpInfo (int? pageSize = null, int? pageNumber = null)
+        { 
+
+            var localVarPath = "/api/v2/telephony/calleridgroups/effective/me";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
+            if (pageNumber != null) localVarQueryParams.Add(new Tuple<string, string>("pageNumber", this.Configuration.ApiClient.ParameterToString(pageNumber)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyCalleridgroupsEffectiveMe: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetTelephonyCalleridgroupsEffectiveMe: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyCalleridgroupsEffectiveMe: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<OwnedCallerIdPagedEntityListing>(localVarStatusCode,
+                localVarHeaders,
+                (OwnedCallerIdPagedEntityListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(OwnedCallerIdPagedEntityListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Gets current user&#39;s effective list of caller ids. 
+        /// Caller IDs are aggregated from all assigned caller ID groups, DIDs, and extensions, as well as all directory groups the user is a member of that have the 'includeGroupNumberInUserCallerIdLists' property set to true
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 100)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <returns>Task of OwnedCallerIdPagedEntityListing</returns>
+        
+        public async System.Threading.Tasks.Task<OwnedCallerIdPagedEntityListing> GetTelephonyCalleridgroupsEffectiveMeAsync (int? pageSize = null, int? pageNumber = null)
+        {
+             ApiResponse<OwnedCallerIdPagedEntityListing> localVarResponse = await GetTelephonyCalleridgroupsEffectiveMeAsyncWithHttpInfo(pageSize, pageNumber);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Gets current user&#39;s effective list of caller ids. 
+        /// Caller IDs are aggregated from all assigned caller ID groups, DIDs, and extensions, as well as all directory groups the user is a member of that have the 'includeGroupNumberInUserCallerIdLists' property set to true
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pageSize">Page size (optional, default to 100)</param>
+        /// <param name="pageNumber">Page number (optional, default to 1)</param>
+        /// <returns>Task of ApiResponse (OwnedCallerIdPagedEntityListing)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<OwnedCallerIdPagedEntityListing>> GetTelephonyCalleridgroupsEffectiveMeAsyncWithHttpInfo (int? pageSize = null, int? pageNumber = null)
+        { 
+
+            var localVarPath = "/api/v2/telephony/calleridgroups/effective/me";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
+            if (pageNumber != null) localVarQueryParams.Add(new Tuple<string, string>("pageNumber", this.Configuration.ApiClient.ParameterToString(pageNumber)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyCalleridgroupsEffectiveMe: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetTelephonyCalleridgroupsEffectiveMe: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyCalleridgroupsEffectiveMe: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<OwnedCallerIdPagedEntityListing>(localVarStatusCode,
+                localVarHeaders,
+                (OwnedCallerIdPagedEntityListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(OwnedCallerIdPagedEntityListing)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -2805,6 +4143,440 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<List<RegionResponse>>(localVarStatusCode,
                 localVarHeaders,
                 (List<RegionResponse>) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(List<RegionResponse>)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Get prefixes 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="type">Filter by prefix type</param>
+        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
+        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="prefix">Filter by phone number prefix (optional)</param>
+        /// <returns>PrefixListing</returns>
+        
+        public PrefixListing GetTelephonyPrefixes (string type, string before = null, string after = null, string pageSize = null, string prefix = null)
+        {
+             ApiResponse<PrefixListing> localVarResponse = GetTelephonyPrefixesWithHttpInfo(type, before, after, pageSize, prefix);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get prefixes 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="type">Filter by prefix type</param>
+        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
+        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="prefix">Filter by phone number prefix (optional)</param>
+        /// <returns>ApiResponse of PrefixListing</returns>
+        
+        public ApiResponse< PrefixListing > GetTelephonyPrefixesWithHttpInfo (string type, string before = null, string after = null, string pageSize = null, string prefix = null)
+        { 
+            // verify the required parameter 'type' is set
+            if (type == null)
+                throw new ApiException(400, "Missing required parameter 'type' when calling TelephonyApi->GetTelephonyPrefixes");
+
+            var localVarPath = "/api/v2/telephony/prefixes";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (before != null) localVarQueryParams.Add(new Tuple<string, string>("before", this.Configuration.ApiClient.ParameterToString(before)));
+            if (after != null) localVarQueryParams.Add(new Tuple<string, string>("after", this.Configuration.ApiClient.ParameterToString(after)));
+            if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
+            if (prefix != null) localVarQueryParams.Add(new Tuple<string, string>("prefix", this.Configuration.ApiClient.ParameterToString(prefix)));
+            if (type != null) localVarQueryParams.Add(new Tuple<string, string>("type", this.Configuration.ApiClient.ParameterToString(type)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyPrefixes: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetTelephonyPrefixes: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyPrefixes: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<PrefixListing>(localVarStatusCode,
+                localVarHeaders,
+                (PrefixListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(PrefixListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get prefixes 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="type">Filter by prefix type</param>
+        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
+        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="prefix">Filter by phone number prefix (optional)</param>
+        /// <returns>Task of PrefixListing</returns>
+        
+        public async System.Threading.Tasks.Task<PrefixListing> GetTelephonyPrefixesAsync (string type, string before = null, string after = null, string pageSize = null, string prefix = null)
+        {
+             ApiResponse<PrefixListing> localVarResponse = await GetTelephonyPrefixesAsyncWithHttpInfo(type, before, after, pageSize, prefix);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get prefixes 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="type">Filter by prefix type</param>
+        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
+        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="prefix">Filter by phone number prefix (optional)</param>
+        /// <returns>Task of ApiResponse (PrefixListing)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<PrefixListing>> GetTelephonyPrefixesAsyncWithHttpInfo (string type, string before = null, string after = null, string pageSize = null, string prefix = null)
+        { 
+            // verify the required parameter 'type' is set
+            if (type == null)
+                throw new ApiException(400, "Missing required parameter 'type' when calling TelephonyApi->GetTelephonyPrefixes");
+            
+
+            var localVarPath = "/api/v2/telephony/prefixes";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (before != null) localVarQueryParams.Add(new Tuple<string, string>("before", this.Configuration.ApiClient.ParameterToString(before)));
+            if (after != null) localVarQueryParams.Add(new Tuple<string, string>("after", this.Configuration.ApiClient.ParameterToString(after)));
+            if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
+            if (prefix != null) localVarQueryParams.Add(new Tuple<string, string>("prefix", this.Configuration.ApiClient.ParameterToString(prefix)));
+            if (type != null) localVarQueryParams.Add(new Tuple<string, string>("type", this.Configuration.ApiClient.ParameterToString(type)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyPrefixes: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetTelephonyPrefixes: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyPrefixes: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<PrefixListing>(localVarStatusCode,
+                localVarHeaders,
+                (PrefixListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(PrefixListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Simulate call to test fraud prefix functionality 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="number">Phone number to simulate</param>
+        /// <returns>CallSimulationResult</returns>
+        
+        public CallSimulationResult GetTelephonyPrefixesSimulateCall (string number)
+        {
+             ApiResponse<CallSimulationResult> localVarResponse = GetTelephonyPrefixesSimulateCallWithHttpInfo(number);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Simulate call to test fraud prefix functionality 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="number">Phone number to simulate</param>
+        /// <returns>ApiResponse of CallSimulationResult</returns>
+        
+        public ApiResponse< CallSimulationResult > GetTelephonyPrefixesSimulateCallWithHttpInfo (string number)
+        { 
+            // verify the required parameter 'number' is set
+            if (number == null)
+                throw new ApiException(400, "Missing required parameter 'number' when calling TelephonyApi->GetTelephonyPrefixesSimulateCall");
+
+            var localVarPath = "/api/v2/telephony/prefixes/simulate/call";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (number != null) localVarQueryParams.Add(new Tuple<string, string>("number", this.Configuration.ApiClient.ParameterToString(number)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyPrefixesSimulateCall: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetTelephonyPrefixesSimulateCall: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyPrefixesSimulateCall: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CallSimulationResult>(localVarStatusCode,
+                localVarHeaders,
+                (CallSimulationResult) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CallSimulationResult)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Simulate call to test fraud prefix functionality 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="number">Phone number to simulate</param>
+        /// <returns>Task of CallSimulationResult</returns>
+        
+        public async System.Threading.Tasks.Task<CallSimulationResult> GetTelephonyPrefixesSimulateCallAsync (string number)
+        {
+             ApiResponse<CallSimulationResult> localVarResponse = await GetTelephonyPrefixesSimulateCallAsyncWithHttpInfo(number);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Simulate call to test fraud prefix functionality 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="number">Phone number to simulate</param>
+        /// <returns>Task of ApiResponse (CallSimulationResult)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<CallSimulationResult>> GetTelephonyPrefixesSimulateCallAsyncWithHttpInfo (string number)
+        { 
+            // verify the required parameter 'number' is set
+            if (number == null)
+                throw new ApiException(400, "Missing required parameter 'number' when calling TelephonyApi->GetTelephonyPrefixesSimulateCall");
+            
+
+            var localVarPath = "/api/v2/telephony/prefixes/simulate/call";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (number != null) localVarQueryParams.Add(new Tuple<string, string>("number", this.Configuration.ApiClient.ParameterToString(number)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyPrefixesSimulateCall: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetTelephonyPrefixesSimulateCall: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetTelephonyPrefixesSimulateCall: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CallSimulationResult>(localVarStatusCode,
+                localVarHeaders,
+                (CallSimulationResult) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CallSimulationResult)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -4093,6 +5865,442 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Creates a caller id group. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Caller ID Group</param>
+        /// <returns>CallerIdGroup</returns>
+        
+        public CallerIdGroup PostTelephonyCalleridgroups (CallerIdGroup body)
+        {
+             ApiResponse<CallerIdGroup> localVarResponse = PostTelephonyCalleridgroupsWithHttpInfo(body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Creates a caller id group. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Caller ID Group</param>
+        /// <returns>ApiResponse of CallerIdGroup</returns>
+        
+        public ApiResponse< CallerIdGroup > PostTelephonyCalleridgroupsWithHttpInfo (CallerIdGroup body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling TelephonyApi->PostTelephonyCalleridgroups");
+
+            var localVarPath = "/api/v2/telephony/calleridgroups";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostTelephonyCalleridgroups: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostTelephonyCalleridgroups: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostTelephonyCalleridgroups: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CallerIdGroup>(localVarStatusCode,
+                localVarHeaders,
+                (CallerIdGroup) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CallerIdGroup)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Creates a caller id group. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Caller ID Group</param>
+        /// <returns>Task of CallerIdGroup</returns>
+        
+        public async System.Threading.Tasks.Task<CallerIdGroup> PostTelephonyCalleridgroupsAsync (CallerIdGroup body)
+        {
+             ApiResponse<CallerIdGroup> localVarResponse = await PostTelephonyCalleridgroupsAsyncWithHttpInfo(body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Creates a caller id group. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Caller ID Group</param>
+        /// <returns>Task of ApiResponse (CallerIdGroup)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<CallerIdGroup>> PostTelephonyCalleridgroupsAsyncWithHttpInfo (CallerIdGroup body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling TelephonyApi->PostTelephonyCalleridgroups");
+            
+
+            var localVarPath = "/api/v2/telephony/calleridgroups";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostTelephonyCalleridgroups: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostTelephonyCalleridgroups: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostTelephonyCalleridgroups: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CallerIdGroup>(localVarStatusCode,
+                localVarHeaders,
+                (CallerIdGroup) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CallerIdGroup)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Searches caller id groups. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Search request options</param>
+        /// <param name="divisionId">List of divisionIds on which to filter. (optional)</param>
+        /// <returns>CallerIdGroupsSearchResponse</returns>
+        
+        public CallerIdGroupsSearchResponse PostTelephonyCalleridgroupsSearch (CallerIdGroupSearchRequest body, List<string> divisionId = null)
+        {
+             ApiResponse<CallerIdGroupsSearchResponse> localVarResponse = PostTelephonyCalleridgroupsSearchWithHttpInfo(body, divisionId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Searches caller id groups. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Search request options</param>
+        /// <param name="divisionId">List of divisionIds on which to filter. (optional)</param>
+        /// <returns>ApiResponse of CallerIdGroupsSearchResponse</returns>
+        
+        public ApiResponse< CallerIdGroupsSearchResponse > PostTelephonyCalleridgroupsSearchWithHttpInfo (CallerIdGroupSearchRequest body, List<string> divisionId = null)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling TelephonyApi->PostTelephonyCalleridgroupsSearch");
+
+            var localVarPath = "/api/v2/telephony/calleridgroups/search";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (divisionId != null) divisionId.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("divisionId", this.Configuration.ApiClient.ParameterToString(obj))); });
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostTelephonyCalleridgroupsSearch: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostTelephonyCalleridgroupsSearch: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostTelephonyCalleridgroupsSearch: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CallerIdGroupsSearchResponse>(localVarStatusCode,
+                localVarHeaders,
+                (CallerIdGroupsSearchResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CallerIdGroupsSearchResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Searches caller id groups. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Search request options</param>
+        /// <param name="divisionId">List of divisionIds on which to filter. (optional)</param>
+        /// <returns>Task of CallerIdGroupsSearchResponse</returns>
+        
+        public async System.Threading.Tasks.Task<CallerIdGroupsSearchResponse> PostTelephonyCalleridgroupsSearchAsync (CallerIdGroupSearchRequest body, List<string> divisionId = null)
+        {
+             ApiResponse<CallerIdGroupsSearchResponse> localVarResponse = await PostTelephonyCalleridgroupsSearchAsyncWithHttpInfo(body, divisionId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Searches caller id groups. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Search request options</param>
+        /// <param name="divisionId">List of divisionIds on which to filter. (optional)</param>
+        /// <returns>Task of ApiResponse (CallerIdGroupsSearchResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<CallerIdGroupsSearchResponse>> PostTelephonyCalleridgroupsSearchAsyncWithHttpInfo (CallerIdGroupSearchRequest body, List<string> divisionId = null)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling TelephonyApi->PostTelephonyCalleridgroupsSearch");
+            
+
+            var localVarPath = "/api/v2/telephony/calleridgroups/search";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+            if (divisionId != null) divisionId.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("divisionId", this.Configuration.ApiClient.ParameterToString(obj))); });
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostTelephonyCalleridgroupsSearch: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostTelephonyCalleridgroupsSearch: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostTelephonyCalleridgroupsSearch: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CallerIdGroupsSearchResponse>(localVarStatusCode,
+                localVarHeaders,
+                (CallerIdGroupsSearchResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CallerIdGroupsSearchResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Update the routing of numbers for one or multiple organizations 
         /// 
         /// </summary>
@@ -4947,6 +7155,221 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Bulk save prefixes 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Bulk save request with list of prefixes</param>
+        /// <returns>BulkPrefixesResponse</returns>
+        
+        public BulkPrefixesResponse PostTelephonyPrefixesBulk (BulkPrefixesRequest body)
+        {
+             ApiResponse<BulkPrefixesResponse> localVarResponse = PostTelephonyPrefixesBulkWithHttpInfo(body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Bulk save prefixes 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Bulk save request with list of prefixes</param>
+        /// <returns>ApiResponse of BulkPrefixesResponse</returns>
+        
+        public ApiResponse< BulkPrefixesResponse > PostTelephonyPrefixesBulkWithHttpInfo (BulkPrefixesRequest body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling TelephonyApi->PostTelephonyPrefixesBulk");
+
+            var localVarPath = "/api/v2/telephony/prefixes/bulk";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostTelephonyPrefixesBulk: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostTelephonyPrefixesBulk: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostTelephonyPrefixesBulk: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<BulkPrefixesResponse>(localVarStatusCode,
+                localVarHeaders,
+                (BulkPrefixesResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(BulkPrefixesResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Bulk save prefixes 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Bulk save request with list of prefixes</param>
+        /// <returns>Task of BulkPrefixesResponse</returns>
+        
+        public async System.Threading.Tasks.Task<BulkPrefixesResponse> PostTelephonyPrefixesBulkAsync (BulkPrefixesRequest body)
+        {
+             ApiResponse<BulkPrefixesResponse> localVarResponse = await PostTelephonyPrefixesBulkAsyncWithHttpInfo(body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Bulk save prefixes 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Bulk save request with list of prefixes</param>
+        /// <returns>Task of ApiResponse (BulkPrefixesResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<BulkPrefixesResponse>> PostTelephonyPrefixesBulkAsyncWithHttpInfo (BulkPrefixesRequest body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling TelephonyApi->PostTelephonyPrefixesBulk");
+            
+
+            var localVarPath = "/api/v2/telephony/prefixes/bulk";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostTelephonyPrefixesBulk: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostTelephonyPrefixesBulk: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostTelephonyPrefixesBulk: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<BulkPrefixesResponse>(localVarStatusCode,
+                localVarHeaders,
+                (BulkPrefixesResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(BulkPrefixesResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Request a download of a pcap file to S3 
         /// 
         /// </summary>
@@ -5598,6 +8021,234 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<SelfAgentGreeting>(localVarStatusCode,
                 localVarHeaders,
                 (SelfAgentGreeting) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SelfAgentGreeting)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Updates a caller id group. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <param name="body">Caller ID Group</param>
+        /// <returns>CallerIdGroup</returns>
+        
+        public CallerIdGroup PutTelephonyCalleridgroup (string callerIdGroupId, CallerIdGroup body)
+        {
+             ApiResponse<CallerIdGroup> localVarResponse = PutTelephonyCalleridgroupWithHttpInfo(callerIdGroupId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Updates a caller id group. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <param name="body">Caller ID Group</param>
+        /// <returns>ApiResponse of CallerIdGroup</returns>
+        
+        public ApiResponse< CallerIdGroup > PutTelephonyCalleridgroupWithHttpInfo (string callerIdGroupId, CallerIdGroup body)
+        { 
+            // verify the required parameter 'callerIdGroupId' is set
+            if (callerIdGroupId == null)
+                throw new ApiException(400, "Missing required parameter 'callerIdGroupId' when calling TelephonyApi->PutTelephonyCalleridgroup");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling TelephonyApi->PutTelephonyCalleridgroup");
+
+            var localVarPath = "/api/v2/telephony/calleridgroups/{callerIdGroupId}";
+            var localVarHttpMethod = "Put";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (callerIdGroupId != null) localVarPathParams.Add("callerIdGroupId", this.Configuration.ApiClient.ParameterToString(callerIdGroupId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PutTelephonyCalleridgroup: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PutTelephonyCalleridgroup: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PutTelephonyCalleridgroup: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CallerIdGroup>(localVarStatusCode,
+                localVarHeaders,
+                (CallerIdGroup) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CallerIdGroup)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Updates a caller id group. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <param name="body">Caller ID Group</param>
+        /// <returns>Task of CallerIdGroup</returns>
+        
+        public async System.Threading.Tasks.Task<CallerIdGroup> PutTelephonyCalleridgroupAsync (string callerIdGroupId, CallerIdGroup body)
+        {
+             ApiResponse<CallerIdGroup> localVarResponse = await PutTelephonyCalleridgroupAsyncWithHttpInfo(callerIdGroupId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Updates a caller id group. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="callerIdGroupId">caller id group id</param>
+        /// <param name="body">Caller ID Group</param>
+        /// <returns>Task of ApiResponse (CallerIdGroup)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<CallerIdGroup>> PutTelephonyCalleridgroupAsyncWithHttpInfo (string callerIdGroupId, CallerIdGroup body)
+        { 
+            // verify the required parameter 'callerIdGroupId' is set
+            if (callerIdGroupId == null)
+                throw new ApiException(400, "Missing required parameter 'callerIdGroupId' when calling TelephonyApi->PutTelephonyCalleridgroup");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling TelephonyApi->PutTelephonyCalleridgroup");
+            
+
+            var localVarPath = "/api/v2/telephony/calleridgroups/{callerIdGroupId}";
+            var localVarHttpMethod = "Put";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (callerIdGroupId != null) localVarPathParams.Add("callerIdGroupId", this.Configuration.ApiClient.ParameterToString(callerIdGroupId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PutTelephonyCalleridgroup: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PutTelephonyCalleridgroup: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PutTelephonyCalleridgroup: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CallerIdGroup>(localVarStatusCode,
+                localVarHeaders,
+                (CallerIdGroup) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CallerIdGroup)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }

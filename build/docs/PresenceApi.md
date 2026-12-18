@@ -10,7 +10,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | [**DeletePresenceSource**](#DeletePresenceSource) | **Delete** /api/v2/presence/sources/{sourceId} | Delete a Presence Source |
 | [**DeletePresencedefinition**](#DeletePresencedefinition) | **Delete** /api/v2/presencedefinitions/{presenceId} | Delete a Presence Definition. Apps should migrate to use DELETE /api/v2/presence/definitions/{definitionId} instead |
 | [**GetPresenceDefinition0**](#GetPresenceDefinition0) | **Get** /api/v2/presence/definitions/{definitionId} | Get a Presence Definition |
-| [**GetPresenceDefinitions0**](#GetPresenceDefinitions0) | **Get** /api/v2/presence/definitions | Get a list of Presence Definitions |
+| [**GetPresenceDefinitions0**](#GetPresenceDefinitions0) | **Get** /api/v2/presence/definitions | Get a list of Presence Definitions. View permission enforcement only applies to presence definitions assigned to a division |
 | [**GetPresenceSettings**](#GetPresenceSettings) | **Get** /api/v2/presence/settings | Get the presence settings |
 | [**GetPresenceSource**](#GetPresenceSource) | **Get** /api/v2/presence/sources/{sourceId} | Get a Presence Source |
 | [**GetPresenceSources**](#GetPresenceSources) | **Get** /api/v2/presence/sources | Get a list of Presence Sources |
@@ -293,7 +293,7 @@ namespace Example
 > [**OrganizationPresenceDefinitionEntityListing**](OrganizationPresenceDefinitionEntityListing) GetPresenceDefinitions0 (string deactivated = null, List<string> divisionId = null, string localeCode = null)
 
 
-Get a list of Presence Definitions
+Get a list of Presence Definitions. View permission enforcement only applies to presence definitions assigned to a division
 
 Requires ALL permissions: 
 
@@ -327,7 +327,7 @@ namespace Example
 
             try
             { 
-                // Get a list of Presence Definitions
+                // Get a list of Presence Definitions. View permission enforcement only applies to presence definitions assigned to a division
                 OrganizationPresenceDefinitionEntityListing result = apiInstance.GetPresenceDefinitions0(deactivated, divisionId, localeCode);
                 Debug.WriteLine(result);
             }
@@ -824,7 +824,7 @@ namespace Example
                 "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
 
             var apiInstance = new PresenceApi();
-            var userId = userId_example;  // string | user Id
+            var userId = userId_example;  // string | User ID (UUID)
             var sourceId = sourceId_example;  // string | Presence source ID
 
             try
@@ -847,7 +847,7 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **userId** | **string**| user Id |  |
+| **userId** | **string**| User ID (UUID) |  |
 | **sourceId** | **string**| Presence source ID |  |
 
 ### Return type
@@ -889,7 +889,7 @@ namespace Example
                 "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
 
             var apiInstance = new PresenceApi();
-            var userId = userId_example;  // string | user Id
+            var userId = userId_example;  // string | User ID (UUID)
 
             try
             { 
@@ -911,7 +911,7 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **userId** | **string**| user Id |  |
+| **userId** | **string**| User ID (UUID) |  |
 
 ### Return type
 
@@ -1076,7 +1076,7 @@ namespace Example
                 "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
 
             var apiInstance = new PresenceApi();
-            var userId = userId_example;  // string | user Id
+            var userId = userId_example;  // string | User ID (UUID)
             var sourceId = sourceId_example;  // string | Presence source ID
             var body = new UserPresence(); // UserPresence | User presence
 
@@ -1100,7 +1100,7 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **userId** | **string**| user Id |  |
+| **userId** | **string**| User ID (UUID) |  |
 | **sourceId** | **string**| Presence source ID |  |
 | **body** | [**UserPresence**](UserPresence)| User presence |  |
 
@@ -1143,7 +1143,7 @@ namespace Example
                 "6Zxcb0oASMBI55wQJ6bVmOmO57k8CxXBKgzDKtYXbtk");
 
             var apiInstance = new PresenceApi();
-            var userId = userId_example;  // string | user Id
+            var userId = userId_example;  // string | User ID (UUID)
             var body = new UserPresence(); // UserPresence | User presence
 
             try
@@ -1166,7 +1166,7 @@ namespace Example
 
 |Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **userId** | **string**| user Id |  |
+| **userId** | **string**| User ID (UUID) |  |
 | **body** | [**UserPresence**](UserPresence)| User presence |  |
 
 ### Return type
@@ -1746,4 +1746,4 @@ namespace Example
 [**List<UserPresence>**](UserPresence)
 
 
-_PureCloudPlatform.Client.V2 268.0.0_
+_PureCloudPlatform.Client.V2 278.1.0_

@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -166,6 +167,12 @@ namespace PureCloudPlatform.Client.V2.Model
             Invalidtime,
             
             /// <summary>
+            /// Enum Mealbreakbaselinechanged for "MealBreakBaselineChanged"
+            /// </summary>
+            [EnumMember(Value = "MealBreakBaselineChanged")]
+            Mealbreakbaselinechanged,
+            
+            /// <summary>
             /// Enum Noinvitationsforpublish for "NoInvitationsForPublish"
             /// </summary>
             [EnumMember(Value = "NoInvitationsForPublish")]
@@ -194,6 +201,12 @@ namespace PureCloudPlatform.Client.V2.Model
             /// </summary>
             [EnumMember(Value = "OpportunityNotOpen")]
             Opportunitynotopen,
+            
+            /// <summary>
+            /// Enum Schedulechangerulesblocked for "ScheduleChangeRulesBlocked"
+            /// </summary>
+            [EnumMember(Value = "ScheduleChangeRulesBlocked")]
+            Schedulechangerulesblocked,
             
             /// <summary>
             /// Enum Scheduleconflict for "ScheduleConflict"

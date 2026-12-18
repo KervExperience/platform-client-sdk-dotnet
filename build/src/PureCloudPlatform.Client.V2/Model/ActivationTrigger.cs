@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using PureCloudPlatform.Client.V2.Client;
 
 namespace PureCloudPlatform.Client.V2.Model
@@ -43,7 +44,25 @@ namespace PureCloudPlatform.Client.V2.Model
             /// Enum Conversationstart for "ConversationStart"
             /// </summary>
             [EnumMember(Value = "ConversationStart")]
-            Conversationstart
+            Conversationstart,
+            
+            /// <summary>
+            /// Enum Sentiment for "Sentiment"
+            /// </summary>
+            [EnumMember(Value = "Sentiment")]
+            Sentiment,
+            
+            /// <summary>
+            /// Enum Conversationtransfer for "ConversationTransfer"
+            /// </summary>
+            [EnumMember(Value = "ConversationTransfer")]
+            Conversationtransfer,
+            
+            /// <summary>
+            /// Enum Consultjoin for "ConsultJoin"
+            /// </summary>
+            [EnumMember(Value = "ConsultJoin")]
+            Consultjoin
         }
         /// <summary>
         /// Trigger type that activated this checklist.

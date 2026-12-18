@@ -40,6 +40,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<Object> DeleteCasemanagementCaseWithHttpInfo (string caseId);
 
         /// <summary>
+        /// Delete my Comment.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="commentId">Comment identifier.</param>
+        /// <returns>Object</returns>
+        
+        Object DeleteCasemanagementCaseCommentsMeCommentId (string caseId, string commentId);
+
+        /// <summary>
+        /// Delete my Comment.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="commentId">Comment identifier.</param>
+        /// <returns>ApiResponse of Object</returns>
+        
+        ApiResponse<Object> DeleteCasemanagementCaseCommentsMeCommentIdWithHttpInfo (string caseId, string commentId);
+
+        /// <summary>
         /// Delete a Caseplan.
         /// </summary>
         /// <remarks>
@@ -90,17 +116,30 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<Object> DeleteCasemanagementCaseplanDataschemaWithHttpInfo (string caseplanId, string schemaKeyName);
 
         /// <summary>
-        /// Get a Case.
+        /// Delete a Stageplan from a draft Caseplan.
         /// </summary>
         /// <remarks>
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="caseId">Case identifier.</param>
-        /// <param name="expands">Fields to expand. (optional)</param>
-        /// <returns>Case</returns>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="stageplanId">Stageplan identifier.</param>
+        /// <returns>Object</returns>
         
-        Case GetCasemanagementCase (string caseId, string expands = null);
+        Object DeleteCasemanagementCaseplanStageplan (string caseplanId, string stageplanId);
+
+        /// <summary>
+        /// Delete a Stageplan from a draft Caseplan.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="stageplanId">Stageplan identifier.</param>
+        /// <returns>ApiResponse of Object</returns>
+        
+        ApiResponse<Object> DeleteCasemanagementCaseplanStageplanWithHttpInfo (string caseplanId, string stageplanId);
 
         /// <summary>
         /// Get a Case.
@@ -110,10 +149,23 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="expands">Fields to expand. (optional)</param>
+        /// <param name="expands">Attributes to expand. Comma-separated if more than one. (optional)</param>
+        /// <returns>Case</returns>
+        
+        Case GetCasemanagementCase (string caseId, List<string> expands = null);
+
+        /// <summary>
+        /// Get a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="expands">Attributes to expand. Comma-separated if more than one. (optional)</param>
         /// <returns>ApiResponse of Case</returns>
         
-        ApiResponse<Case> GetCasemanagementCaseWithHttpInfo (string caseId, string expands = null);
+        ApiResponse<Case> GetCasemanagementCaseWithHttpInfo (string caseId, List<string> expands = null);
 
         /// <summary>
         /// Get a Case Association.
@@ -149,12 +201,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>CaseAssociationListing</returns>
         
-        CaseAssociationListing GetCasemanagementCaseAssociations (string caseId, string before = null, string after = null, string pageSize = null);
+        CaseAssociationListing GetCasemanagementCaseAssociations (string caseId, string after = null, int? pageSize = null);
 
         /// <summary>
         /// Get a list of Case associations for the Case.
@@ -164,12 +215,67 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>ApiResponse of CaseAssociationListing</returns>
         
-        ApiResponse<CaseAssociationListing> GetCasemanagementCaseAssociationsWithHttpInfo (string caseId, string before = null, string after = null, string pageSize = null);
+        ApiResponse<CaseAssociationListing> GetCasemanagementCaseAssociationsWithHttpInfo (string caseId, string after = null, int? pageSize = null);
+
+        /// <summary>
+        /// Get a Comment.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="commentId">Comment identifier.</param>
+        /// <returns>Comment</returns>
+        
+        Comment GetCasemanagementCaseComment (string caseId, string commentId);
+
+        /// <summary>
+        /// Get a Comment.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="commentId">Comment identifier.</param>
+        /// <returns>ApiResponse of Comment</returns>
+        
+        ApiResponse<Comment> GetCasemanagementCaseCommentWithHttpInfo (string caseId, string commentId);
+
+        /// <summary>
+        /// Get comments for a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="after">Cursor pointing to the end of the previously returned page of comments. (optional)</param>
+        /// <param name="pageSize">Number of comments to return. Maximum is 100. (optional)</param>
+        /// <param name="sortOrder">Ascending or descending sort order. (optional, default to desc)</param>
+        /// <returns>CommentListing</returns>
+        
+        CommentListing GetCasemanagementCaseComments (string caseId, string after = null, int? pageSize = null, string sortOrder = null);
+
+        /// <summary>
+        /// Get comments for a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="after">Cursor pointing to the end of the previously returned page of comments. (optional)</param>
+        /// <param name="pageSize">Number of comments to return. Maximum is 100. (optional)</param>
+        /// <param name="sortOrder">Ascending or descending sort order. (optional, default to desc)</param>
+        /// <returns>ApiResponse of CommentListing</returns>
+        
+        ApiResponse<CommentListing> GetCasemanagementCaseCommentsWithHttpInfo (string caseId, string after = null, int? pageSize = null, string sortOrder = null);
 
         /// <summary>
         /// Get a Stage.
@@ -234,12 +340,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
         /// <param name="stageId">Stage identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>StepListing</returns>
         
-        StepListing GetCasemanagementCaseStageSteps (string caseId, string stageId, string before = null, string after = null, string pageSize = null);
+        StepListing GetCasemanagementCaseStageSteps (string caseId, string stageId, string after = null, int? pageSize = null);
 
         /// <summary>
         /// Get a list of Steps.
@@ -250,12 +355,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
         /// <param name="stageId">Stage identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>ApiResponse of StepListing</returns>
         
-        ApiResponse<StepListing> GetCasemanagementCaseStageStepsWithHttpInfo (string caseId, string stageId, string before = null, string after = null, string pageSize = null);
+        ApiResponse<StepListing> GetCasemanagementCaseStageStepsWithHttpInfo (string caseId, string stageId, string after = null, int? pageSize = null);
 
         /// <summary>
         /// Get a list of Stages.
@@ -265,12 +369,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>StageListing</returns>
         
-        StageListing GetCasemanagementCaseStages (string caseId, string before = null, string after = null, string pageSize = null);
+        StageListing GetCasemanagementCaseStages (string caseId, string after = null, int? pageSize = null);
 
         /// <summary>
         /// Get a list of Stages.
@@ -280,12 +383,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>ApiResponse of StageListing</returns>
         
-        ApiResponse<StageListing> GetCasemanagementCaseStagesWithHttpInfo (string caseId, string before = null, string after = null, string pageSize = null);
+        ApiResponse<StageListing> GetCasemanagementCaseStagesWithHttpInfo (string caseId, string after = null, int? pageSize = null);
 
         /// <summary>
         /// Get a Terminate Job for a Case.
@@ -487,13 +589,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="caseplanId">Caseplan identifier.</param>
         /// <param name="versionId">Caseplan version identifier.</param>
         /// <param name="stageplanId">Stageplan identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <param name="expands">Fields to expand. (optional)</param>
         /// <returns>StepplanListing</returns>
         
-        StepplanListing GetCasemanagementCaseplanVersionStageplanStepplans (string caseplanId, string versionId, string stageplanId, string before = null, string after = null, string pageSize = null, List<string> expands = null);
+        StepplanListing GetCasemanagementCaseplanVersionStageplanStepplans (string caseplanId, string versionId, string stageplanId, string after = null, int? pageSize = null, List<string> expands = null);
 
         /// <summary>
         /// Get a list of Stepplans.
@@ -505,13 +606,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="caseplanId">Caseplan identifier.</param>
         /// <param name="versionId">Caseplan version identifier.</param>
         /// <param name="stageplanId">Stageplan identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <param name="expands">Fields to expand. (optional)</param>
         /// <returns>ApiResponse of StepplanListing</returns>
         
-        ApiResponse<StepplanListing> GetCasemanagementCaseplanVersionStageplanStepplansWithHttpInfo (string caseplanId, string versionId, string stageplanId, string before = null, string after = null, string pageSize = null, List<string> expands = null);
+        ApiResponse<StepplanListing> GetCasemanagementCaseplanVersionStageplanStepplansWithHttpInfo (string caseplanId, string versionId, string stageplanId, string after = null, int? pageSize = null, List<string> expands = null);
 
         /// <summary>
         /// Get a list of Stageplans.
@@ -522,13 +622,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseplanId">Caseplan identifier.</param>
         /// <param name="versionId">Caseplan version identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <param name="expands">Fields to expand. (optional)</param>
         /// <returns>StageplanListing</returns>
         
-        StageplanListing GetCasemanagementCaseplanVersionStageplans (string caseplanId, string versionId, string before = null, string after = null, string pageSize = null, List<string> expands = null);
+        StageplanListing GetCasemanagementCaseplanVersionStageplans (string caseplanId, string versionId, string after = null, int? pageSize = null, List<string> expands = null);
 
         /// <summary>
         /// Get a list of Stageplans.
@@ -539,13 +638,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseplanId">Caseplan identifier.</param>
         /// <param name="versionId">Caseplan version identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <param name="expands">Fields to expand. (optional)</param>
         /// <returns>ApiResponse of StageplanListing</returns>
         
-        ApiResponse<StageplanListing> GetCasemanagementCaseplanVersionStageplansWithHttpInfo (string caseplanId, string versionId, string before = null, string after = null, string pageSize = null, List<string> expands = null);
+        ApiResponse<StageplanListing> GetCasemanagementCaseplanVersionStageplansWithHttpInfo (string caseplanId, string versionId, string after = null, int? pageSize = null, List<string> expands = null);
 
         /// <summary>
         /// Get a list of Caseplans.
@@ -610,17 +708,52 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<CaseListing> GetCasemanagementCasesExternalcontactWithHttpInfo (string externalContactId, string after = null, int? pageSize = null, string divisionIds = null, List<string> expands = null);
 
         /// <summary>
-        /// Get a Case by reference.
+        /// Get a case query job by id
         /// </summary>
         /// <remarks>
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="referenceId">Case reference.</param>
-        /// <param name="expands">Fields to expand. (optional)</param>
-        /// <returns>Case</returns>
+        /// <param name="jobId">Job ID</param>
+        /// <returns>CaseQueryJobResponse</returns>
         
-        Case GetCasemanagementCasesReference (string referenceId, string expands = null);
+        CaseQueryJobResponse GetCasemanagementCasesQueryJob (string jobId);
+
+        /// <summary>
+        /// Get a case query job by id
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">Job ID</param>
+        /// <returns>ApiResponse of CaseQueryJobResponse</returns>
+        
+        ApiResponse<CaseQueryJobResponse> GetCasemanagementCasesQueryJobWithHttpInfo (string jobId);
+
+        /// <summary>
+        /// Get results for a case query job
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">Job ID</param>
+        /// <returns>CaseQueryJobResultsResponse</returns>
+        
+        CaseQueryJobResultsResponse GetCasemanagementCasesQueryJobResults (string jobId);
+
+        /// <summary>
+        /// Get results for a case query job
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">Job ID</param>
+        /// <returns>ApiResponse of CaseQueryJobResultsResponse</returns>
+        
+        ApiResponse<CaseQueryJobResultsResponse> GetCasemanagementCasesQueryJobResultsWithHttpInfo (string jobId);
 
         /// <summary>
         /// Get a Case by reference.
@@ -630,10 +763,23 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="referenceId">Case reference.</param>
-        /// <param name="expands">Fields to expand. (optional)</param>
+        /// <param name="expands">Attributes to expand. Comma-separated if more than one. (optional)</param>
+        /// <returns>Case</returns>
+        
+        Case GetCasemanagementCasesReference (string referenceId, List<string> expands = null);
+
+        /// <summary>
+        /// Get a Case by reference.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="referenceId">Case reference.</param>
+        /// <param name="expands">Attributes to expand. Comma-separated if more than one. (optional)</param>
         /// <returns>ApiResponse of Case</returns>
         
-        ApiResponse<Case> GetCasemanagementCasesReferenceWithHttpInfo (string referenceId, string expands = null);
+        ApiResponse<Case> GetCasemanagementCasesReferenceWithHttpInfo (string referenceId, List<string> expands = null);
 
         /// <summary>
         /// Update the due date of a Case.
@@ -662,6 +808,88 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<Case> PatchCasemanagementCaseDatedueWithHttpInfo (string caseId, CaseDateDueUpdate body);
 
         /// <summary>
+        /// Update the description of a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PatchCasemanagementCaseDescription is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">Description update.</param>
+        /// <returns>Case</returns>
+        
+        Case PatchCasemanagementCaseDescription (string caseId, CaseDescriptionUpdate body);
+
+        /// <summary>
+        /// Update the description of a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PatchCasemanagementCaseDescription is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">Description update.</param>
+        /// <returns>ApiResponse of Case</returns>
+        
+        ApiResponse<Case> PatchCasemanagementCaseDescriptionWithHttpInfo (string caseId, CaseDescriptionUpdate body);
+
+        /// <summary>
+        /// Update the external identifier of a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PatchCasemanagementCaseExternalid is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">External identifier update.</param>
+        /// <returns>Case</returns>
+        
+        Case PatchCasemanagementCaseExternalid (string caseId, CaseExternalIdUpdate body);
+
+        /// <summary>
+        /// Update the external identifier of a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PatchCasemanagementCaseExternalid is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">External identifier update.</param>
+        /// <returns>ApiResponse of Case</returns>
+        
+        ApiResponse<Case> PatchCasemanagementCaseExternalidWithHttpInfo (string caseId, CaseExternalIdUpdate body);
+
+        /// <summary>
+        /// Update the ownerId of a Case
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">OwnerId</param>
+        /// <returns>Case</returns>
+        
+        Case PatchCasemanagementCaseOwner (string caseId, CaseOwnerUpdate body);
+
+        /// <summary>
+        /// Update the ownerId of a Case
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">OwnerId</param>
+        /// <returns>ApiResponse of Case</returns>
+        
+        ApiResponse<Case> PatchCasemanagementCaseOwnerWithHttpInfo (string caseId, CaseOwnerUpdate body);
+
+        /// <summary>
         /// Update priority of a Case.
         /// </summary>
         /// <remarks>
@@ -686,6 +914,36 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of Case</returns>
         
         ApiResponse<Case> PatchCasemanagementCasePriorityWithHttpInfo (string caseId, CasePriorityUpdate body);
+
+        /// <summary>
+        /// Update the attributes of a Stage.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="stageId">Stage identifier.</param>
+        /// <param name="body">Stage update.</param>
+        /// <returns>Stage</returns>
+        
+        Stage PatchCasemanagementCaseStage (string caseId, string stageId, StageUpdate body);
+
+        /// <summary>
+        /// Update the attributes of a Stage.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="stageId">Stage identifier.</param>
+        /// <param name="body">Stage update.</param>
+        /// <returns>ApiResponse of Stage</returns>
+        
+        ApiResponse<Stage> PatchCasemanagementCaseStageWithHttpInfo (string caseId, string stageId, StageUpdate body);
 
         /// <summary>
         /// Update summary of a Case.
@@ -824,6 +1082,32 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<CaseAssociation> PostCasemanagementCaseAssociationsWithHttpInfo (string caseId, CaseAssociationCreate body);
 
         /// <summary>
+        /// Add a comment to a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">Comment create request.</param>
+        /// <returns>Comment</returns>
+        
+        Comment PostCasemanagementCaseComments (string caseId, CommentCreate body);
+
+        /// <summary>
+        /// Add a comment to a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">Comment create request.</param>
+        /// <returns>ApiResponse of Comment</returns>
+        
+        ApiResponse<Comment> PostCasemanagementCaseCommentsWithHttpInfo (string caseId, CommentCreate body);
+
+        /// <summary>
         /// Create a Terminate Job for a Case.
         /// </summary>
         /// <remarks>
@@ -896,6 +1180,60 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>ApiResponse of Caseplan</returns>
         
         ApiResponse<Caseplan> PostCasemanagementCaseplanPublishWithHttpInfo (string caseplanId);
+
+        /// <summary>
+        /// Reposition a Stageplan within a draft Caseplan.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="stageplanId">Stageplan identifier.</param>
+        /// <param name="body">Stageplan reposition request.</param>
+        /// <returns>Object</returns>
+        
+        Object PostCasemanagementCaseplanStageplanReposition (string caseplanId, string stageplanId, StageplanReposition body);
+
+        /// <summary>
+        /// Reposition a Stageplan within a draft Caseplan.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="stageplanId">Stageplan identifier.</param>
+        /// <param name="body">Stageplan reposition request.</param>
+        /// <returns>ApiResponse of Object</returns>
+        
+        ApiResponse<Object> PostCasemanagementCaseplanStageplanRepositionWithHttpInfo (string caseplanId, string stageplanId, StageplanReposition body);
+
+        /// <summary>
+        /// Create a Stageplan on a draft Caseplan.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="body">Stageplan create request.</param>
+        /// <returns>Stageplan</returns>
+        
+        Stageplan PostCasemanagementCaseplanStageplans (string caseplanId, StageplanCreate body);
+
+        /// <summary>
+        /// Create a Stageplan on a draft Caseplan.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="body">Stageplan create request.</param>
+        /// <returns>ApiResponse of Stageplan</returns>
+        
+        ApiResponse<Stageplan> PostCasemanagementCaseplanStageplansWithHttpInfo (string caseplanId, StageplanCreate body);
 
         /// <summary>
         /// Create Caseplan version.
@@ -1018,6 +1356,30 @@ namespace PureCloudPlatform.Client.V2.Api
         ApiResponse<CaseAssociationQueryEntityListing> PostCasemanagementCasesAssociationsQueryWithHttpInfo (CaseAssociationQuery body);
 
         /// <summary>
+        /// Create a Case query job.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Case query job create request.</param>
+        /// <returns>CaseQueryJobResponse</returns>
+        
+        CaseQueryJobResponse PostCasemanagementCasesQueryJobs (CaseQueryJobCreate body);
+
+        /// <summary>
+        /// Create a Case query job.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Case query job create request.</param>
+        /// <returns>ApiResponse of CaseQueryJobResponse</returns>
+        
+        ApiResponse<CaseQueryJobResponse> PostCasemanagementCasesQueryJobsWithHttpInfo (CaseQueryJobCreate body);
+
+        /// <summary>
         /// Update a data schema on a draft Caseplan.
         /// </summary>
         /// <remarks>
@@ -1100,6 +1462,32 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<Object>> DeleteCasemanagementCaseAsyncWithHttpInfo (string caseId);
 
         /// <summary>
+        /// Delete my Comment.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="commentId">Comment identifier.</param>
+        /// <returns>Task of Object</returns>
+        
+        System.Threading.Tasks.Task<Object> DeleteCasemanagementCaseCommentsMeCommentIdAsync (string caseId, string commentId);
+
+        /// <summary>
+        /// Delete my Comment.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="commentId">Comment identifier.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteCasemanagementCaseCommentsMeCommentIdAsyncWithHttpInfo (string caseId, string commentId);
+
+        /// <summary>
         /// Delete a Caseplan.
         /// </summary>
         /// <remarks>
@@ -1150,17 +1538,30 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<Object>> DeleteCasemanagementCaseplanDataschemaAsyncWithHttpInfo (string caseplanId, string schemaKeyName);
 
         /// <summary>
-        /// Get a Case.
+        /// Delete a Stageplan from a draft Caseplan.
         /// </summary>
         /// <remarks>
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="caseId">Case identifier.</param>
-        /// <param name="expands">Fields to expand. (optional)</param>
-        /// <returns>Task of Case</returns>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="stageplanId">Stageplan identifier.</param>
+        /// <returns>Task of Object</returns>
         
-        System.Threading.Tasks.Task<Case> GetCasemanagementCaseAsync (string caseId, string expands = null);
+        System.Threading.Tasks.Task<Object> DeleteCasemanagementCaseplanStageplanAsync (string caseplanId, string stageplanId);
+
+        /// <summary>
+        /// Delete a Stageplan from a draft Caseplan.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="stageplanId">Stageplan identifier.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteCasemanagementCaseplanStageplanAsyncWithHttpInfo (string caseplanId, string stageplanId);
 
         /// <summary>
         /// Get a Case.
@@ -1170,10 +1571,23 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="expands">Fields to expand. (optional)</param>
+        /// <param name="expands">Attributes to expand. Comma-separated if more than one. (optional)</param>
+        /// <returns>Task of Case</returns>
+        
+        System.Threading.Tasks.Task<Case> GetCasemanagementCaseAsync (string caseId, List<string> expands = null);
+
+        /// <summary>
+        /// Get a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="expands">Attributes to expand. Comma-separated if more than one. (optional)</param>
         /// <returns>Task of ApiResponse (Case)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<Case>> GetCasemanagementCaseAsyncWithHttpInfo (string caseId, string expands = null);
+        System.Threading.Tasks.Task<ApiResponse<Case>> GetCasemanagementCaseAsyncWithHttpInfo (string caseId, List<string> expands = null);
 
         /// <summary>
         /// Get a Case Association.
@@ -1209,12 +1623,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>Task of CaseAssociationListing</returns>
         
-        System.Threading.Tasks.Task<CaseAssociationListing> GetCasemanagementCaseAssociationsAsync (string caseId, string before = null, string after = null, string pageSize = null);
+        System.Threading.Tasks.Task<CaseAssociationListing> GetCasemanagementCaseAssociationsAsync (string caseId, string after = null, int? pageSize = null);
 
         /// <summary>
         /// Get a list of Case associations for the Case.
@@ -1224,12 +1637,67 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>Task of ApiResponse (CaseAssociationListing)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<CaseAssociationListing>> GetCasemanagementCaseAssociationsAsyncWithHttpInfo (string caseId, string before = null, string after = null, string pageSize = null);
+        System.Threading.Tasks.Task<ApiResponse<CaseAssociationListing>> GetCasemanagementCaseAssociationsAsyncWithHttpInfo (string caseId, string after = null, int? pageSize = null);
+
+        /// <summary>
+        /// Get a Comment.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="commentId">Comment identifier.</param>
+        /// <returns>Task of Comment</returns>
+        
+        System.Threading.Tasks.Task<Comment> GetCasemanagementCaseCommentAsync (string caseId, string commentId);
+
+        /// <summary>
+        /// Get a Comment.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="commentId">Comment identifier.</param>
+        /// <returns>Task of ApiResponse (Comment)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Comment>> GetCasemanagementCaseCommentAsyncWithHttpInfo (string caseId, string commentId);
+
+        /// <summary>
+        /// Get comments for a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="after">Cursor pointing to the end of the previously returned page of comments. (optional)</param>
+        /// <param name="pageSize">Number of comments to return. Maximum is 100. (optional)</param>
+        /// <param name="sortOrder">Ascending or descending sort order. (optional, default to desc)</param>
+        /// <returns>Task of CommentListing</returns>
+        
+        System.Threading.Tasks.Task<CommentListing> GetCasemanagementCaseCommentsAsync (string caseId, string after = null, int? pageSize = null, string sortOrder = null);
+
+        /// <summary>
+        /// Get comments for a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="after">Cursor pointing to the end of the previously returned page of comments. (optional)</param>
+        /// <param name="pageSize">Number of comments to return. Maximum is 100. (optional)</param>
+        /// <param name="sortOrder">Ascending or descending sort order. (optional, default to desc)</param>
+        /// <returns>Task of ApiResponse (CommentListing)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<CommentListing>> GetCasemanagementCaseCommentsAsyncWithHttpInfo (string caseId, string after = null, int? pageSize = null, string sortOrder = null);
 
         /// <summary>
         /// Get a Stage.
@@ -1294,12 +1762,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
         /// <param name="stageId">Stage identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>Task of StepListing</returns>
         
-        System.Threading.Tasks.Task<StepListing> GetCasemanagementCaseStageStepsAsync (string caseId, string stageId, string before = null, string after = null, string pageSize = null);
+        System.Threading.Tasks.Task<StepListing> GetCasemanagementCaseStageStepsAsync (string caseId, string stageId, string after = null, int? pageSize = null);
 
         /// <summary>
         /// Get a list of Steps.
@@ -1310,12 +1777,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
         /// <param name="stageId">Stage identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>Task of ApiResponse (StepListing)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<StepListing>> GetCasemanagementCaseStageStepsAsyncWithHttpInfo (string caseId, string stageId, string before = null, string after = null, string pageSize = null);
+        System.Threading.Tasks.Task<ApiResponse<StepListing>> GetCasemanagementCaseStageStepsAsyncWithHttpInfo (string caseId, string stageId, string after = null, int? pageSize = null);
 
         /// <summary>
         /// Get a list of Stages.
@@ -1325,12 +1791,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>Task of StageListing</returns>
         
-        System.Threading.Tasks.Task<StageListing> GetCasemanagementCaseStagesAsync (string caseId, string before = null, string after = null, string pageSize = null);
+        System.Threading.Tasks.Task<StageListing> GetCasemanagementCaseStagesAsync (string caseId, string after = null, int? pageSize = null);
 
         /// <summary>
         /// Get a list of Stages.
@@ -1340,12 +1805,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>Task of ApiResponse (StageListing)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<StageListing>> GetCasemanagementCaseStagesAsyncWithHttpInfo (string caseId, string before = null, string after = null, string pageSize = null);
+        System.Threading.Tasks.Task<ApiResponse<StageListing>> GetCasemanagementCaseStagesAsyncWithHttpInfo (string caseId, string after = null, int? pageSize = null);
 
         /// <summary>
         /// Get a Terminate Job for a Case.
@@ -1547,13 +2011,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="caseplanId">Caseplan identifier.</param>
         /// <param name="versionId">Caseplan version identifier.</param>
         /// <param name="stageplanId">Stageplan identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <param name="expands">Fields to expand. (optional)</param>
         /// <returns>Task of StepplanListing</returns>
         
-        System.Threading.Tasks.Task<StepplanListing> GetCasemanagementCaseplanVersionStageplanStepplansAsync (string caseplanId, string versionId, string stageplanId, string before = null, string after = null, string pageSize = null, List<string> expands = null);
+        System.Threading.Tasks.Task<StepplanListing> GetCasemanagementCaseplanVersionStageplanStepplansAsync (string caseplanId, string versionId, string stageplanId, string after = null, int? pageSize = null, List<string> expands = null);
 
         /// <summary>
         /// Get a list of Stepplans.
@@ -1565,13 +2028,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="caseplanId">Caseplan identifier.</param>
         /// <param name="versionId">Caseplan version identifier.</param>
         /// <param name="stageplanId">Stageplan identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <param name="expands">Fields to expand. (optional)</param>
         /// <returns>Task of ApiResponse (StepplanListing)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<StepplanListing>> GetCasemanagementCaseplanVersionStageplanStepplansAsyncWithHttpInfo (string caseplanId, string versionId, string stageplanId, string before = null, string after = null, string pageSize = null, List<string> expands = null);
+        System.Threading.Tasks.Task<ApiResponse<StepplanListing>> GetCasemanagementCaseplanVersionStageplanStepplansAsyncWithHttpInfo (string caseplanId, string versionId, string stageplanId, string after = null, int? pageSize = null, List<string> expands = null);
 
         /// <summary>
         /// Get a list of Stageplans.
@@ -1582,13 +2044,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseplanId">Caseplan identifier.</param>
         /// <param name="versionId">Caseplan version identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <param name="expands">Fields to expand. (optional)</param>
         /// <returns>Task of StageplanListing</returns>
         
-        System.Threading.Tasks.Task<StageplanListing> GetCasemanagementCaseplanVersionStageplansAsync (string caseplanId, string versionId, string before = null, string after = null, string pageSize = null, List<string> expands = null);
+        System.Threading.Tasks.Task<StageplanListing> GetCasemanagementCaseplanVersionStageplansAsync (string caseplanId, string versionId, string after = null, int? pageSize = null, List<string> expands = null);
 
         /// <summary>
         /// Get a list of Stageplans.
@@ -1599,13 +2060,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseplanId">Caseplan identifier.</param>
         /// <param name="versionId">Caseplan version identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <param name="expands">Fields to expand. (optional)</param>
         /// <returns>Task of ApiResponse (StageplanListing)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<StageplanListing>> GetCasemanagementCaseplanVersionStageplansAsyncWithHttpInfo (string caseplanId, string versionId, string before = null, string after = null, string pageSize = null, List<string> expands = null);
+        System.Threading.Tasks.Task<ApiResponse<StageplanListing>> GetCasemanagementCaseplanVersionStageplansAsyncWithHttpInfo (string caseplanId, string versionId, string after = null, int? pageSize = null, List<string> expands = null);
 
         /// <summary>
         /// Get a list of Caseplans.
@@ -1670,17 +2130,52 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<CaseListing>> GetCasemanagementCasesExternalcontactAsyncWithHttpInfo (string externalContactId, string after = null, int? pageSize = null, string divisionIds = null, List<string> expands = null);
 
         /// <summary>
-        /// Get a Case by reference.
+        /// Get a case query job by id
         /// </summary>
         /// <remarks>
         /// 
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="referenceId">Case reference.</param>
-        /// <param name="expands">Fields to expand. (optional)</param>
-        /// <returns>Task of Case</returns>
+        /// <param name="jobId">Job ID</param>
+        /// <returns>Task of CaseQueryJobResponse</returns>
         
-        System.Threading.Tasks.Task<Case> GetCasemanagementCasesReferenceAsync (string referenceId, string expands = null);
+        System.Threading.Tasks.Task<CaseQueryJobResponse> GetCasemanagementCasesQueryJobAsync (string jobId);
+
+        /// <summary>
+        /// Get a case query job by id
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">Job ID</param>
+        /// <returns>Task of ApiResponse (CaseQueryJobResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<CaseQueryJobResponse>> GetCasemanagementCasesQueryJobAsyncWithHttpInfo (string jobId);
+
+        /// <summary>
+        /// Get results for a case query job
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">Job ID</param>
+        /// <returns>Task of CaseQueryJobResultsResponse</returns>
+        
+        System.Threading.Tasks.Task<CaseQueryJobResultsResponse> GetCasemanagementCasesQueryJobResultsAsync (string jobId);
+
+        /// <summary>
+        /// Get results for a case query job
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">Job ID</param>
+        /// <returns>Task of ApiResponse (CaseQueryJobResultsResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<CaseQueryJobResultsResponse>> GetCasemanagementCasesQueryJobResultsAsyncWithHttpInfo (string jobId);
 
         /// <summary>
         /// Get a Case by reference.
@@ -1690,10 +2185,23 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </remarks>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="referenceId">Case reference.</param>
-        /// <param name="expands">Fields to expand. (optional)</param>
+        /// <param name="expands">Attributes to expand. Comma-separated if more than one. (optional)</param>
+        /// <returns>Task of Case</returns>
+        
+        System.Threading.Tasks.Task<Case> GetCasemanagementCasesReferenceAsync (string referenceId, List<string> expands = null);
+
+        /// <summary>
+        /// Get a Case by reference.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="referenceId">Case reference.</param>
+        /// <param name="expands">Attributes to expand. Comma-separated if more than one. (optional)</param>
         /// <returns>Task of ApiResponse (Case)</returns>
         
-        System.Threading.Tasks.Task<ApiResponse<Case>> GetCasemanagementCasesReferenceAsyncWithHttpInfo (string referenceId, string expands = null);
+        System.Threading.Tasks.Task<ApiResponse<Case>> GetCasemanagementCasesReferenceAsyncWithHttpInfo (string referenceId, List<string> expands = null);
 
         /// <summary>
         /// Update the due date of a Case.
@@ -1722,6 +2230,88 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<Case>> PatchCasemanagementCaseDatedueAsyncWithHttpInfo (string caseId, CaseDateDueUpdate body);
 
         /// <summary>
+        /// Update the description of a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PatchCasemanagementCaseDescription is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">Description update.</param>
+        /// <returns>Task of Case</returns>
+        
+        System.Threading.Tasks.Task<Case> PatchCasemanagementCaseDescriptionAsync (string caseId, CaseDescriptionUpdate body);
+
+        /// <summary>
+        /// Update the description of a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PatchCasemanagementCaseDescription is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">Description update.</param>
+        /// <returns>Task of ApiResponse (Case)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Case>> PatchCasemanagementCaseDescriptionAsyncWithHttpInfo (string caseId, CaseDescriptionUpdate body);
+
+        /// <summary>
+        /// Update the external identifier of a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PatchCasemanagementCaseExternalid is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">External identifier update.</param>
+        /// <returns>Task of Case</returns>
+        
+        System.Threading.Tasks.Task<Case> PatchCasemanagementCaseExternalidAsync (string caseId, CaseExternalIdUpdate body);
+
+        /// <summary>
+        /// Update the external identifier of a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PatchCasemanagementCaseExternalid is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">External identifier update.</param>
+        /// <returns>Task of ApiResponse (Case)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Case>> PatchCasemanagementCaseExternalidAsyncWithHttpInfo (string caseId, CaseExternalIdUpdate body);
+
+        /// <summary>
+        /// Update the ownerId of a Case
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">OwnerId</param>
+        /// <returns>Task of Case</returns>
+        
+        System.Threading.Tasks.Task<Case> PatchCasemanagementCaseOwnerAsync (string caseId, CaseOwnerUpdate body);
+
+        /// <summary>
+        /// Update the ownerId of a Case
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">OwnerId</param>
+        /// <returns>Task of ApiResponse (Case)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Case>> PatchCasemanagementCaseOwnerAsyncWithHttpInfo (string caseId, CaseOwnerUpdate body);
+
+        /// <summary>
         /// Update priority of a Case.
         /// </summary>
         /// <remarks>
@@ -1746,6 +2336,36 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (Case)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<Case>> PatchCasemanagementCasePriorityAsyncWithHttpInfo (string caseId, CasePriorityUpdate body);
+
+        /// <summary>
+        /// Update the attributes of a Stage.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="stageId">Stage identifier.</param>
+        /// <param name="body">Stage update.</param>
+        /// <returns>Task of Stage</returns>
+        
+        System.Threading.Tasks.Task<Stage> PatchCasemanagementCaseStageAsync (string caseId, string stageId, StageUpdate body);
+
+        /// <summary>
+        /// Update the attributes of a Stage.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="stageId">Stage identifier.</param>
+        /// <param name="body">Stage update.</param>
+        /// <returns>Task of ApiResponse (Stage)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Stage>> PatchCasemanagementCaseStageAsyncWithHttpInfo (string caseId, string stageId, StageUpdate body);
 
         /// <summary>
         /// Update summary of a Case.
@@ -1884,6 +2504,32 @@ namespace PureCloudPlatform.Client.V2.Api
         System.Threading.Tasks.Task<ApiResponse<CaseAssociation>> PostCasemanagementCaseAssociationsAsyncWithHttpInfo (string caseId, CaseAssociationCreate body);
 
         /// <summary>
+        /// Add a comment to a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">Comment create request.</param>
+        /// <returns>Task of Comment</returns>
+        
+        System.Threading.Tasks.Task<Comment> PostCasemanagementCaseCommentsAsync (string caseId, CommentCreate body);
+
+        /// <summary>
+        /// Add a comment to a Case.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">Comment create request.</param>
+        /// <returns>Task of ApiResponse (Comment)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Comment>> PostCasemanagementCaseCommentsAsyncWithHttpInfo (string caseId, CommentCreate body);
+
+        /// <summary>
         /// Create a Terminate Job for a Case.
         /// </summary>
         /// <remarks>
@@ -1956,6 +2602,60 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (Caseplan)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<Caseplan>> PostCasemanagementCaseplanPublishAsyncWithHttpInfo (string caseplanId);
+
+        /// <summary>
+        /// Reposition a Stageplan within a draft Caseplan.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="stageplanId">Stageplan identifier.</param>
+        /// <param name="body">Stageplan reposition request.</param>
+        /// <returns>Task of Object</returns>
+        
+        System.Threading.Tasks.Task<Object> PostCasemanagementCaseplanStageplanRepositionAsync (string caseplanId, string stageplanId, StageplanReposition body);
+
+        /// <summary>
+        /// Reposition a Stageplan within a draft Caseplan.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="stageplanId">Stageplan identifier.</param>
+        /// <param name="body">Stageplan reposition request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Object>> PostCasemanagementCaseplanStageplanRepositionAsyncWithHttpInfo (string caseplanId, string stageplanId, StageplanReposition body);
+
+        /// <summary>
+        /// Create a Stageplan on a draft Caseplan.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="body">Stageplan create request.</param>
+        /// <returns>Task of Stageplan</returns>
+        
+        System.Threading.Tasks.Task<Stageplan> PostCasemanagementCaseplanStageplansAsync (string caseplanId, StageplanCreate body);
+
+        /// <summary>
+        /// Create a Stageplan on a draft Caseplan.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="body">Stageplan create request.</param>
+        /// <returns>Task of ApiResponse (Stageplan)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<Stageplan>> PostCasemanagementCaseplanStageplansAsyncWithHttpInfo (string caseplanId, StageplanCreate body);
 
         /// <summary>
         /// Create Caseplan version.
@@ -2076,6 +2776,30 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <returns>Task of ApiResponse (CaseAssociationQueryEntityListing)</returns>
         
         System.Threading.Tasks.Task<ApiResponse<CaseAssociationQueryEntityListing>> PostCasemanagementCasesAssociationsQueryAsyncWithHttpInfo (CaseAssociationQuery body);
+
+        /// <summary>
+        /// Create a Case query job.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Case query job create request.</param>
+        /// <returns>Task of CaseQueryJobResponse</returns>
+        
+        System.Threading.Tasks.Task<CaseQueryJobResponse> PostCasemanagementCasesQueryJobsAsync (CaseQueryJobCreate body);
+
+        /// <summary>
+        /// Create a Case query job.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Case query job create request.</param>
+        /// <returns>Task of ApiResponse (CaseQueryJobResponse)</returns>
+        
+        System.Threading.Tasks.Task<ApiResponse<CaseQueryJobResponse>> PostCasemanagementCasesQueryJobsAsyncWithHttpInfo (CaseQueryJobCreate body);
 
         /// <summary>
         /// Update a data schema on a draft Caseplan.
@@ -2418,6 +3142,224 @@ namespace PureCloudPlatform.Client.V2.Api
                 throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteCasemanagementCase: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
             else if (localVarStatusCode == 0)
                 throw new ApiException (localVarStatusCode, "Error calling DeleteCasemanagementCase: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                (Object) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Object)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Delete my Comment. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="commentId">Comment identifier.</param>
+        /// <returns>Object</returns>
+        
+        public Object DeleteCasemanagementCaseCommentsMeCommentId (string caseId, string commentId)
+        {
+             ApiResponse<Object> localVarResponse = DeleteCasemanagementCaseCommentsMeCommentIdWithHttpInfo(caseId, commentId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete my Comment. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="commentId">Comment identifier.</param>
+        /// <returns>ApiResponse of Object</returns>
+        
+        public ApiResponse< Object > DeleteCasemanagementCaseCommentsMeCommentIdWithHttpInfo (string caseId, string commentId)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->DeleteCasemanagementCaseCommentsMeCommentId");
+            // verify the required parameter 'commentId' is set
+            if (commentId == null)
+                throw new ApiException(400, "Missing required parameter 'commentId' when calling CaseManagementApi->DeleteCasemanagementCaseCommentsMeCommentId");
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/comments/me/{commentId}";
+            var localVarHttpMethod = "Delete";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+            if (commentId != null) localVarPathParams.Add("commentId", this.Configuration.ApiClient.ParameterToString(commentId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteCasemanagementCaseCommentsMeCommentId: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteCasemanagementCaseCommentsMeCommentId: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteCasemanagementCaseCommentsMeCommentId: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                (Object) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Object)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Delete my Comment. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="commentId">Comment identifier.</param>
+        /// <returns>Task of Object</returns>
+        
+        public async System.Threading.Tasks.Task<Object> DeleteCasemanagementCaseCommentsMeCommentIdAsync (string caseId, string commentId)
+        {
+             ApiResponse<Object> localVarResponse = await DeleteCasemanagementCaseCommentsMeCommentIdAsyncWithHttpInfo(caseId, commentId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Delete my Comment. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="commentId">Comment identifier.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Object>> DeleteCasemanagementCaseCommentsMeCommentIdAsyncWithHttpInfo (string caseId, string commentId)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->DeleteCasemanagementCaseCommentsMeCommentId");
+            
+            // verify the required parameter 'commentId' is set
+            if (commentId == null)
+                throw new ApiException(400, "Missing required parameter 'commentId' when calling CaseManagementApi->DeleteCasemanagementCaseCommentsMeCommentId");
+            
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/comments/me/{commentId}";
+            var localVarHttpMethod = "Delete";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+            if (commentId != null) localVarPathParams.Add("commentId", this.Configuration.ApiClient.ParameterToString(commentId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteCasemanagementCaseCommentsMeCommentId: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteCasemanagementCaseCommentsMeCommentId: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteCasemanagementCaseCommentsMeCommentId: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
 
             return new ApiResponse<Object>(localVarStatusCode,
                 localVarHeaders,
@@ -2852,15 +3794,233 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Delete a Stageplan from a draft Caseplan. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="stageplanId">Stageplan identifier.</param>
+        /// <returns>Object</returns>
+        
+        public Object DeleteCasemanagementCaseplanStageplan (string caseplanId, string stageplanId)
+        {
+             ApiResponse<Object> localVarResponse = DeleteCasemanagementCaseplanStageplanWithHttpInfo(caseplanId, stageplanId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete a Stageplan from a draft Caseplan. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="stageplanId">Stageplan identifier.</param>
+        /// <returns>ApiResponse of Object</returns>
+        
+        public ApiResponse< Object > DeleteCasemanagementCaseplanStageplanWithHttpInfo (string caseplanId, string stageplanId)
+        { 
+            // verify the required parameter 'caseplanId' is set
+            if (caseplanId == null)
+                throw new ApiException(400, "Missing required parameter 'caseplanId' when calling CaseManagementApi->DeleteCasemanagementCaseplanStageplan");
+            // verify the required parameter 'stageplanId' is set
+            if (stageplanId == null)
+                throw new ApiException(400, "Missing required parameter 'stageplanId' when calling CaseManagementApi->DeleteCasemanagementCaseplanStageplan");
+
+            var localVarPath = "/api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId}";
+            var localVarHttpMethod = "Delete";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseplanId != null) localVarPathParams.Add("caseplanId", this.Configuration.ApiClient.ParameterToString(caseplanId));
+            if (stageplanId != null) localVarPathParams.Add("stageplanId", this.Configuration.ApiClient.ParameterToString(stageplanId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteCasemanagementCaseplanStageplan: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteCasemanagementCaseplanStageplan: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteCasemanagementCaseplanStageplan: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                (Object) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Object)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Delete a Stageplan from a draft Caseplan. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="stageplanId">Stageplan identifier.</param>
+        /// <returns>Task of Object</returns>
+        
+        public async System.Threading.Tasks.Task<Object> DeleteCasemanagementCaseplanStageplanAsync (string caseplanId, string stageplanId)
+        {
+             ApiResponse<Object> localVarResponse = await DeleteCasemanagementCaseplanStageplanAsyncWithHttpInfo(caseplanId, stageplanId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Delete a Stageplan from a draft Caseplan. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="stageplanId">Stageplan identifier.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Object>> DeleteCasemanagementCaseplanStageplanAsyncWithHttpInfo (string caseplanId, string stageplanId)
+        { 
+            // verify the required parameter 'caseplanId' is set
+            if (caseplanId == null)
+                throw new ApiException(400, "Missing required parameter 'caseplanId' when calling CaseManagementApi->DeleteCasemanagementCaseplanStageplan");
+            
+            // verify the required parameter 'stageplanId' is set
+            if (stageplanId == null)
+                throw new ApiException(400, "Missing required parameter 'stageplanId' when calling CaseManagementApi->DeleteCasemanagementCaseplanStageplan");
+            
+
+            var localVarPath = "/api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId}";
+            var localVarHttpMethod = "Delete";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseplanId != null) localVarPathParams.Add("caseplanId", this.Configuration.ApiClient.ParameterToString(caseplanId));
+            if (stageplanId != null) localVarPathParams.Add("stageplanId", this.Configuration.ApiClient.ParameterToString(stageplanId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteCasemanagementCaseplanStageplan: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling DeleteCasemanagementCaseplanStageplan: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling DeleteCasemanagementCaseplanStageplan: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                (Object) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Object)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Get a Case. 
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="expands">Fields to expand. (optional)</param>
+        /// <param name="expands">Attributes to expand. Comma-separated if more than one. (optional)</param>
         /// <returns>Case</returns>
         
-        public Case GetCasemanagementCase (string caseId, string expands = null)
+        public Case GetCasemanagementCase (string caseId, List<string> expands = null)
         {
              ApiResponse<Case> localVarResponse = GetCasemanagementCaseWithHttpInfo(caseId, expands);
              return localVarResponse.Data;
@@ -2872,10 +4032,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="expands">Fields to expand. (optional)</param>
+        /// <param name="expands">Attributes to expand. Comma-separated if more than one. (optional)</param>
         /// <returns>ApiResponse of Case</returns>
         
-        public ApiResponse< Case > GetCasemanagementCaseWithHttpInfo (string caseId, string expands = null)
+        public ApiResponse< Case > GetCasemanagementCaseWithHttpInfo (string caseId, List<string> expands = null)
         { 
             // verify the required parameter 'caseId' is set
             if (caseId == null)
@@ -2915,7 +4075,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
 
             // Query params
-            if (expands != null) localVarQueryParams.Add(new Tuple<string, string>("expands", this.Configuration.ApiClient.ParameterToString(expands)));
+            if (expands != null) expands.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expands", this.Configuration.ApiClient.ParameterToString(obj))); });
 
             // Header params
 
@@ -2961,10 +4121,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="expands">Fields to expand. (optional)</param>
+        /// <param name="expands">Attributes to expand. Comma-separated if more than one. (optional)</param>
         /// <returns>Task of Case</returns>
         
-        public async System.Threading.Tasks.Task<Case> GetCasemanagementCaseAsync (string caseId, string expands = null)
+        public async System.Threading.Tasks.Task<Case> GetCasemanagementCaseAsync (string caseId, List<string> expands = null)
         {
              ApiResponse<Case> localVarResponse = await GetCasemanagementCaseAsyncWithHttpInfo(caseId, expands);
              return localVarResponse.Data;
@@ -2977,10 +4137,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="expands">Fields to expand. (optional)</param>
+        /// <param name="expands">Attributes to expand. Comma-separated if more than one. (optional)</param>
         /// <returns>Task of ApiResponse (Case)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<Case>> GetCasemanagementCaseAsyncWithHttpInfo (string caseId, string expands = null)
+        public async System.Threading.Tasks.Task<ApiResponse<Case>> GetCasemanagementCaseAsyncWithHttpInfo (string caseId, List<string> expands = null)
         { 
             // verify the required parameter 'caseId' is set
             if (caseId == null)
@@ -3021,7 +4181,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
 
             // Query params
-            if (expands != null) localVarQueryParams.Add(new Tuple<string, string>("expands", this.Configuration.ApiClient.ParameterToString(expands)));
+            if (expands != null) expands.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expands", this.Configuration.ApiClient.ParameterToString(obj))); });
 
             // Header params
 
@@ -3286,14 +4446,13 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>CaseAssociationListing</returns>
         
-        public CaseAssociationListing GetCasemanagementCaseAssociations (string caseId, string before = null, string after = null, string pageSize = null)
+        public CaseAssociationListing GetCasemanagementCaseAssociations (string caseId, string after = null, int? pageSize = null)
         {
-             ApiResponse<CaseAssociationListing> localVarResponse = GetCasemanagementCaseAssociationsWithHttpInfo(caseId, before, after, pageSize);
+             ApiResponse<CaseAssociationListing> localVarResponse = GetCasemanagementCaseAssociationsWithHttpInfo(caseId, after, pageSize);
              return localVarResponse.Data;
         }
 
@@ -3303,12 +4462,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>ApiResponse of CaseAssociationListing</returns>
         
-        public ApiResponse< CaseAssociationListing > GetCasemanagementCaseAssociationsWithHttpInfo (string caseId, string before = null, string after = null, string pageSize = null)
+        public ApiResponse< CaseAssociationListing > GetCasemanagementCaseAssociationsWithHttpInfo (string caseId, string after = null, int? pageSize = null)
         { 
             // verify the required parameter 'caseId' is set
             if (caseId == null)
@@ -3348,7 +4506,6 @@ namespace PureCloudPlatform.Client.V2.Api
             if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
 
             // Query params
-            if (before != null) localVarQueryParams.Add(new Tuple<string, string>("before", this.Configuration.ApiClient.ParameterToString(before)));
             if (after != null) localVarQueryParams.Add(new Tuple<string, string>("after", this.Configuration.ApiClient.ParameterToString(after)));
             if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
 
@@ -3396,14 +4553,13 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>Task of CaseAssociationListing</returns>
         
-        public async System.Threading.Tasks.Task<CaseAssociationListing> GetCasemanagementCaseAssociationsAsync (string caseId, string before = null, string after = null, string pageSize = null)
+        public async System.Threading.Tasks.Task<CaseAssociationListing> GetCasemanagementCaseAssociationsAsync (string caseId, string after = null, int? pageSize = null)
         {
-             ApiResponse<CaseAssociationListing> localVarResponse = await GetCasemanagementCaseAssociationsAsyncWithHttpInfo(caseId, before, after, pageSize);
+             ApiResponse<CaseAssociationListing> localVarResponse = await GetCasemanagementCaseAssociationsAsyncWithHttpInfo(caseId, after, pageSize);
              return localVarResponse.Data;
 
         }
@@ -3414,12 +4570,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>Task of ApiResponse (CaseAssociationListing)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<CaseAssociationListing>> GetCasemanagementCaseAssociationsAsyncWithHttpInfo (string caseId, string before = null, string after = null, string pageSize = null)
+        public async System.Threading.Tasks.Task<ApiResponse<CaseAssociationListing>> GetCasemanagementCaseAssociationsAsyncWithHttpInfo (string caseId, string after = null, int? pageSize = null)
         { 
             // verify the required parameter 'caseId' is set
             if (caseId == null)
@@ -3460,7 +4615,6 @@ namespace PureCloudPlatform.Client.V2.Api
             if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
 
             // Query params
-            if (before != null) localVarQueryParams.Add(new Tuple<string, string>("before", this.Configuration.ApiClient.ParameterToString(before)));
             if (after != null) localVarQueryParams.Add(new Tuple<string, string>("after", this.Configuration.ApiClient.ParameterToString(after)));
             if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
 
@@ -3497,6 +4651,447 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<CaseAssociationListing>(localVarStatusCode,
                 localVarHeaders,
                 (CaseAssociationListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CaseAssociationListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Get a Comment. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="commentId">Comment identifier.</param>
+        /// <returns>Comment</returns>
+        
+        public Comment GetCasemanagementCaseComment (string caseId, string commentId)
+        {
+             ApiResponse<Comment> localVarResponse = GetCasemanagementCaseCommentWithHttpInfo(caseId, commentId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get a Comment. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="commentId">Comment identifier.</param>
+        /// <returns>ApiResponse of Comment</returns>
+        
+        public ApiResponse< Comment > GetCasemanagementCaseCommentWithHttpInfo (string caseId, string commentId)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->GetCasemanagementCaseComment");
+            // verify the required parameter 'commentId' is set
+            if (commentId == null)
+                throw new ApiException(400, "Missing required parameter 'commentId' when calling CaseManagementApi->GetCasemanagementCaseComment");
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/comments/{commentId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+            if (commentId != null) localVarPathParams.Add("commentId", this.Configuration.ApiClient.ParameterToString(commentId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetCasemanagementCaseComment: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetCasemanagementCaseComment: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetCasemanagementCaseComment: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Comment>(localVarStatusCode,
+                localVarHeaders,
+                (Comment) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Comment)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get a Comment. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="commentId">Comment identifier.</param>
+        /// <returns>Task of Comment</returns>
+        
+        public async System.Threading.Tasks.Task<Comment> GetCasemanagementCaseCommentAsync (string caseId, string commentId)
+        {
+             ApiResponse<Comment> localVarResponse = await GetCasemanagementCaseCommentAsyncWithHttpInfo(caseId, commentId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get a Comment. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="commentId">Comment identifier.</param>
+        /// <returns>Task of ApiResponse (Comment)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Comment>> GetCasemanagementCaseCommentAsyncWithHttpInfo (string caseId, string commentId)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->GetCasemanagementCaseComment");
+            
+            // verify the required parameter 'commentId' is set
+            if (commentId == null)
+                throw new ApiException(400, "Missing required parameter 'commentId' when calling CaseManagementApi->GetCasemanagementCaseComment");
+            
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/comments/{commentId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+            if (commentId != null) localVarPathParams.Add("commentId", this.Configuration.ApiClient.ParameterToString(commentId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetCasemanagementCaseComment: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetCasemanagementCaseComment: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetCasemanagementCaseComment: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Comment>(localVarStatusCode,
+                localVarHeaders,
+                (Comment) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Comment)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Get comments for a Case. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="after">Cursor pointing to the end of the previously returned page of comments. (optional)</param>
+        /// <param name="pageSize">Number of comments to return. Maximum is 100. (optional)</param>
+        /// <param name="sortOrder">Ascending or descending sort order. (optional, default to desc)</param>
+        /// <returns>CommentListing</returns>
+        
+        public CommentListing GetCasemanagementCaseComments (string caseId, string after = null, int? pageSize = null, string sortOrder = null)
+        {
+             ApiResponse<CommentListing> localVarResponse = GetCasemanagementCaseCommentsWithHttpInfo(caseId, after, pageSize, sortOrder);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get comments for a Case. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="after">Cursor pointing to the end of the previously returned page of comments. (optional)</param>
+        /// <param name="pageSize">Number of comments to return. Maximum is 100. (optional)</param>
+        /// <param name="sortOrder">Ascending or descending sort order. (optional, default to desc)</param>
+        /// <returns>ApiResponse of CommentListing</returns>
+        
+        public ApiResponse< CommentListing > GetCasemanagementCaseCommentsWithHttpInfo (string caseId, string after = null, int? pageSize = null, string sortOrder = null)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->GetCasemanagementCaseComments");
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/comments";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+
+            // Query params
+            if (after != null) localVarQueryParams.Add(new Tuple<string, string>("after", this.Configuration.ApiClient.ParameterToString(after)));
+            if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
+            if (sortOrder != null) localVarQueryParams.Add(new Tuple<string, string>("sortOrder", this.Configuration.ApiClient.ParameterToString(sortOrder)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetCasemanagementCaseComments: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetCasemanagementCaseComments: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetCasemanagementCaseComments: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CommentListing>(localVarStatusCode,
+                localVarHeaders,
+                (CommentListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CommentListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get comments for a Case. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="after">Cursor pointing to the end of the previously returned page of comments. (optional)</param>
+        /// <param name="pageSize">Number of comments to return. Maximum is 100. (optional)</param>
+        /// <param name="sortOrder">Ascending or descending sort order. (optional, default to desc)</param>
+        /// <returns>Task of CommentListing</returns>
+        
+        public async System.Threading.Tasks.Task<CommentListing> GetCasemanagementCaseCommentsAsync (string caseId, string after = null, int? pageSize = null, string sortOrder = null)
+        {
+             ApiResponse<CommentListing> localVarResponse = await GetCasemanagementCaseCommentsAsyncWithHttpInfo(caseId, after, pageSize, sortOrder);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get comments for a Case. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="after">Cursor pointing to the end of the previously returned page of comments. (optional)</param>
+        /// <param name="pageSize">Number of comments to return. Maximum is 100. (optional)</param>
+        /// <param name="sortOrder">Ascending or descending sort order. (optional, default to desc)</param>
+        /// <returns>Task of ApiResponse (CommentListing)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<CommentListing>> GetCasemanagementCaseCommentsAsyncWithHttpInfo (string caseId, string after = null, int? pageSize = null, string sortOrder = null)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->GetCasemanagementCaseComments");
+            
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/comments";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+
+            // Query params
+            if (after != null) localVarQueryParams.Add(new Tuple<string, string>("after", this.Configuration.ApiClient.ParameterToString(after)));
+            if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
+            if (sortOrder != null) localVarQueryParams.Add(new Tuple<string, string>("sortOrder", this.Configuration.ApiClient.ParameterToString(sortOrder)));
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetCasemanagementCaseComments: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetCasemanagementCaseComments: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetCasemanagementCaseComments: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CommentListing>(localVarStatusCode,
+                localVarHeaders,
+                (CommentListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CommentListing)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -3959,14 +5554,13 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
         /// <param name="stageId">Stage identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>StepListing</returns>
         
-        public StepListing GetCasemanagementCaseStageSteps (string caseId, string stageId, string before = null, string after = null, string pageSize = null)
+        public StepListing GetCasemanagementCaseStageSteps (string caseId, string stageId, string after = null, int? pageSize = null)
         {
-             ApiResponse<StepListing> localVarResponse = GetCasemanagementCaseStageStepsWithHttpInfo(caseId, stageId, before, after, pageSize);
+             ApiResponse<StepListing> localVarResponse = GetCasemanagementCaseStageStepsWithHttpInfo(caseId, stageId, after, pageSize);
              return localVarResponse.Data;
         }
 
@@ -3977,12 +5571,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
         /// <param name="stageId">Stage identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>ApiResponse of StepListing</returns>
         
-        public ApiResponse< StepListing > GetCasemanagementCaseStageStepsWithHttpInfo (string caseId, string stageId, string before = null, string after = null, string pageSize = null)
+        public ApiResponse< StepListing > GetCasemanagementCaseStageStepsWithHttpInfo (string caseId, string stageId, string after = null, int? pageSize = null)
         { 
             // verify the required parameter 'caseId' is set
             if (caseId == null)
@@ -4026,7 +5619,6 @@ namespace PureCloudPlatform.Client.V2.Api
             if (stageId != null) localVarPathParams.Add("stageId", this.Configuration.ApiClient.ParameterToString(stageId));
 
             // Query params
-            if (before != null) localVarQueryParams.Add(new Tuple<string, string>("before", this.Configuration.ApiClient.ParameterToString(before)));
             if (after != null) localVarQueryParams.Add(new Tuple<string, string>("after", this.Configuration.ApiClient.ParameterToString(after)));
             if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
 
@@ -4075,14 +5667,13 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
         /// <param name="stageId">Stage identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>Task of StepListing</returns>
         
-        public async System.Threading.Tasks.Task<StepListing> GetCasemanagementCaseStageStepsAsync (string caseId, string stageId, string before = null, string after = null, string pageSize = null)
+        public async System.Threading.Tasks.Task<StepListing> GetCasemanagementCaseStageStepsAsync (string caseId, string stageId, string after = null, int? pageSize = null)
         {
-             ApiResponse<StepListing> localVarResponse = await GetCasemanagementCaseStageStepsAsyncWithHttpInfo(caseId, stageId, before, after, pageSize);
+             ApiResponse<StepListing> localVarResponse = await GetCasemanagementCaseStageStepsAsyncWithHttpInfo(caseId, stageId, after, pageSize);
              return localVarResponse.Data;
 
         }
@@ -4094,12 +5685,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
         /// <param name="stageId">Stage identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>Task of ApiResponse (StepListing)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<StepListing>> GetCasemanagementCaseStageStepsAsyncWithHttpInfo (string caseId, string stageId, string before = null, string after = null, string pageSize = null)
+        public async System.Threading.Tasks.Task<ApiResponse<StepListing>> GetCasemanagementCaseStageStepsAsyncWithHttpInfo (string caseId, string stageId, string after = null, int? pageSize = null)
         { 
             // verify the required parameter 'caseId' is set
             if (caseId == null)
@@ -4145,7 +5735,6 @@ namespace PureCloudPlatform.Client.V2.Api
             if (stageId != null) localVarPathParams.Add("stageId", this.Configuration.ApiClient.ParameterToString(stageId));
 
             // Query params
-            if (before != null) localVarQueryParams.Add(new Tuple<string, string>("before", this.Configuration.ApiClient.ParameterToString(before)));
             if (after != null) localVarQueryParams.Add(new Tuple<string, string>("after", this.Configuration.ApiClient.ParameterToString(after)));
             if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
 
@@ -4194,14 +5783,13 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>StageListing</returns>
         
-        public StageListing GetCasemanagementCaseStages (string caseId, string before = null, string after = null, string pageSize = null)
+        public StageListing GetCasemanagementCaseStages (string caseId, string after = null, int? pageSize = null)
         {
-             ApiResponse<StageListing> localVarResponse = GetCasemanagementCaseStagesWithHttpInfo(caseId, before, after, pageSize);
+             ApiResponse<StageListing> localVarResponse = GetCasemanagementCaseStagesWithHttpInfo(caseId, after, pageSize);
              return localVarResponse.Data;
         }
 
@@ -4211,12 +5799,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>ApiResponse of StageListing</returns>
         
-        public ApiResponse< StageListing > GetCasemanagementCaseStagesWithHttpInfo (string caseId, string before = null, string after = null, string pageSize = null)
+        public ApiResponse< StageListing > GetCasemanagementCaseStagesWithHttpInfo (string caseId, string after = null, int? pageSize = null)
         { 
             // verify the required parameter 'caseId' is set
             if (caseId == null)
@@ -4256,7 +5843,6 @@ namespace PureCloudPlatform.Client.V2.Api
             if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
 
             // Query params
-            if (before != null) localVarQueryParams.Add(new Tuple<string, string>("before", this.Configuration.ApiClient.ParameterToString(before)));
             if (after != null) localVarQueryParams.Add(new Tuple<string, string>("after", this.Configuration.ApiClient.ParameterToString(after)));
             if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
 
@@ -4304,14 +5890,13 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>Task of StageListing</returns>
         
-        public async System.Threading.Tasks.Task<StageListing> GetCasemanagementCaseStagesAsync (string caseId, string before = null, string after = null, string pageSize = null)
+        public async System.Threading.Tasks.Task<StageListing> GetCasemanagementCaseStagesAsync (string caseId, string after = null, int? pageSize = null)
         {
-             ApiResponse<StageListing> localVarResponse = await GetCasemanagementCaseStagesAsyncWithHttpInfo(caseId, before, after, pageSize);
+             ApiResponse<StageListing> localVarResponse = await GetCasemanagementCaseStagesAsyncWithHttpInfo(caseId, after, pageSize);
              return localVarResponse.Data;
 
         }
@@ -4322,12 +5907,11 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseId">Case identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <returns>Task of ApiResponse (StageListing)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<StageListing>> GetCasemanagementCaseStagesAsyncWithHttpInfo (string caseId, string before = null, string after = null, string pageSize = null)
+        public async System.Threading.Tasks.Task<ApiResponse<StageListing>> GetCasemanagementCaseStagesAsyncWithHttpInfo (string caseId, string after = null, int? pageSize = null)
         { 
             // verify the required parameter 'caseId' is set
             if (caseId == null)
@@ -4368,7 +5952,6 @@ namespace PureCloudPlatform.Client.V2.Api
             if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
 
             // Query params
-            if (before != null) localVarQueryParams.Add(new Tuple<string, string>("before", this.Configuration.ApiClient.ParameterToString(before)));
             if (after != null) localVarQueryParams.Add(new Tuple<string, string>("after", this.Configuration.ApiClient.ParameterToString(after)));
             if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
 
@@ -5983,15 +7566,14 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="caseplanId">Caseplan identifier.</param>
         /// <param name="versionId">Caseplan version identifier.</param>
         /// <param name="stageplanId">Stageplan identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <param name="expands">Fields to expand. (optional)</param>
         /// <returns>StepplanListing</returns>
         
-        public StepplanListing GetCasemanagementCaseplanVersionStageplanStepplans (string caseplanId, string versionId, string stageplanId, string before = null, string after = null, string pageSize = null, List<string> expands = null)
+        public StepplanListing GetCasemanagementCaseplanVersionStageplanStepplans (string caseplanId, string versionId, string stageplanId, string after = null, int? pageSize = null, List<string> expands = null)
         {
-             ApiResponse<StepplanListing> localVarResponse = GetCasemanagementCaseplanVersionStageplanStepplansWithHttpInfo(caseplanId, versionId, stageplanId, before, after, pageSize, expands);
+             ApiResponse<StepplanListing> localVarResponse = GetCasemanagementCaseplanVersionStageplanStepplansWithHttpInfo(caseplanId, versionId, stageplanId, after, pageSize, expands);
              return localVarResponse.Data;
         }
 
@@ -6003,13 +7585,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="caseplanId">Caseplan identifier.</param>
         /// <param name="versionId">Caseplan version identifier.</param>
         /// <param name="stageplanId">Stageplan identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <param name="expands">Fields to expand. (optional)</param>
         /// <returns>ApiResponse of StepplanListing</returns>
         
-        public ApiResponse< StepplanListing > GetCasemanagementCaseplanVersionStageplanStepplansWithHttpInfo (string caseplanId, string versionId, string stageplanId, string before = null, string after = null, string pageSize = null, List<string> expands = null)
+        public ApiResponse< StepplanListing > GetCasemanagementCaseplanVersionStageplanStepplansWithHttpInfo (string caseplanId, string versionId, string stageplanId, string after = null, int? pageSize = null, List<string> expands = null)
         { 
             // verify the required parameter 'caseplanId' is set
             if (caseplanId == null)
@@ -6057,7 +7638,6 @@ namespace PureCloudPlatform.Client.V2.Api
             if (stageplanId != null) localVarPathParams.Add("stageplanId", this.Configuration.ApiClient.ParameterToString(stageplanId));
 
             // Query params
-            if (before != null) localVarQueryParams.Add(new Tuple<string, string>("before", this.Configuration.ApiClient.ParameterToString(before)));
             if (after != null) localVarQueryParams.Add(new Tuple<string, string>("after", this.Configuration.ApiClient.ParameterToString(after)));
             if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
             if (expands != null) expands.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expands", this.Configuration.ApiClient.ParameterToString(obj))); });
@@ -6108,15 +7688,14 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="caseplanId">Caseplan identifier.</param>
         /// <param name="versionId">Caseplan version identifier.</param>
         /// <param name="stageplanId">Stageplan identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <param name="expands">Fields to expand. (optional)</param>
         /// <returns>Task of StepplanListing</returns>
         
-        public async System.Threading.Tasks.Task<StepplanListing> GetCasemanagementCaseplanVersionStageplanStepplansAsync (string caseplanId, string versionId, string stageplanId, string before = null, string after = null, string pageSize = null, List<string> expands = null)
+        public async System.Threading.Tasks.Task<StepplanListing> GetCasemanagementCaseplanVersionStageplanStepplansAsync (string caseplanId, string versionId, string stageplanId, string after = null, int? pageSize = null, List<string> expands = null)
         {
-             ApiResponse<StepplanListing> localVarResponse = await GetCasemanagementCaseplanVersionStageplanStepplansAsyncWithHttpInfo(caseplanId, versionId, stageplanId, before, after, pageSize, expands);
+             ApiResponse<StepplanListing> localVarResponse = await GetCasemanagementCaseplanVersionStageplanStepplansAsyncWithHttpInfo(caseplanId, versionId, stageplanId, after, pageSize, expands);
              return localVarResponse.Data;
 
         }
@@ -6129,13 +7708,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <param name="caseplanId">Caseplan identifier.</param>
         /// <param name="versionId">Caseplan version identifier.</param>
         /// <param name="stageplanId">Stageplan identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <param name="expands">Fields to expand. (optional)</param>
         /// <returns>Task of ApiResponse (StepplanListing)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<StepplanListing>> GetCasemanagementCaseplanVersionStageplanStepplansAsyncWithHttpInfo (string caseplanId, string versionId, string stageplanId, string before = null, string after = null, string pageSize = null, List<string> expands = null)
+        public async System.Threading.Tasks.Task<ApiResponse<StepplanListing>> GetCasemanagementCaseplanVersionStageplanStepplansAsyncWithHttpInfo (string caseplanId, string versionId, string stageplanId, string after = null, int? pageSize = null, List<string> expands = null)
         { 
             // verify the required parameter 'caseplanId' is set
             if (caseplanId == null)
@@ -6186,7 +7764,6 @@ namespace PureCloudPlatform.Client.V2.Api
             if (stageplanId != null) localVarPathParams.Add("stageplanId", this.Configuration.ApiClient.ParameterToString(stageplanId));
 
             // Query params
-            if (before != null) localVarQueryParams.Add(new Tuple<string, string>("before", this.Configuration.ApiClient.ParameterToString(before)));
             if (after != null) localVarQueryParams.Add(new Tuple<string, string>("after", this.Configuration.ApiClient.ParameterToString(after)));
             if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
             if (expands != null) expands.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expands", this.Configuration.ApiClient.ParameterToString(obj))); });
@@ -6237,15 +7814,14 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseplanId">Caseplan identifier.</param>
         /// <param name="versionId">Caseplan version identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <param name="expands">Fields to expand. (optional)</param>
         /// <returns>StageplanListing</returns>
         
-        public StageplanListing GetCasemanagementCaseplanVersionStageplans (string caseplanId, string versionId, string before = null, string after = null, string pageSize = null, List<string> expands = null)
+        public StageplanListing GetCasemanagementCaseplanVersionStageplans (string caseplanId, string versionId, string after = null, int? pageSize = null, List<string> expands = null)
         {
-             ApiResponse<StageplanListing> localVarResponse = GetCasemanagementCaseplanVersionStageplansWithHttpInfo(caseplanId, versionId, before, after, pageSize, expands);
+             ApiResponse<StageplanListing> localVarResponse = GetCasemanagementCaseplanVersionStageplansWithHttpInfo(caseplanId, versionId, after, pageSize, expands);
              return localVarResponse.Data;
         }
 
@@ -6256,13 +7832,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseplanId">Caseplan identifier.</param>
         /// <param name="versionId">Caseplan version identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <param name="expands">Fields to expand. (optional)</param>
         /// <returns>ApiResponse of StageplanListing</returns>
         
-        public ApiResponse< StageplanListing > GetCasemanagementCaseplanVersionStageplansWithHttpInfo (string caseplanId, string versionId, string before = null, string after = null, string pageSize = null, List<string> expands = null)
+        public ApiResponse< StageplanListing > GetCasemanagementCaseplanVersionStageplansWithHttpInfo (string caseplanId, string versionId, string after = null, int? pageSize = null, List<string> expands = null)
         { 
             // verify the required parameter 'caseplanId' is set
             if (caseplanId == null)
@@ -6306,7 +7881,6 @@ namespace PureCloudPlatform.Client.V2.Api
             if (versionId != null) localVarPathParams.Add("versionId", this.Configuration.ApiClient.ParameterToString(versionId));
 
             // Query params
-            if (before != null) localVarQueryParams.Add(new Tuple<string, string>("before", this.Configuration.ApiClient.ParameterToString(before)));
             if (after != null) localVarQueryParams.Add(new Tuple<string, string>("after", this.Configuration.ApiClient.ParameterToString(after)));
             if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
             if (expands != null) expands.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expands", this.Configuration.ApiClient.ParameterToString(obj))); });
@@ -6356,15 +7930,14 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseplanId">Caseplan identifier.</param>
         /// <param name="versionId">Caseplan version identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <param name="expands">Fields to expand. (optional)</param>
         /// <returns>Task of StageplanListing</returns>
         
-        public async System.Threading.Tasks.Task<StageplanListing> GetCasemanagementCaseplanVersionStageplansAsync (string caseplanId, string versionId, string before = null, string after = null, string pageSize = null, List<string> expands = null)
+        public async System.Threading.Tasks.Task<StageplanListing> GetCasemanagementCaseplanVersionStageplansAsync (string caseplanId, string versionId, string after = null, int? pageSize = null, List<string> expands = null)
         {
-             ApiResponse<StageplanListing> localVarResponse = await GetCasemanagementCaseplanVersionStageplansAsyncWithHttpInfo(caseplanId, versionId, before, after, pageSize, expands);
+             ApiResponse<StageplanListing> localVarResponse = await GetCasemanagementCaseplanVersionStageplansAsyncWithHttpInfo(caseplanId, versionId, after, pageSize, expands);
              return localVarResponse.Data;
 
         }
@@ -6376,13 +7949,12 @@ namespace PureCloudPlatform.Client.V2.Api
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="caseplanId">Caseplan identifier.</param>
         /// <param name="versionId">Caseplan version identifier.</param>
-        /// <param name="before">The cursor that points to the start of the set of entities that has been returned. (optional)</param>
-        /// <param name="after">The cursor that points to the end of the set of entities that has been returned. (optional)</param>
-        /// <param name="pageSize">Number of entities to return. Maximum of 200. (optional)</param>
+        /// <param name="after">Cursor that points to the end of the previously returned page. (optional)</param>
+        /// <param name="pageSize">Number of entities to return. Maximum is 200. (optional)</param>
         /// <param name="expands">Fields to expand. (optional)</param>
         /// <returns>Task of ApiResponse (StageplanListing)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<StageplanListing>> GetCasemanagementCaseplanVersionStageplansAsyncWithHttpInfo (string caseplanId, string versionId, string before = null, string after = null, string pageSize = null, List<string> expands = null)
+        public async System.Threading.Tasks.Task<ApiResponse<StageplanListing>> GetCasemanagementCaseplanVersionStageplansAsyncWithHttpInfo (string caseplanId, string versionId, string after = null, int? pageSize = null, List<string> expands = null)
         { 
             // verify the required parameter 'caseplanId' is set
             if (caseplanId == null)
@@ -6428,7 +8000,6 @@ namespace PureCloudPlatform.Client.V2.Api
             if (versionId != null) localVarPathParams.Add("versionId", this.Configuration.ApiClient.ParameterToString(versionId));
 
             // Query params
-            if (before != null) localVarQueryParams.Add(new Tuple<string, string>("before", this.Configuration.ApiClient.ParameterToString(before)));
             if (after != null) localVarQueryParams.Add(new Tuple<string, string>("after", this.Configuration.ApiClient.ParameterToString(after)));
             if (pageSize != null) localVarQueryParams.Add(new Tuple<string, string>("pageSize", this.Configuration.ApiClient.ParameterToString(pageSize)));
             if (expands != null) expands.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expands", this.Configuration.ApiClient.ParameterToString(obj))); });
@@ -6918,15 +8489,425 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Get a case query job by id 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">Job ID</param>
+        /// <returns>CaseQueryJobResponse</returns>
+        
+        public CaseQueryJobResponse GetCasemanagementCasesQueryJob (string jobId)
+        {
+             ApiResponse<CaseQueryJobResponse> localVarResponse = GetCasemanagementCasesQueryJobWithHttpInfo(jobId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get a case query job by id 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">Job ID</param>
+        /// <returns>ApiResponse of CaseQueryJobResponse</returns>
+        
+        public ApiResponse< CaseQueryJobResponse > GetCasemanagementCasesQueryJobWithHttpInfo (string jobId)
+        { 
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling CaseManagementApi->GetCasemanagementCasesQueryJob");
+
+            var localVarPath = "/api/v2/casemanagement/cases/query/jobs/{jobId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetCasemanagementCasesQueryJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetCasemanagementCasesQueryJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetCasemanagementCasesQueryJob: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CaseQueryJobResponse>(localVarStatusCode,
+                localVarHeaders,
+                (CaseQueryJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CaseQueryJobResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get a case query job by id 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">Job ID</param>
+        /// <returns>Task of CaseQueryJobResponse</returns>
+        
+        public async System.Threading.Tasks.Task<CaseQueryJobResponse> GetCasemanagementCasesQueryJobAsync (string jobId)
+        {
+             ApiResponse<CaseQueryJobResponse> localVarResponse = await GetCasemanagementCasesQueryJobAsyncWithHttpInfo(jobId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get a case query job by id 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">Job ID</param>
+        /// <returns>Task of ApiResponse (CaseQueryJobResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<CaseQueryJobResponse>> GetCasemanagementCasesQueryJobAsyncWithHttpInfo (string jobId)
+        { 
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling CaseManagementApi->GetCasemanagementCasesQueryJob");
+            
+
+            var localVarPath = "/api/v2/casemanagement/cases/query/jobs/{jobId}";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetCasemanagementCasesQueryJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetCasemanagementCasesQueryJob: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetCasemanagementCasesQueryJob: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CaseQueryJobResponse>(localVarStatusCode,
+                localVarHeaders,
+                (CaseQueryJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CaseQueryJobResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Get results for a case query job 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">Job ID</param>
+        /// <returns>CaseQueryJobResultsResponse</returns>
+        
+        public CaseQueryJobResultsResponse GetCasemanagementCasesQueryJobResults (string jobId)
+        {
+             ApiResponse<CaseQueryJobResultsResponse> localVarResponse = GetCasemanagementCasesQueryJobResultsWithHttpInfo(jobId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get results for a case query job 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">Job ID</param>
+        /// <returns>ApiResponse of CaseQueryJobResultsResponse</returns>
+        
+        public ApiResponse< CaseQueryJobResultsResponse > GetCasemanagementCasesQueryJobResultsWithHttpInfo (string jobId)
+        { 
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling CaseManagementApi->GetCasemanagementCasesQueryJobResults");
+
+            var localVarPath = "/api/v2/casemanagement/cases/query/jobs/{jobId}/results";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetCasemanagementCasesQueryJobResults: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetCasemanagementCasesQueryJobResults: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetCasemanagementCasesQueryJobResults: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CaseQueryJobResultsResponse>(localVarStatusCode,
+                localVarHeaders,
+                (CaseQueryJobResultsResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CaseQueryJobResultsResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Get results for a case query job 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">Job ID</param>
+        /// <returns>Task of CaseQueryJobResultsResponse</returns>
+        
+        public async System.Threading.Tasks.Task<CaseQueryJobResultsResponse> GetCasemanagementCasesQueryJobResultsAsync (string jobId)
+        {
+             ApiResponse<CaseQueryJobResultsResponse> localVarResponse = await GetCasemanagementCasesQueryJobResultsAsyncWithHttpInfo(jobId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Get results for a case query job 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">Job ID</param>
+        /// <returns>Task of ApiResponse (CaseQueryJobResultsResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<CaseQueryJobResultsResponse>> GetCasemanagementCasesQueryJobResultsAsyncWithHttpInfo (string jobId)
+        { 
+            // verify the required parameter 'jobId' is set
+            if (jobId == null)
+                throw new ApiException(400, "Missing required parameter 'jobId' when calling CaseManagementApi->GetCasemanagementCasesQueryJobResults");
+            
+
+            var localVarPath = "/api/v2/casemanagement/cases/query/jobs/{jobId}/results";
+            var localVarHttpMethod = "Get";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (jobId != null) localVarPathParams.Add("jobId", this.Configuration.ApiClient.ParameterToString(jobId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling GetCasemanagementCasesQueryJobResults: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling GetCasemanagementCasesQueryJobResults: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling GetCasemanagementCasesQueryJobResults: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CaseQueryJobResultsResponse>(localVarStatusCode,
+                localVarHeaders,
+                (CaseQueryJobResultsResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CaseQueryJobResultsResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Get a Case by reference. 
         /// 
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="referenceId">Case reference.</param>
-        /// <param name="expands">Fields to expand. (optional)</param>
+        /// <param name="expands">Attributes to expand. Comma-separated if more than one. (optional)</param>
         /// <returns>Case</returns>
         
-        public Case GetCasemanagementCasesReference (string referenceId, string expands = null)
+        public Case GetCasemanagementCasesReference (string referenceId, List<string> expands = null)
         {
              ApiResponse<Case> localVarResponse = GetCasemanagementCasesReferenceWithHttpInfo(referenceId, expands);
              return localVarResponse.Data;
@@ -6938,10 +8919,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="referenceId">Case reference.</param>
-        /// <param name="expands">Fields to expand. (optional)</param>
+        /// <param name="expands">Attributes to expand. Comma-separated if more than one. (optional)</param>
         /// <returns>ApiResponse of Case</returns>
         
-        public ApiResponse< Case > GetCasemanagementCasesReferenceWithHttpInfo (string referenceId, string expands = null)
+        public ApiResponse< Case > GetCasemanagementCasesReferenceWithHttpInfo (string referenceId, List<string> expands = null)
         { 
             // verify the required parameter 'referenceId' is set
             if (referenceId == null)
@@ -6981,7 +8962,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (referenceId != null) localVarPathParams.Add("referenceId", this.Configuration.ApiClient.ParameterToString(referenceId));
 
             // Query params
-            if (expands != null) localVarQueryParams.Add(new Tuple<string, string>("expands", this.Configuration.ApiClient.ParameterToString(expands)));
+            if (expands != null) expands.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expands", this.Configuration.ApiClient.ParameterToString(obj))); });
 
             // Header params
 
@@ -7027,10 +9008,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="referenceId">Case reference.</param>
-        /// <param name="expands">Fields to expand. (optional)</param>
+        /// <param name="expands">Attributes to expand. Comma-separated if more than one. (optional)</param>
         /// <returns>Task of Case</returns>
         
-        public async System.Threading.Tasks.Task<Case> GetCasemanagementCasesReferenceAsync (string referenceId, string expands = null)
+        public async System.Threading.Tasks.Task<Case> GetCasemanagementCasesReferenceAsync (string referenceId, List<string> expands = null)
         {
              ApiResponse<Case> localVarResponse = await GetCasemanagementCasesReferenceAsyncWithHttpInfo(referenceId, expands);
              return localVarResponse.Data;
@@ -7043,10 +9024,10 @@ namespace PureCloudPlatform.Client.V2.Api
         /// </summary>
         /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="referenceId">Case reference.</param>
-        /// <param name="expands">Fields to expand. (optional)</param>
+        /// <param name="expands">Attributes to expand. Comma-separated if more than one. (optional)</param>
         /// <returns>Task of ApiResponse (Case)</returns>
         
-        public async System.Threading.Tasks.Task<ApiResponse<Case>> GetCasemanagementCasesReferenceAsyncWithHttpInfo (string referenceId, string expands = null)
+        public async System.Threading.Tasks.Task<ApiResponse<Case>> GetCasemanagementCasesReferenceAsyncWithHttpInfo (string referenceId, List<string> expands = null)
         { 
             // verify the required parameter 'referenceId' is set
             if (referenceId == null)
@@ -7087,7 +9068,7 @@ namespace PureCloudPlatform.Client.V2.Api
             if (referenceId != null) localVarPathParams.Add("referenceId", this.Configuration.ApiClient.ParameterToString(referenceId));
 
             // Query params
-            if (expands != null) localVarQueryParams.Add(new Tuple<string, string>("expands", this.Configuration.ApiClient.ParameterToString(expands)));
+            if (expands != null) expands.ForEach(obj => { localVarQueryParams.Add(new Tuple<string, string>("expands", this.Configuration.ApiClient.ParameterToString(obj))); });
 
             // Header params
 
@@ -7357,6 +9338,698 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Update the description of a Case. 
+        /// 
+        /// PatchCasemanagementCaseDescription is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">Description update.</param>
+        /// <returns>Case</returns>
+        
+        public Case PatchCasemanagementCaseDescription (string caseId, CaseDescriptionUpdate body)
+        {
+             ApiResponse<Case> localVarResponse = PatchCasemanagementCaseDescriptionWithHttpInfo(caseId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update the description of a Case. 
+        /// 
+        /// PatchCasemanagementCaseDescription is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">Description update.</param>
+        /// <returns>ApiResponse of Case</returns>
+        
+        public ApiResponse< Case > PatchCasemanagementCaseDescriptionWithHttpInfo (string caseId, CaseDescriptionUpdate body)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->PatchCasemanagementCaseDescription");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PatchCasemanagementCaseDescription");
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/description";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseDescription: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchCasemanagementCaseDescription: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseDescription: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Case>(localVarStatusCode,
+                localVarHeaders,
+                (Case) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Case)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Update the description of a Case. 
+        /// 
+        /// PatchCasemanagementCaseDescription is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">Description update.</param>
+        /// <returns>Task of Case</returns>
+        
+        public async System.Threading.Tasks.Task<Case> PatchCasemanagementCaseDescriptionAsync (string caseId, CaseDescriptionUpdate body)
+        {
+             ApiResponse<Case> localVarResponse = await PatchCasemanagementCaseDescriptionAsyncWithHttpInfo(caseId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Update the description of a Case. 
+        /// 
+        /// PatchCasemanagementCaseDescription is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">Description update.</param>
+        /// <returns>Task of ApiResponse (Case)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Case>> PatchCasemanagementCaseDescriptionAsyncWithHttpInfo (string caseId, CaseDescriptionUpdate body)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->PatchCasemanagementCaseDescription");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PatchCasemanagementCaseDescription");
+            
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/description";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseDescription: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchCasemanagementCaseDescription: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseDescription: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Case>(localVarStatusCode,
+                localVarHeaders,
+                (Case) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Case)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Update the external identifier of a Case. 
+        /// 
+        /// PatchCasemanagementCaseExternalid is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">External identifier update.</param>
+        /// <returns>Case</returns>
+        
+        public Case PatchCasemanagementCaseExternalid (string caseId, CaseExternalIdUpdate body)
+        {
+             ApiResponse<Case> localVarResponse = PatchCasemanagementCaseExternalidWithHttpInfo(caseId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update the external identifier of a Case. 
+        /// 
+        /// PatchCasemanagementCaseExternalid is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">External identifier update.</param>
+        /// <returns>ApiResponse of Case</returns>
+        
+        public ApiResponse< Case > PatchCasemanagementCaseExternalidWithHttpInfo (string caseId, CaseExternalIdUpdate body)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->PatchCasemanagementCaseExternalid");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PatchCasemanagementCaseExternalid");
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/externalid";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseExternalid: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchCasemanagementCaseExternalid: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseExternalid: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Case>(localVarStatusCode,
+                localVarHeaders,
+                (Case) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Case)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Update the external identifier of a Case. 
+        /// 
+        /// PatchCasemanagementCaseExternalid is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">External identifier update.</param>
+        /// <returns>Task of Case</returns>
+        
+        public async System.Threading.Tasks.Task<Case> PatchCasemanagementCaseExternalidAsync (string caseId, CaseExternalIdUpdate body)
+        {
+             ApiResponse<Case> localVarResponse = await PatchCasemanagementCaseExternalidAsyncWithHttpInfo(caseId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Update the external identifier of a Case. 
+        /// 
+        /// PatchCasemanagementCaseExternalid is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">External identifier update.</param>
+        /// <returns>Task of ApiResponse (Case)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Case>> PatchCasemanagementCaseExternalidAsyncWithHttpInfo (string caseId, CaseExternalIdUpdate body)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->PatchCasemanagementCaseExternalid");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PatchCasemanagementCaseExternalid");
+            
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/externalid";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseExternalid: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchCasemanagementCaseExternalid: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseExternalid: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Case>(localVarStatusCode,
+                localVarHeaders,
+                (Case) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Case)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Update the ownerId of a Case 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">OwnerId</param>
+        /// <returns>Case</returns>
+        
+        public Case PatchCasemanagementCaseOwner (string caseId, CaseOwnerUpdate body)
+        {
+             ApiResponse<Case> localVarResponse = PatchCasemanagementCaseOwnerWithHttpInfo(caseId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update the ownerId of a Case 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">OwnerId</param>
+        /// <returns>ApiResponse of Case</returns>
+        
+        public ApiResponse< Case > PatchCasemanagementCaseOwnerWithHttpInfo (string caseId, CaseOwnerUpdate body)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->PatchCasemanagementCaseOwner");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PatchCasemanagementCaseOwner");
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/owner";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseOwner: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchCasemanagementCaseOwner: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseOwner: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Case>(localVarStatusCode,
+                localVarHeaders,
+                (Case) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Case)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Update the ownerId of a Case 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">OwnerId</param>
+        /// <returns>Task of Case</returns>
+        
+        public async System.Threading.Tasks.Task<Case> PatchCasemanagementCaseOwnerAsync (string caseId, CaseOwnerUpdate body)
+        {
+             ApiResponse<Case> localVarResponse = await PatchCasemanagementCaseOwnerAsyncWithHttpInfo(caseId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Update the ownerId of a Case 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">OwnerId</param>
+        /// <returns>Task of ApiResponse (Case)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Case>> PatchCasemanagementCaseOwnerAsyncWithHttpInfo (string caseId, CaseOwnerUpdate body)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->PatchCasemanagementCaseOwner");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PatchCasemanagementCaseOwner");
+            
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/owner";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseOwner: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchCasemanagementCaseOwner: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseOwner: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Case>(localVarStatusCode,
+                localVarHeaders,
+                (Case) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Case)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Update priority of a Case. 
         /// 
         /// </summary>
@@ -7578,6 +10251,251 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<Case>(localVarStatusCode,
                 localVarHeaders,
                 (Case) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Case)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Update the attributes of a Stage. 
+        /// 
+        /// PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="stageId">Stage identifier.</param>
+        /// <param name="body">Stage update.</param>
+        /// <returns>Stage</returns>
+        
+        public Stage PatchCasemanagementCaseStage (string caseId, string stageId, StageUpdate body)
+        {
+             ApiResponse<Stage> localVarResponse = PatchCasemanagementCaseStageWithHttpInfo(caseId, stageId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update the attributes of a Stage. 
+        /// 
+        /// PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="stageId">Stage identifier.</param>
+        /// <param name="body">Stage update.</param>
+        /// <returns>ApiResponse of Stage</returns>
+        
+        public ApiResponse< Stage > PatchCasemanagementCaseStageWithHttpInfo (string caseId, string stageId, StageUpdate body)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->PatchCasemanagementCaseStage");
+            // verify the required parameter 'stageId' is set
+            if (stageId == null)
+                throw new ApiException(400, "Missing required parameter 'stageId' when calling CaseManagementApi->PatchCasemanagementCaseStage");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PatchCasemanagementCaseStage");
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/stages/{stageId}";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+            if (stageId != null) localVarPathParams.Add("stageId", this.Configuration.ApiClient.ParameterToString(stageId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseStage: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchCasemanagementCaseStage: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseStage: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Stage>(localVarStatusCode,
+                localVarHeaders,
+                (Stage) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Stage)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Update the attributes of a Stage. 
+        /// 
+        /// PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="stageId">Stage identifier.</param>
+        /// <param name="body">Stage update.</param>
+        /// <returns>Task of Stage</returns>
+        
+        public async System.Threading.Tasks.Task<Stage> PatchCasemanagementCaseStageAsync (string caseId, string stageId, StageUpdate body)
+        {
+             ApiResponse<Stage> localVarResponse = await PatchCasemanagementCaseStageAsyncWithHttpInfo(caseId, stageId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Update the attributes of a Stage. 
+        /// 
+        /// PatchCasemanagementCaseStage is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="stageId">Stage identifier.</param>
+        /// <param name="body">Stage update.</param>
+        /// <returns>Task of ApiResponse (Stage)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Stage>> PatchCasemanagementCaseStageAsyncWithHttpInfo (string caseId, string stageId, StageUpdate body)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->PatchCasemanagementCaseStage");
+            
+            // verify the required parameter 'stageId' is set
+            if (stageId == null)
+                throw new ApiException(400, "Missing required parameter 'stageId' when calling CaseManagementApi->PatchCasemanagementCaseStage");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PatchCasemanagementCaseStage");
+            
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/stages/{stageId}";
+            var localVarHttpMethod = "Patch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+            if (stageId != null) localVarPathParams.Add("stageId", this.Configuration.ApiClient.ParameterToString(stageId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseStage: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PatchCasemanagementCaseStage: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PatchCasemanagementCaseStage: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Stage>(localVarStatusCode,
+                localVarHeaders,
+                (Stage) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Stage)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -8764,6 +11682,234 @@ namespace PureCloudPlatform.Client.V2.Api
 
 
         /// <summary>
+        /// Add a comment to a Case. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">Comment create request.</param>
+        /// <returns>Comment</returns>
+        
+        public Comment PostCasemanagementCaseComments (string caseId, CommentCreate body)
+        {
+             ApiResponse<Comment> localVarResponse = PostCasemanagementCaseCommentsWithHttpInfo(caseId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Add a comment to a Case. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">Comment create request.</param>
+        /// <returns>ApiResponse of Comment</returns>
+        
+        public ApiResponse< Comment > PostCasemanagementCaseCommentsWithHttpInfo (string caseId, CommentCreate body)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->PostCasemanagementCaseComments");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PostCasemanagementCaseComments");
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/comments";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostCasemanagementCaseComments: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostCasemanagementCaseComments: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostCasemanagementCaseComments: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Comment>(localVarStatusCode,
+                localVarHeaders,
+                (Comment) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Comment)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Add a comment to a Case. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">Comment create request.</param>
+        /// <returns>Task of Comment</returns>
+        
+        public async System.Threading.Tasks.Task<Comment> PostCasemanagementCaseCommentsAsync (string caseId, CommentCreate body)
+        {
+             ApiResponse<Comment> localVarResponse = await PostCasemanagementCaseCommentsAsyncWithHttpInfo(caseId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Add a comment to a Case. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseId">Case identifier.</param>
+        /// <param name="body">Comment create request.</param>
+        /// <returns>Task of ApiResponse (Comment)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Comment>> PostCasemanagementCaseCommentsAsyncWithHttpInfo (string caseId, CommentCreate body)
+        { 
+            // verify the required parameter 'caseId' is set
+            if (caseId == null)
+                throw new ApiException(400, "Missing required parameter 'caseId' when calling CaseManagementApi->PostCasemanagementCaseComments");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PostCasemanagementCaseComments");
+            
+
+            var localVarPath = "/api/v2/casemanagement/cases/{caseId}/comments";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseId != null) localVarPathParams.Add("caseId", this.Configuration.ApiClient.ParameterToString(caseId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostCasemanagementCaseComments: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostCasemanagementCaseComments: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostCasemanagementCaseComments: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Comment>(localVarStatusCode,
+                localVarHeaders,
+                (Comment) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Comment)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
         /// Create a Terminate Job for a Case. 
         /// 
         /// </summary>
@@ -9395,6 +12541,475 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<Caseplan>(localVarStatusCode,
                 localVarHeaders,
                 (Caseplan) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Caseplan)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Reposition a Stageplan within a draft Caseplan. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="stageplanId">Stageplan identifier.</param>
+        /// <param name="body">Stageplan reposition request.</param>
+        /// <returns>Object</returns>
+        
+        public Object PostCasemanagementCaseplanStageplanReposition (string caseplanId, string stageplanId, StageplanReposition body)
+        {
+             ApiResponse<Object> localVarResponse = PostCasemanagementCaseplanStageplanRepositionWithHttpInfo(caseplanId, stageplanId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Reposition a Stageplan within a draft Caseplan. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="stageplanId">Stageplan identifier.</param>
+        /// <param name="body">Stageplan reposition request.</param>
+        /// <returns>ApiResponse of Object</returns>
+        
+        public ApiResponse< Object > PostCasemanagementCaseplanStageplanRepositionWithHttpInfo (string caseplanId, string stageplanId, StageplanReposition body)
+        { 
+            // verify the required parameter 'caseplanId' is set
+            if (caseplanId == null)
+                throw new ApiException(400, "Missing required parameter 'caseplanId' when calling CaseManagementApi->PostCasemanagementCaseplanStageplanReposition");
+            // verify the required parameter 'stageplanId' is set
+            if (stageplanId == null)
+                throw new ApiException(400, "Missing required parameter 'stageplanId' when calling CaseManagementApi->PostCasemanagementCaseplanStageplanReposition");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PostCasemanagementCaseplanStageplanReposition");
+
+            var localVarPath = "/api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId}/reposition";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseplanId != null) localVarPathParams.Add("caseplanId", this.Configuration.ApiClient.ParameterToString(caseplanId));
+            if (stageplanId != null) localVarPathParams.Add("stageplanId", this.Configuration.ApiClient.ParameterToString(stageplanId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostCasemanagementCaseplanStageplanReposition: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostCasemanagementCaseplanStageplanReposition: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostCasemanagementCaseplanStageplanReposition: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                (Object) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Object)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Reposition a Stageplan within a draft Caseplan. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="stageplanId">Stageplan identifier.</param>
+        /// <param name="body">Stageplan reposition request.</param>
+        /// <returns>Task of Object</returns>
+        
+        public async System.Threading.Tasks.Task<Object> PostCasemanagementCaseplanStageplanRepositionAsync (string caseplanId, string stageplanId, StageplanReposition body)
+        {
+             ApiResponse<Object> localVarResponse = await PostCasemanagementCaseplanStageplanRepositionAsyncWithHttpInfo(caseplanId, stageplanId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Reposition a Stageplan within a draft Caseplan. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="stageplanId">Stageplan identifier.</param>
+        /// <param name="body">Stageplan reposition request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Object>> PostCasemanagementCaseplanStageplanRepositionAsyncWithHttpInfo (string caseplanId, string stageplanId, StageplanReposition body)
+        { 
+            // verify the required parameter 'caseplanId' is set
+            if (caseplanId == null)
+                throw new ApiException(400, "Missing required parameter 'caseplanId' when calling CaseManagementApi->PostCasemanagementCaseplanStageplanReposition");
+            
+            // verify the required parameter 'stageplanId' is set
+            if (stageplanId == null)
+                throw new ApiException(400, "Missing required parameter 'stageplanId' when calling CaseManagementApi->PostCasemanagementCaseplanStageplanReposition");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PostCasemanagementCaseplanStageplanReposition");
+            
+
+            var localVarPath = "/api/v2/casemanagement/caseplans/{caseplanId}/stageplans/{stageplanId}/reposition";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseplanId != null) localVarPathParams.Add("caseplanId", this.Configuration.ApiClient.ParameterToString(caseplanId));
+            if (stageplanId != null) localVarPathParams.Add("stageplanId", this.Configuration.ApiClient.ParameterToString(stageplanId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostCasemanagementCaseplanStageplanReposition: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostCasemanagementCaseplanStageplanReposition: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostCasemanagementCaseplanStageplanReposition: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Object>(localVarStatusCode,
+                localVarHeaders,
+                (Object) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Object)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Create a Stageplan on a draft Caseplan. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="body">Stageplan create request.</param>
+        /// <returns>Stageplan</returns>
+        
+        public Stageplan PostCasemanagementCaseplanStageplans (string caseplanId, StageplanCreate body)
+        {
+             ApiResponse<Stageplan> localVarResponse = PostCasemanagementCaseplanStageplansWithHttpInfo(caseplanId, body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a Stageplan on a draft Caseplan. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="body">Stageplan create request.</param>
+        /// <returns>ApiResponse of Stageplan</returns>
+        
+        public ApiResponse< Stageplan > PostCasemanagementCaseplanStageplansWithHttpInfo (string caseplanId, StageplanCreate body)
+        { 
+            // verify the required parameter 'caseplanId' is set
+            if (caseplanId == null)
+                throw new ApiException(400, "Missing required parameter 'caseplanId' when calling CaseManagementApi->PostCasemanagementCaseplanStageplans");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PostCasemanagementCaseplanStageplans");
+
+            var localVarPath = "/api/v2/casemanagement/caseplans/{caseplanId}/stageplans";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseplanId != null) localVarPathParams.Add("caseplanId", this.Configuration.ApiClient.ParameterToString(caseplanId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostCasemanagementCaseplanStageplans: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostCasemanagementCaseplanStageplans: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostCasemanagementCaseplanStageplans: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Stageplan>(localVarStatusCode,
+                localVarHeaders,
+                (Stageplan) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Stageplan)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Create a Stageplan on a draft Caseplan. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="body">Stageplan create request.</param>
+        /// <returns>Task of Stageplan</returns>
+        
+        public async System.Threading.Tasks.Task<Stageplan> PostCasemanagementCaseplanStageplansAsync (string caseplanId, StageplanCreate body)
+        {
+             ApiResponse<Stageplan> localVarResponse = await PostCasemanagementCaseplanStageplansAsyncWithHttpInfo(caseplanId, body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Create a Stageplan on a draft Caseplan. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="caseplanId">Caseplan identifier.</param>
+        /// <param name="body">Stageplan create request.</param>
+        /// <returns>Task of ApiResponse (Stageplan)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<Stageplan>> PostCasemanagementCaseplanStageplansAsyncWithHttpInfo (string caseplanId, StageplanCreate body)
+        { 
+            // verify the required parameter 'caseplanId' is set
+            if (caseplanId == null)
+                throw new ApiException(400, "Missing required parameter 'caseplanId' when calling CaseManagementApi->PostCasemanagementCaseplanStageplans");
+            
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PostCasemanagementCaseplanStageplans");
+            
+
+            var localVarPath = "/api/v2/casemanagement/caseplans/{caseplanId}/stageplans";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+            if (caseplanId != null) localVarPathParams.Add("caseplanId", this.Configuration.ApiClient.ParameterToString(caseplanId));
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostCasemanagementCaseplanStageplans: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostCasemanagementCaseplanStageplans: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostCasemanagementCaseplanStageplans: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<Stageplan>(localVarStatusCode,
+                localVarHeaders,
+                (Stageplan) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(Stageplan)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
@@ -10460,6 +14075,221 @@ namespace PureCloudPlatform.Client.V2.Api
             return new ApiResponse<CaseAssociationQueryEntityListing>(localVarStatusCode,
                 localVarHeaders,
                 (CaseAssociationQueryEntityListing) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CaseAssociationQueryEntityListing)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+
+        /// <summary>
+        /// Create a Case query job. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Case query job create request.</param>
+        /// <returns>CaseQueryJobResponse</returns>
+        
+        public CaseQueryJobResponse PostCasemanagementCasesQueryJobs (CaseQueryJobCreate body)
+        {
+             ApiResponse<CaseQueryJobResponse> localVarResponse = PostCasemanagementCasesQueryJobsWithHttpInfo(body);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a Case query job. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Case query job create request.</param>
+        /// <returns>ApiResponse of CaseQueryJobResponse</returns>
+        
+        public ApiResponse< CaseQueryJobResponse > PostCasemanagementCasesQueryJobsWithHttpInfo (CaseQueryJobCreate body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PostCasemanagementCasesQueryJobs");
+
+            var localVarPath = "/api/v2/casemanagement/cases/query/jobs";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+                
+
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = this.Configuration.ApiClient.CallApi(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostCasemanagementCasesQueryJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostCasemanagementCasesQueryJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostCasemanagementCasesQueryJobs: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CaseQueryJobResponse>(localVarStatusCode,
+                localVarHeaders,
+                (CaseQueryJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CaseQueryJobResponse)),
+                localVarResponse.Content,
+                localVarResponse.StatusDescription);
+        }
+
+
+        /// <summary>
+        /// Create a Case query job. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Case query job create request.</param>
+        /// <returns>Task of CaseQueryJobResponse</returns>
+        
+        public async System.Threading.Tasks.Task<CaseQueryJobResponse> PostCasemanagementCasesQueryJobsAsync (CaseQueryJobCreate body)
+        {
+             ApiResponse<CaseQueryJobResponse> localVarResponse = await PostCasemanagementCasesQueryJobsAsyncWithHttpInfo(body);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Create a Case query job. 
+        /// 
+        /// </summary>
+        /// <exception cref="PureCloudPlatform.Client.V2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Case query job create request.</param>
+        /// <returns>Task of ApiResponse (CaseQueryJobResponse)</returns>
+        
+        public async System.Threading.Tasks.Task<ApiResponse<CaseQueryJobResponse>> PostCasemanagementCasesQueryJobsAsyncWithHttpInfo (CaseQueryJobCreate body)
+        { 
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new ApiException(400, "Missing required parameter 'body' when calling CaseManagementApi->PostCasemanagementCasesQueryJobs");
+            
+
+            var localVarPath = "/api/v2/casemanagement/cases/query/jobs";
+            var localVarHttpMethod = "Post";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<Tuple<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, IFileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json"
+                
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+
+                "application/json"
+
+                
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            // set "format" to json by default
+            // e.g. /pet/{petId}.{format} becomes /pet/{petId}.json
+            localVarPathParams.Add("format", "json");
+
+            // Path params
+
+            // Query params
+
+            // Header params
+
+            // Form params
+            
+            // Body param
+            if (body != null && body.GetType() != typeof(byte[]))
+                localVarPostBody = this.Configuration.ApiClient.Serialize(body); // http body (model) parameter
+            else
+                localVarPostBody = body; // byte array
+
+
+
+            // authentication (PureCloud OAuth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+
+            // make the HTTP request
+            IHttpResponse localVarResponse = await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                localVarHttpMethod, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType) as IHttpResponse;
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            Dictionary<string, string> localVarHeaders = localVarResponse.Headers ?? new Dictionary<string, string>();
+
+            if (localVarStatusCode >= 400)
+                throw new ApiException (localVarStatusCode, "Error calling PostCasemanagementCasesQueryJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode >= 300 && localVarStatusCode < 400)
+                throw new ApiException.RedirectException (localVarStatusCode, "HTTP Redirect received calling PostCasemanagementCasesQueryJobs: " + localVarResponse.Content, localVarResponse.Content, localVarHeaders);
+            else if (localVarStatusCode == 0)
+                throw new ApiException (localVarStatusCode, "Error calling PostCasemanagementCasesQueryJobs: " + localVarResponse.ErrorMessage, localVarResponse.ErrorMessage);
+
+            return new ApiResponse<CaseQueryJobResponse>(localVarStatusCode,
+                localVarHeaders,
+                (CaseQueryJobResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(CaseQueryJobResponse)),
                 localVarResponse.Content,
                 localVarResponse.StatusDescription);
         }
